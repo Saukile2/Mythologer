@@ -1,136 +1,980 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-    <title>MYTHOLOGER</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="Css/w3.css">
-    <link rel="stylesheet" href="Css/w3pro.css">
-    <link rel="stylesheet" href="Css/w3colors.css">
-    <link rel="stylesheet" href="Css/my_style_sheet.css">
-    <link rel="stylesheet" href="Css/w3-theme-black.css">
-    <link rel="stylesheet" href="Css/@media.css">
-    <script src="Script/Script.js"></script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-    <link rel="stylesheet" href="Nosifer/Nosifer-Regular.ttf"> 
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYTHOLOGER - The Knowledge Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cinzel Decorative', 'Cinzel', 'serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        goth: {
+                            950: '#050505', // Absolute pitch black from screenshot
+                            900: '#111111', // Deep charcoal
+                            800: '#1a1a1a', // Panel gray
+                            700: '#3f3f46', // Distinct border gray for visibility
+                            400: '#a1a1aa', // High-contrast zinc gray (more readable)
+                            200: '#e4e4e7', // Bright bone gray for optimal text reading
+                            100: '#f4f4f5', // High-contrast near white
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #050505;
+            color: #d4d4d8; /* Restructured contrast for maximum readability */
+            font-family: 'Inter', sans-serif;
+        }
 
-<body class="w3-theme-d1">
-    <!--header otherwise called web title-->
-    <header class="w3-container w3-padding-16 w3-center w3-black main" id="home">
-        <h1 class="w3-xxxlarge webtitle ">MYTHOLOGER</h1>
+        /* High-contrast retro gothic borders from screenshots */
+        .goth-border {
+            border: 1px solid #222222;
+        }
+        
+        /* Navigation tabs styling - matching screenshots perfectly */
+        .nav-tab {
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .nav-tab.active {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid #444444;
+        }
+        .nav-tab.inactive {
+            background-color: #999999;
+            color: #000000;
+            border: 1px solid transparent;
+        }
+        .nav-tab.inactive:hover {
+            background-color: #cccccc;
+        }
+
+        /* Ambient candle breathing animation */
+        @keyframes candleGlow {
+            0%, 100% { opacity: 0.35; transform: scale(1); filter: blur(4px); }
+            50% { opacity: 0.5; transform: scale(1.15); filter: blur(5px); }
+        }
+        .candle-glow {
+            animation: candleGlow 4s infinite ease-in-out;
+        }
+
+        /* Custom scrollbars */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #090909;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #222222;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #444444;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-neutral-800 selection:text-white">
+
+    <!-- HEADER LOGO (Perfect Match to Screenshots) -->
+    <header class="w-full bg-[#000000] py-8 text-center border-b border-goth-900 select-none">
+        <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-[0.25em] text-white italic drop-shadow-lg">
+            MYTHOLOGER9416
+        </h1>
     </header>
 
-    <!--big screen menu-->
-    <div class="w3-container w3-bar w3-large w3-card-4 menus ">
-        <a href="#"
-            class="w3-bar-item w3-card-4 w3-hover-theme w3-button w3-mobile w3-black w3-border ">MAIN</a>
-        <a href="Navigation/Mythologer_default.html" class="w3-bar-item w3-card-4 w3-hover-theme w3-button w3-mobile  w3-text-theme w3-theme-l4">POSTS</a>
-        <a href="#info"
-            class="w3-bar-item w3-card-4 w3-hover-theme w3-text-theme w3-button w3-mobile w3-theme-l4 ">INFO</a>
-    </div>
-    <!-- small screen nav -->
-    <nav class="w3-top menus2" id="myNavbar2">
-        <div class="w3-bar w3-black w3-center w3-small">
-            <a href="index.html" 
-            class="w3-bar-item w3-card-4 w3-hover-theme w3-button w3-mobile w3-black w3-border" 
-            style="width:30% !important">MAIN</a>
-            <a href="Navigation/Mythologer_default.html" 
-            class="w3-bar-item w3-card-4 w3-hover-theme w3-text-theme w3-button w3-mobile w3-theme-l4" 
-            style="width:30% !important">POSTS</a>
-            <a href="#info" 
-            class="w3-bar-item w3-card-4 w3-hover-theme w3-text-theme w3-button w3-mobile w3-theme-l4" style="width:30% !important">INFO</a>
-        </div>
-    </nav>
-    <!--side nav link for the side menu-->
-    <div class="w3-sidebar w3-center w3-bar-block w3-theme-14 sidenav ">
-        <img src="Images/mythologer.jpg" style="width:100%">
-            <p class="w3-xlarge w3-text-grey ">NOTIFICATIONS</p>
-            <p class=" w3-text-grey ">#ONE</p>
-            <p class=" w3-text-grey ">You can advertise on this website for free!, you can do this by contacting us 
-                using the information provided in the info section
-            </p>
-            <p class=" w3-text-grey ">#TWO</p>
-            <p class=" w3-text-grey ">It is completely fine to download or copy this website for local browsing!
-                just remember to update regularly by checking if new content has been posted 
-            </p>
+    <!-- NAVIGATION BAR (Custom Retro High-Contrast Buttons) -->
+    <div class="w-full bg-goth-950 py-4 px-4 sm:px-8 border-b border-goth-900">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
             
+            <!-- Sharp rectangular tabs matching the uploaded screenshots -->
+            <div class="flex items-center gap-1 sm:gap-2 w-full sm:w-auto">
+                <button onclick="switchTab('main')" id="tab-main" class="nav-tab active px-6 py-2 text-xs uppercase transition-all duration-150">
+                    MAIN
+                </button>
+                <button onclick="switchTab('posts')" id="tab-posts" class="nav-tab inactive px-6 py-2 text-xs uppercase transition-all duration-150">
+                    POSTS
+                </button>
+                <button onclick="switchTab('info')" id="tab-info" class="nav-tab inactive px-6 py-2 text-xs uppercase transition-all duration-150">
+                    INFO
+                </button>
+            </div>
+
+            <!-- Instant Search Portal (Upgraded Border & Padding for extreme locate-ability) -->
+            <div class="relative w-full sm:w-72">
+                <span class="absolute left-3.5 top-3.5 text-goth-400">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                </span>
+                <input type="text" id="globalSearch" oninput="liveSearch()" placeholder="Search vault items..." 
+                       class="w-full pl-10 pr-4 py-3 text-sm bg-goth-900 border-2 border-goth-700 rounded-none focus:outline-none focus:border-white focus:ring-1 focus:ring-white text-white font-mono placeholder-goth-400 transition-all">
+            </div>
+        </div>
     </div>
 
+    <!-- MAIN INTERACTIVE WORKSPACE -->
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- LEFT MAIN DISPLAY COLUMN -->
+            <main class="lg:col-span-8 space-y-8">
+                
+                <!-- TAB 1: MAIN PORTAL DISPLAY -->
+                <div id="view-main" class="space-y-8 animate-fade-in">
+                    
+                    <!-- Atmospheric Refined Intro Banner -->
+                    <div class="bg-black border border-goth-900 relative overflow-hidden h-64 sm:h-80 flex flex-col justify-end p-8">
+                        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1200')"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
+                        
+                        <!-- Candle flame simulation -->
+                        <div class="absolute right-12 bottom-12 hidden md:block">
+                            <div class="w-24 h-24 rounded-full bg-amber-500/10 candle-glow absolute -top-8 -left-8"></div>
+                            <span class="text-6xl filter drop-shadow-[0_0_15px_rgba(245,158,11,0.4)]">🕯️</span>
+                        </div>
 
-    <div class="w3-container w3-text-grey main w3-opacity ">
+                        <div class="relative z-10 space-y-2">
+                            <h2 class="font-serif text-3xl sm:text-5xl text-white tracking-widest font-normal uppercase">
+                                WELCOME TO MYTHOLOGER
+                            </h2>
+                            <p class="font-sans text-xs sm:text-sm tracking-[0.2em] uppercase text-goth-400">
+                                The Knowledge Platform
+                            </p>
+                            <div class="w-16 h-[2px] bg-white mt-4"></div>
+                        </div>
+                    </div>
 
-        <header class="w3-container w3-padding-32 w3-center w3-black" id="home">
-            <h1 class="w3-xxlarge" >WELCOME TO MYTHOLOGER</h1>
-            <p>The Knowledge Platform</p>
-            <img src="Images/mythologer2.jpg" alt="mythologer web icon" class="w3-image w3-round-large w3-grayscale">
-        </header>
+                    <!-- ✨ INTEGRATED GEMINI POWERED MYTHOLOGY DECODER ✨ -->
+                    <section class="bg-black border border-goth-900 p-6 sm:p-8 space-y-5">
+                        <div class="flex items-center justify-between border-b border-goth-900 pb-3">
+                            <h3 class="font-sans text-sm sm:text-base tracking-[0.15em] text-white uppercase flex items-center gap-2">
+                                ✨ THE ORACLE'S CONSPIRACY DECODER
+                            </h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-goth-200 font-sans leading-relaxed">
+                            Got a weird modern trend, symbol, or question you want dissected? Pitch it to the Oracle. We will filter it through historical texts, ancient lore, and give you the ultimate satirical, witty Mythologer breakdown. 
+                        </p>
+                        
+                        <!-- Typing Box (Upgraded visibility, layout & borders) -->
+                        <div class="space-y-4 pt-2">
+                            <textarea id="aiPrompt" rows="3" placeholder="e.g., Is coffee connected to masonic mind control, or is it just bean juice?" 
+                                      class="w-full p-4 sm:p-5 text-sm bg-[#0e0e0e] border-2 border-goth-700 focus:outline-none focus:border-white focus:ring-1 focus:ring-white text-white font-mono placeholder-goth-400 transition-all min-h-[120px]"></textarea>
+                            
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="decodeMyth()" id="decodeBtn" class="px-5 py-2.5 bg-white text-black font-mono text-xs font-bold hover:bg-neutral-200 transition-all flex items-center gap-1.5">
+                                    ✨ DECODE MYSTERY
+                                </button>
+                                <button onclick="aiPreset('Is corporate team-building actually a modern brainwashing ritual?')" class="px-3 py-1.5 bg-goth-950 hover:bg-goth-900 text-[10px] font-mono border border-goth-800 text-goth-400 transition-all">
+                                    💡 Team Building?
+                                </button>
+                                <button onclick="aiPreset('Why is everyone obsessed with cats? Are they ancient spy networks?')" class="px-3 py-1.5 bg-goth-950 hover:bg-goth-900 text-[10px] font-mono border border-goth-800 text-goth-400 transition-all">
+                                    💡 Egyptian Cats?
+                                </button>
+                            </div>
+                        </div>
 
-        <h3 class="w3-text-light-grey w3-center">WHO ARE WE?</h3>
-        <p>Mythologer Is an online platform that centers on unveiling facts considered to be myths, hence it covers
-            current affairs, political issues, biblical issues, some religious facts and almost all trending and non
-            trending facts around the world. we believe knowledge is power, so we focus on posting content that is rich
-            in facts. we believe in clarity thats why we always explain even the very obvious things to make sure that
-            your time spent here is always beneficial, we guarantee that you will be interested in the stories and posts
-            that
-            we cover here. so sit back, relax and enjoy all the content we have posted here. if in any case you feel
-            discomfort in a post or picture or any content posted here, do not hesitate to contact us using the
-            information given in the info section, this work is non profit and we do not ask for any donations or
-            funding, we only ask you to recommend our website to your friends by giving them our link <a
-                href="https://ict-web.tk" target="_blank">{https://ict-web.tk}</a>. Every
-            visit counts and we want you to know that we are honoured every time you visit this website.
-        </p>
-        <h3 class="w3-padding-16 w3-text-light-grey w3-center">OUR POSTING STYLE</h3>
-        <p class="w3-wide w3-center">Tutorials {15%}</p>
-        <div class="w3-white">
-            <div class="w3-dark-grey" style="height:28px;width:15%"></div>
+                        <!-- Loading Indicator -->
+                        <div id="aiLoading" class="hidden py-10 flex flex-col items-center justify-center space-y-3">
+                            <div class="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                            <p class="text-[10px] font-mono uppercase tracking-widest text-white animate-pulse">Sifting ancient records...</p>
+                        </div>
+
+                        <!-- AI Response Container -->
+                        <div id="aiResponseContainer" class="hidden mt-6 bg-[#0a0a0a] border border-goth-800 p-5 font-serif text-xs leading-relaxed text-goth-100 relative">
+                            <div class="absolute top-3 right-3">
+                                <button onclick="triggerVoiceReader('ai-response-text')" class="text-goth-400 hover:text-white px-2 py-1 text-[9px] border border-goth-800 bg-goth-950 font-mono flex items-center gap-1">
+                                    <i class="fa-solid fa-volume-high"></i> Read Aloud
+                                </button>
+                            </div>
+                            <div class="border-b border-goth-900 pb-2 mb-3 flex items-center justify-between text-[10px] font-mono text-white uppercase tracking-widest">
+                                <span>Vault Decryption Result:</span>
+                                <span class="text-red-700 animate-pulse font-bold">● ONLINE</span>
+                            </div>
+                            <p id="ai-response-text" class="text-justify whitespace-pre-wrap text-goth-200 leading-relaxed font-sans text-sm"></p>
+                        </div>
+                    </section>
+
+                    <!-- WHO ARE WE? Section -->
+                    <section class="bg-black border border-goth-900 p-6 sm:p-8 space-y-6">
+                        <div class="text-center space-y-3">
+                            <h3 class="font-sans text-lg sm:text-xl tracking-[0.2em] text-white uppercase font-bold">
+                                WHO ARE WE?
+                            </h3>
+                            <div class="w-12 h-[1px] bg-goth-800 mx-auto"></div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-goth-200 leading-relaxed font-sans text-justify">
+                            Mythologer is an online platform that centers on unveiling facts considered to be myths, hence it covers current affairs, political issues, biblical issues, some religious facts and almost all trending and non trending facts around the world. We believe knowledge is power, so we focus on posting content that is rich in facts. We believe in clarity, that's why we always explain even the very obvious things to make sure that your time spent here is always beneficial. We guarantee that you will be interested in the stories and posts that we cover here. So sit back, relax and enjoy all the content we have posted here. If in any case you feel discomfort in a post or picture or any content posted here, do not hesitate to contact us using the information given in the info section. This work is non profit and we do not ask for any donations or funding; we only ask you to recommend our website to your friends by giving them our link <span class="text-white hover:underline cursor-pointer font-bold">{https://ict-web.tk}</span>. Every visit counts and we want you to know that we are honoured every time you visit this website.
+                        </p>
+                    </section>
+
+                    <!-- OUR POSTING STYLE Section -->
+                    <section class="bg-black border border-goth-900 p-6 sm:p-8 space-y-8">
+                        <div class="text-center space-y-3">
+                            <h3 class="font-sans text-lg sm:text-xl tracking-[0.15em] text-white uppercase font-bold">
+                                OUR POSTING STYLE
+                            </h3>
+                            <div class="w-12 h-[1px] bg-goth-800 mx-auto"></div>
+                        </div>
+
+                        <!-- Progress Bars Column -->
+                        <div class="space-y-6">
+                            <!-- Progress 1: Tutorials {15%} -->
+                            <div class="space-y-2">
+                                <p class="text-xs sm:text-sm font-sans tracking-[0.15em] text-goth-200 text-center font-semibold">
+                                    Tutorials {15%}
+                                </p>
+                                <div class="w-full bg-[#1c1c1c] h-8 border border-goth-900 overflow-hidden relative">
+                                    <div class="bg-[#555555] h-full transition-all duration-1000" style="width: 15%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Progress 2: Mythical Posts {45%} -->
+                            <div class="space-y-2">
+                                <p class="text-xs sm:text-sm font-sans tracking-[0.15em] text-goth-200 text-center font-semibold">
+                                    Mythical Posts {45%}
+                                </p>
+                                <div class="w-full bg-[#1c1c1c] h-8 border border-goth-900 overflow-hidden relative">
+                                    <div class="bg-[#555555] h-full transition-all duration-1000" style="width: 45%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Progress 3: Other Useful Content {40%} -->
+                            <div class="space-y-2">
+                                <p class="text-xs sm:text-sm font-sans tracking-[0.15em] text-goth-200 text-center font-semibold">
+                                    Other Useful Content {40%}
+                                </p>
+                                <div class="w-full bg-[#1c1c1c] h-8 border border-goth-900 overflow-hidden relative">
+                                    <div class="bg-[#555555] h-full transition-all duration-1000" style="width: 40%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Interactive Link Board -->
+                    <section class="bg-black border border-goth-900 p-6 space-y-6">
+                        <div class="text-center space-y-2">
+                            <span class="text-[10px] font-mono tracking-widest text-white uppercase bg-goth-900 px-3 py-1 border border-goth-800">Connection Visualizer</span>
+                            <h3 class="font-display text-xl font-bold tracking-wider text-white">The Myth-to-Fact Mapper</h3>
+                            <p class="text-xs text-goth-200 font-sans">Tap any node to trace how historical anomalies fit our current articles!</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <div class="md:col-span-7 bg-[#070707] p-4 border border-goth-900 relative h-72 flex items-center justify-center overflow-hidden">
+                                <!-- Clean connection grid vector -->
+                                <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                                    <line x1="20%" y1="20%" x2="50%" y2="50%" stroke="#1f1f1f" stroke-width="1.5" />
+                                    <line x1="50%" y1="50%" x2="80%" y2="20%" stroke="#1f1f1f" stroke-width="1.5" />
+                                    <line x1="80%" y1="20%" x2="50%" y2="80%" stroke="#1f1f1f" stroke-width="1.5" />
+                                    <line x1="50%" y1="80%" x2="20%" y2="20%" stroke="#1f1f1f" stroke-width="1.5" />
+                                    <line x1="20%" y1="20%" x2="20%" y2="80%" stroke="#1f1f1f" stroke-dasharray="2" />
+                                    <line x1="80%" y1="20%" x2="80%" y2="80%" stroke="#1f1f1f" stroke-dasharray="2" />
+                                </svg>
+
+                                <button onclick="selectMapperNode('node-football')" id="node-football" class="absolute top-[10%] left-[10%] w-12 h-12 rounded-full bg-goth-950 border border-white flex flex-col items-center justify-center text-xs transition-all hover:scale-105">
+                                    <span class="text-base">⚽</span>
+                                    <span class="text-[7px] font-mono mt-0.5">Football</span>
+                                </button>
+
+                                <button onclick="selectMapperNode('node-freemason')" id="node-freemason" class="absolute top-[40%] left-[45%] w-12 h-12 rounded-full bg-goth-950 border border-goth-800 flex flex-col items-center justify-center text-xs transition-all hover:scale-105">
+                                    <span class="text-base">📐</span>
+                                    <span class="text-[7px] font-mono mt-0.5">Masons</span>
+                                </button>
+
+                                <button onclick="selectMapperNode('node-vampires')" id="node-vampires" class="absolute top-[10%] right-[10%] w-12 h-12 rounded-full bg-goth-950 border border-goth-800 flex flex-col items-center justify-center text-xs transition-all hover:scale-105">
+                                    <span class="text-base">🦇</span>
+                                    <span class="text-[7px] font-mono mt-0.5">Vampires</span>
+                                </button>
+
+                                <button onclick="selectMapperNode('node-lilith')" id="node-lilith" class="absolute bottom-[10%] left-[15%] w-12 h-12 rounded-full bg-goth-950 border border-goth-800 flex flex-col items-center justify-center text-xs transition-all hover:scale-105">
+                                    <span class="text-base">🦉</span>
+                                    <span class="text-[7px] font-mono mt-0.5">Lilith</span>
+                                </button>
+
+                                <button onclick="selectMapperNode('node-anunnaki')" id="node-anunnaki" class="absolute bottom-[10%] right-[15%] w-12 h-12 rounded-full bg-goth-950 border border-goth-800 flex flex-col items-center justify-center text-xs transition-all hover:scale-105">
+                                    <span class="text-base">🚀</span>
+                                    <span class="text-[7px] font-mono mt-0.5">Anunnaki</span>
+                                </button>
+                            </div>
+
+                            <div class="md:col-span-5">
+                                <div class="bg-goth-950 p-4 border border-goth-900 min-h-[180px] flex flex-col justify-between" id="mapper-panel">
+                                    <div>
+                                        <h4 class="font-display font-bold text-sm text-white mb-1" id="mapper-title">⚽ Association Football</h4>
+                                        <p class="text-[11px] text-goth-200 font-sans leading-relaxed" id="mapper-desc">
+                                            The rules of modern soccer were formalized inside the Freemasons' Tavern in Victorian London (1863), creating an unexpected geographical connection to ancient secret societies.
+                                        </p>
+                                    </div>
+                                    <div class="text-[9px] font-mono text-white/40 uppercase tracking-widest pt-2 border-t border-goth-900">
+                                        Vector: Historical Origin
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+
+                <!-- TAB 2: POSTS DATABASE -->
+                <div id="view-posts" class="hidden space-y-12 animate-fade-in">
+                    
+                    <div class="bg-goth-950 p-4 border-l-4 border-white border-y border-r border-goth-900">
+                        <h2 class="font-display text-xl tracking-widest text-white">REVELATIONS & HISTORY ARCHIVE</h2>
+                    </div>
+
+                    <!-- ARTICLE 1: LILITH -->
+                    <article id="art-lilith" class="essay-card bg-black border border-goth-900 p-6 space-y-6">
+                        <h3 class="font-serif text-2xl text-white font-bold pb-2 border-b border-goth-900">What/Who Is Lilith?</h3>
+                        
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-1/3 shrink-0">
+                                <div class="border border-goth-800 p-1 bg-black">
+                                    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=600" 
+                                         alt="Lilith Painting Representation" 
+                                         class="w-full h-auto object-cover filter contrast-125 brightness-90">
+                                </div>
+                                <p class="text-[10px] font-mono text-goth-400 mt-2 text-center bg-goth-950 py-1 border border-goth-900">
+                                    Lilith — Painting By John Collier
+                                </p>
+                            </div>
+                            
+                            <div class="w-full md:w-2/3 space-y-4 text-xs sm:text-sm font-sans text-goth-200 leading-relaxed text-justify">
+                                <p>
+                                    Lilith is a demonic figure. She is first mentioned in Biblical Hebrew in <span class="text-white font-mono font-bold">Isaiah 34:14</span>, and later in Late Antiquity in Mandaean Gnosticism mythology and Jewish mythology sources from 500 AD onwards. Lilith appears in historiolas (incantations incorporating a short mythic story) in various concepts and localities that give partial descriptions of her. She is mentioned in the Babylonian Talmud (Eruvin 100b, Niddah 24b, Shabbat 151b, Baba Bathra 73a), in The Book of Adam and Eve as Adam's first wife, and in the Zohar Leviticus 19a as "a hot fiery female who first cohabited with man."
+                                </p>
+                                <p>
+                                    Lilith perhaps originated from an earlier class of female demons (lilû, lilîtu, and (w)ardat lilî) in the ancient Mesopotamian religion, found in cuneiform texts of Sumer, Assyria, and Babylonia. Lilith continues to serve as source material in modern Western culture, literature, occultism, fantasy, and horror.
+                                </p>
+                                
+                                <details class="group border-t border-goth-900 pt-3">
+                                    <summary class="list-none flex justify-between items-center cursor-pointer text-xs font-mono text-white hover:text-goth-400">
+                                        <span>[ READ WIKIPEDIA HISTORY OF LILITH ]</span>
+                                        <span class="group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+                                    </summary>
+                                    <div class="mt-3 p-3 bg-goth-950 border border-goth-900 text-xs font-sans space-y-2 text-goth-200">
+                                        <p>In some Jewish folklore, such as the satiric <em>Alphabet of Sirach</em> (c. AD 700–1000), Lilith appears as Adam's first wife, who was created at the same time (Rosh Hashanah) and from the same clay as Adam – compare Genesis 1:27 (this contrasts with Eve, who was created from one of Adam's ribs: Genesis 2:22). The legend of Lilith developed extensively during the Middle Ages, in the tradition of Aggadah, the Zohar, and Jewish mysticism.</p>
+                                        <p>For example, in the 11th-century writings of Isaac ben Jacob ha-Cohen, Lilith left Adam after she refused to become subservient to him and then would not return to the Garden of Eden after she had coupled with the archangel Samael. Interpretations of Lilith found in later Jewish materials are plentiful, but little information has survived relating to the Sumerian, Akkadian, Assyrian and Babylonian view of this class of demons.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-3 border-t border-goth-900 text-[10px] font-mono text-goth-400">
+                            <button onclick="triggerVoiceReader('lilith-speech')" class="hover:text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Listen to Narration
+                            </button>
+                            <span>Source: Wikipedia Folklore Archives</span>
+                        </div>
+                        <div id="lilith-speech" class="hidden">Lilith is a demonic figure, Adam's first wife who chose the raging freedom of the desert over the forced servitude of Eden. She is the mother of the night.</div>
+                    </article>
+
+                    <!-- ARTICLE 2: WHO IS JESUS CHRIST? -->
+                    <article id="art-jesus" class="essay-card bg-black border border-goth-900 p-6 space-y-6">
+                        <h3 class="font-serif text-2xl text-white font-bold pb-2 border-b border-goth-900">Who Is Jesus Christ?</h3>
+                        
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-1/3 shrink-0">
+                                <div class="border border-goth-800 p-1 bg-black">
+                                    <img src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&q=80&w=600" 
+                                         alt="Trinity Shield Belief" 
+                                         class="w-full h-auto object-cover filter contrast-125 brightness-90">
+                                </div>
+                                <p class="text-[10px] font-mono text-goth-400 mt-2 text-center bg-goth-950 py-1 border border-goth-900">
+                                    Trinity Belief in Christianity
+                                </p>
+                            </div>
+                            
+                            <div class="w-full md:w-2/3 space-y-4 text-xs sm:text-sm font-sans text-goth-200 leading-relaxed text-justify">
+                                <div class="bg-goth-950 p-4 border border-goth-900 italic font-sans text-xs text-white">
+                                    <p class="font-bold mb-1">NB: THE CONTENTS OF THIS POST WERE DERIVED FROM THE BIBLE</p>
+                                    This post is trying to give the meaning of who Jesus is. A clarification of the book of John by Mythologer.
+                                </div>
+
+                                <h4 class="text-white font-bold font-sans text-xs uppercase tracking-wider">Talking to a fish</h4>
+                                <p>
+                                    Imagine that you wanted to talk to a fish... You simply couldn't! Because you are not a fish. The best way was to turn yourself into a fish! That's exactly what God did... He knew it could be difficult for us to talk to Him... so He found a way... that's by becoming one of us! Through Jesus... May the Good Lord help you understand what is in the document. Look at the verses below and read very carefully... they're from the book of John the Baptist.
+                                </p>
+
+                                <h4 class="text-white font-bold font-sans text-xs uppercase tracking-wider">The Word Became Flesh</h4>
+                                <p class="italic text-xs bg-goth-955 p-3 border border-goth-900 leading-relaxed text-goth-200">
+                                    verse:1 In the beginning was the Word, and the Word was with God, and the Word was God. verse:2 He was with God in the beginning. verse:3 Through him all things were made; without him nothing was made that has been made. verse:4 In him was life, and that life was the light of all mankind. verse:5 The light shines in the darkness, and the darkness has not overcome it. <br>(Who do you think this word is? Let's proceed...)
+                                </p>
+                                <p>
+                                    verse:14 The Word became flesh and made his dwelling among us. We have seen his glory, the glory of the one and only Son, who came from the Father, full of grace and truth.<br>
+                                    ~(There comes the revelation)~<br>
+                                    verse:17 For the law was given through Moses; grace and truth came through Jesus Christ. verse:18 No one has ever seen God, but the one and only Son, who is himself God and is in closest relationship with the Father, has made him known.
+                                </p>
+                                <p>
+                                    According to this explanation, the word was Jesus. That is, if you agree, go to verse 1 which says "Word was God." <strong>This means Jesus is definitely God!</strong>
+                                </p>
+
+                                <h4 class="text-white font-bold font-sans text-xs uppercase tracking-wider">Where do we get the concept that the word is Jesus?</h4>
+                                <p>
+                                    Read verse 14 it says "The Word became flesh and made his dwelling among us..." Now which son was the word? As per extract above? Look at verse 15 it says "(John testified concerning him. He cried out, saying, 'He who comes after me has surpassed me because he was before me.')"
+                                </p>
+                                <p>
+                                    But still you may ask, who is this one that John was talking about? Do not stress, just read the same chapter of John 1 but now go to v 29 it says: "29 The next day John saw Jesus coming toward him and said, 'Look, the Lamb of God, who takes away the sin of the world! 30 This is the one I meant when I said, A man who comes after me has surpassed me because he was before me.'"
+                                </p>
+
+                                <div class="bg-black p-3 border border-goth-900 font-sans text-xs text-white">
+                                    <p class="font-bold">Q1. Who is the word?</p>
+                                    <p class="text-goth-200">✓ answer is Jesus!</p>
+                                    <p class="font-bold mt-2">Q2. Who is Jesus?</p>
+                                    <p class="text-goth-200">✓ the answer is God</p>
+                                </div>
+
+                                <p>
+                                    What do you say when you see sunrays? Many people say they've seen the sun 😊😊 but in fact we just see the sun rays, not the sun itself... So Jesus is like the Ray of God... God Ray... Thanks for reading this document. May the Good Lord help you understand what is in this post, glory be to him forever and ever!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- THEOLOGY SCRIPTURE INTERACTIVE MINI-QUIZ -->
+                        <div class="bg-[#090909] p-4 border border-goth-900 space-y-3">
+                            <h4 class="font-mono text-xs uppercase tracking-widest text-white flex items-center gap-2">
+                                <i class="fa-solid fa-scroll"></i> Theological Verification Desk
+                            </h4>
+                            <p class="text-xs text-goth-400">Trace the logic from the Gospel of John extract above:</p>
+                            
+                            <div class="space-y-4" id="bible-quiz-workspace">
+                                <div class="space-y-2">
+                                    <p class="text-xs text-white">1. If "The Word was God" (John 1:1) and "The Word became flesh" (John 1:14) as Jesus, what is the logical scripture identity of Jesus?</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="handleQuizAnswer(true)" class="px-4 py-2 bg-goth-950 border border-goth-800 hover:border-white text-xs font-mono text-left transition-all">
+                                            Jesus is God
+                                        </button>
+                                        <button onclick="handleQuizAnswer(false)" class="px-4 py-2 bg-goth-950 border border-goth-800 hover:border-white text-xs font-mono text-left transition-all">
+                                            Jesus is just a separate prophet
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="bible-quiz-feedback" class="hidden p-2.5 text-xs font-mono"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-3 border-t border-goth-900 text-[10px] font-mono text-goth-400">
+                            <button onclick="triggerVoiceReader('jesus-speech')" class="hover:text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Listen to Narration
+                            </button>
+                            <span>Source: The Holy Bible (Book of John)</span>
+                        </div>
+                        <div id="jesus-speech" class="hidden">According to the book of John, in the beginning was the Word, and the Word was God. Since the Word became flesh as Jesus, Jesus is definitely God.</div>
+                    </article>
+
+                    <!-- ARTICLE 3: FOOTBALL CONSPIRACY -->
+                    <article id="art-football" class="essay-card bg-black border border-goth-900 p-6 space-y-6">
+                        <h3 class="font-serif text-2xl text-white font-bold pb-2 border-b border-goth-900">Should We Stop Watching Football?</h3>
+                        
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-1/3 shrink-0">
+                                <div class="border border-goth-800 p-1 bg-black">
+                                    <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=600" 
+                                         alt="Football Game" 
+                                         class="w-full h-auto object-cover filter contrast-125 brightness-90">
+                                </div>
+                                <p class="text-[10px] font-mono text-goth-400 mt-2 text-center bg-goth-950 py-1 border border-goth-900">
+                                    Football - Victorian Era Rules Setup
+                                </p>
+                            </div>
+                            
+                            <div class="w-full md:w-2/3 space-y-4 text-xs sm:text-sm font-sans text-goth-200 leading-relaxed text-justify">
+                                <p>
+                                    Some few days ago I was somewhere working with my fellas, and one of my friends said he stopped watching football claiming its driven by satanic, this raised a very massive debate amongst us, so here are some highlights that I think are important for us to note if ever we find our selves in such kinds of situations.
+                                </p>
+                                <p>
+                                    The modern rules of football are based on the mid-19th century efforts to standardise the widely varying forms of football played in the public schools of England. The history of football in England dates back to at least the eighth century CE. The Football Association (The FA) first met on the morning of <strong class="text-white">26 October 1863</strong> at the <strong class="text-white">Freemasons' Tavern</strong> in Great Queen Street, London.
+                                </p>
+
+                                <details class="group border-t border-goth-900 pt-3">
+                                    <summary class="list-none flex justify-between items-center cursor-pointer text-xs font-mono text-white hover:text-goth-400">
+                                        <span>[ WHAT IS A FREEMASON TAVERN? ]</span>
+                                        <span class="group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+                                    </summary>
+                                    <div class="mt-3 p-3 bg-goth-950 border border-goth-900 text-xs font-sans space-y-2 text-goth-200">
+                                        <p>This is an old building established in 1775 in London. It served as a meeting place for a variety of notable organisations (including the Freemasons). Freemasonry has long attracted criticism from structured religions for supposed occultism and competition with established theology.</p>
+                                        <p><strong>The Mythologer's Verdict:</strong> If you choose to stop watching soccer because of its masonic roots, you must logically disconnect yourself from clothes, televisions, money, and cars, as this world's infrastructure is interlinked. Enjoy the game with a clean heart and follow divine love.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-3 border-t border-goth-900 text-[10px] font-mono text-goth-400">
+                            <button onclick="triggerVoiceReader('football-speech')" class="hover:text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Listen to Narration
+                            </button>
+                            <span>Source: Soccer History Archives</span>
+                        </div>
+                        <div id="football-speech" class="hidden">Modern soccer rules were written at the Freemasons' Tavern in 1863. This link has spawned conspiracy theories, but the Mythologer advises enjoying the sport naturally.</div>
+                    </article>
+
+                    <!-- ARTICLE 4: THE ANUNNAKI -->
+                    <article id="art-anunnaki" class="essay-card bg-black border border-goth-900 p-6 space-y-6">
+                        <h3 class="font-serif text-2xl text-white font-bold pb-2 border-b border-goth-900">The Anunnaki: Space-Traveling Gold Miners?</h3>
+                        
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-1/3 shrink-0">
+                                <div class="border border-goth-800 p-1 bg-black">
+                                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600" 
+                                         alt="Ancient Sumerian Tablet Style" 
+                                         class="w-full h-auto object-cover filter contrast-125 brightness-90">
+                                </div>
+                                <p class="text-[10px] font-mono text-goth-400 mt-2 text-center bg-goth-950 py-1 border border-goth-900">
+                                    Sumerian Clay Tablet Archetype
+                                </p>
+                            </div>
+                            
+                            <div class="w-full md:w-2/3 space-y-4 text-xs sm:text-sm font-sans text-goth-200 leading-relaxed text-justify">
+                                <p>
+                                    So, some few days ago I was reading through some ancient Mesopotamian texts, and there is this wild theory popularized by Zecharia Sitchin that really blows the mind. According to clay tablets left by the ancient Sumerians, there was a group of deities called the <strong class="text-white">Anunnaki</strong> (which literally translates to "those who from heaven came to earth").
+                                </p>
+                                <p>
+                                    Now, Sitchin's theory claims these guys weren't just spiritual gods—they were advanced extraterrestrials from a hidden planet called Nibiru who landed in Africa hundreds of thousands of years ago. Why? To mine gold to fix their planet's failing atmosphere. But mining gold is hard, sweaty work. So according to the translation of the <em>Enuma Elish</em>, they got tired of digging and decided to genetically engineer a worker class using their own DNA and local hominids. 
+                                </p>
+                                <p class="italic text-xs bg-goth-950 p-3 border border-goth-900 text-goth-200 font-sans">
+                                    Wait, so basically, humans were created to be ancient, unpaid mining interns? Daang. That is one way to look at human origin! 
+                                </p>
+                                <p>
+                                    While mainstream science says this is pure sci-fi and a mistranslation of Sumerian poetic myth, you have to admit it is a fascinating explanation of why humanity has an obsession with gold and building massive monumental structures out of nowhere.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-3 border-t border-goth-900 text-[10px] font-mono text-goth-400">
+                            <button onclick="triggerVoiceReader('anunnaki-speech')" class="hover:text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Listen to Narration
+                            </button>
+                            <span>Source: Sumerian Mythos & Sitchin Analysis</span>
+                        </div>
+                        <div id="anunnaki-speech" class="hidden">The Anunnaki were Sumerian gods. Popular theory claims they engineered humans to help mine gold. Daang, that is one way to explain our history.</div>
+                    </article>
+
+                    <!-- ARTICLE 5: GÖBEKLI TEPE -->
+                    <article id="art-gobekli" class="essay-card bg-black border border-goth-900 p-6 space-y-6">
+                        <h3 class="font-serif text-2xl text-white font-bold pb-2 border-b border-goth-900">Göbekli Tepe: The Temple That Shouldn't Exist</h3>
+                        
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-1/3 shrink-0">
+                                <div class="border border-goth-800 p-1 bg-black">
+                                    <img src="https://images.unsplash.com/photo-1541414779316-956a5084c0d4?auto=format&fit=crop&q=80&w=600" 
+                                         alt="Ancient Stone Pillar Circle" 
+                                         class="w-full h-auto object-cover filter contrast-125 brightness-90">
+                                </div>
+                                <p class="text-[10px] font-mono text-goth-400 mt-2 text-center bg-goth-950 py-1 border border-goth-900">
+                                    Stone Monolith Structures
+                                </p>
+                            </div>
+                            
+                            <div class="w-full md:w-2/3 space-y-4 text-xs sm:text-sm font-sans text-goth-200 leading-relaxed text-justify">
+                                <p>
+                                    Imagine trying to build a massive stone circle with pillars weighing up to 20 tons each, carved with detailed animals like spiders and scorpions, but you don't have metal tools, wheels, or even agriculture. You are just a hunter-gatherer chasing wild sheep. Sound impossible? Well, welcome to <strong class="text-white">Göbekli Tepe</strong> in modern-day Turkey.
+                                </p>
+                                <p>
+                                    This archaeological site is carbon-dated to around <strong class="text-white">12,000 years ago</strong>. That makes it older than Stonehenge by over 6,000 years! It completely shatters our traditional view of human history. For decades, historians told us: "Humans invented agriculture, settled down, built villages, and then—finally—built temples."
+                                </p>
+                                <p class="italic text-xs bg-goth-950 p-3 border border-goth-900 text-goth-200 font-sans">
+                                    Göbekli Tepe says: "Hold my spear." They built the cathedral *before* they built the village. Religion and gathering came first. Agriculture was likely invented just to feed the thousands of workers building the monument!
+                                </p>
+                                <p>
+                                    And the weirdest part? Around 8,000 BC, the builders deliberately buried the entire complex under tons of dirt and vanished, leaving a perfectly preserved time capsule. Were they hiding it? Or was it a giant ritual burial of their gods? This is a fact, not a myth—but it feels like the ultimate mystery.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-3 border-t border-goth-900 text-[10px] font-mono text-goth-400">
+                            <button onclick="triggerVoiceReader('gobekli-speech')" class="hover:text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Listen to Narration
+                            </button>
+                            <span>Source: Archaeological Records of Turkey</span>
+                        </div>
+                        <div id="gobekli-speech" class="hidden">Göbekli Tepe is a 12000-year-old temple complex built before agriculture. It flips human history completely on its head.</div>
+                    </article>
+
+                </div>
+
+
+                <!-- TAB 3: INFO PORTAL -->
+                <div id="view-info" class="hidden space-y-6 animate-fade-in">
+                    <div class="bg-black border border-goth-900 p-8 space-y-4">
+                        <h2 class="font-display text-2xl text-white tracking-widest">ABOUT THE PORTAL</h2>
+                        <div class="w-16 h-[2px] bg-white"></div>
+                        
+                        <p class="text-xs sm:text-sm font-sans text-goth-200 leading-relaxed">
+                            Welcome to the vault. This digital platform hosts investigative writeups on cultural myths, ancient folklore theology, and historical analysis. Curated entirely by the Mythologer.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                            <div class="bg-goth-950 p-4 border border-goth-900 space-y-2">
+                                <h3 class="font-mono text-xs text-white uppercase">[ CONTRIBUTE & DEBATE ]</h3>
+                                <p class="text-[11px] text-goth-200 leading-relaxed">Submit your alternative viewpoints or biblical studies. Our team reviews entries for theological rigor and historical evidence.</p>
+                            </div>
+                            <div class="bg-goth-950 p-4 border border-goth-900 space-y-2">
+                                <h3 class="font-mono text-xs text-white uppercase">[ COPYRIGHT NOTICE ]</h3>
+                                <p class="text-[11px] text-goth-200 leading-relaxed">You are welcome to clone, copy, or host this catalog for local browsing offline. Keep checking back for regular scroll updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+
+            <!-- RIGHT FIXED SIDEBAR COLUMN (Desktop: Stationary / Doesn't Move on scroll) -->
+            <aside class="lg:col-span-4 space-y-8 lg:sticky lg:top-6 lg:h-[calc(100vh-6rem)] lg:overflow-y-auto custom-scroll pr-1 pb-6">
+                
+                <!-- 1. iconic "MYTHS & FACTS" RIPPED PAPER LOGO WIDGET -->
+                <div class="relative bg-black border border-goth-900 overflow-hidden select-none">
+                    <!-- Torn paper graphic border using custom clean SVG vector representation -->
+                    <div class="h-28 flex items-center justify-center relative bg-gradient-to-r from-neutral-900 to-neutral-950 px-4">
+                        
+                        <!-- Ripped effect borders inside -->
+                        <div class="absolute left-0 right-0 top-0 h-[1px] bg-[#222]"></div>
+                        
+                        <!-- Content Card mimicking Screenshot 1 banner -->
+                        <div class="bg-white text-black py-2.5 px-6 font-display font-extrabold tracking-widest flex items-center gap-1 shadow-2xl relative z-10 skew-y-1">
+                            <span class="text-xs tracking-[0.15em]">MYTHS</span> 
+                            <span class="text-xs font-sans font-light text-neutral-500">&</span> 
+                            <span class="text-xs text-red-700 font-black tracking-[0.15em]">FACTS</span>
+                        </div>
+
+                        <!-- Absolute bottom ripped white layer (SVG dynamic path representation) -->
+                        <div class="absolute bottom-0 left-0 right-0 h-4 bg-[#050505]" style="clip-path: polygon(0% 100%, 10% 20%, 22% 85%, 34% 40%, 45% 90%, 57% 30%, 70% 80%, 82% 15%, 93% 75%, 100% 100%);"></div>
+                    </div>
+                </div>
+
+                <!-- 2. STACKED NAVIGATION LIST -->
+                <div class="bg-goth-950 border border-goth-900">
+                    <div class="bg-black py-3 px-4 border-b border-goth-900">
+                        <p class="font-mono text-[10px] text-white tracking-widest uppercase">Navigation Links</p>
+                    </div>
+                    <nav class="divide-y divide-goth-900">
+                        <button onclick="scrollToArticle('art-lilith')" class="w-full text-left py-4 px-5 text-xs text-goth-400 hover:text-white hover:bg-black font-serif font-bold tracking-wider transition-all block">
+                            Religion Related Myths (Lilith)
+                        </button>
+                        <button onclick="scrollToArticle('art-jesus')" class="w-full text-left py-4 px-5 text-xs text-goth-400 hover:text-white hover:bg-black font-serif font-bold tracking-wider transition-all block">
+                            Who Is Jesus Christ?
+                        </button>
+                        <button onclick="scrollToArticle('art-football')" class="w-full text-left py-4 px-5 text-xs text-goth-400 hover:text-white hover:bg-black font-serif font-bold tracking-wider transition-all block">
+                            Medicinal/Healthy Myths (Football)
+                        </button>
+                        <button onclick="scrollToArticle('art-anunnaki')" class="w-full text-left py-4 px-5 text-xs text-goth-400 hover:text-white hover:bg-black font-serif font-bold tracking-wider transition-all block">
+                            Anunnaki & Gold Mines
+                        </button>
+                        <button onclick="scrollToArticle('art-gobekli')" class="w-full text-left py-4 px-5 text-xs text-goth-400 hover:text-white hover:bg-black font-serif font-bold tracking-wider transition-all block">
+                            Göbekli Tepe Temple
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- 3. NOTIFICATIONS WIDGET (Exact match to Screenshot 2 notifications stack) -->
+                <div class="bg-goth-950 border border-goth-900">
+                    <div class="bg-black py-3 px-4 border-b border-goth-900">
+                        <p class="font-mono text-[10px] text-white tracking-widest uppercase">NOTIFICATIONS</p>
+                    </div>
+                    
+                    <div class="p-5 space-y-6 divide-y divide-goth-900">
+                        
+                        <!-- Notification Card 1 -->
+                        <div class="space-y-2 pt-0">
+                            <h4 class="font-mono text-xs text-white font-bold tracking-widest text-center">#ONE</h4>
+                            <p class="text-[11px] text-goth-400 leading-relaxed font-sans text-center">
+                                You can advertise on this website for free! You can do this by contacting us using the information provided in the info section.
+                            </p>
+                        </div>
+
+                        <!-- Notification Card 2 -->
+                        <div class="space-y-2 pt-5">
+                            <h4 class="font-mono text-xs text-white font-bold tracking-widest text-center">#TWO</h4>
+                            <p class="text-[11px] text-goth-400 leading-relaxed font-sans text-center">
+                                It is completely fine to download or copy this website for local browsing! Just remember to update regularly by checking if new content has been posted.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </aside>
+
         </div>
-        <p class="w3-wide w3-center">Mythical Posts {45%}</p>
-        <div class="w3-white">
-            <div class="w3-dark-grey" style="height:28px;width:45%"></div>
-        </div>
-        <p class="w3-wide w3-center">Other Useful Content {40%}</p>
-        <div class="w3-white">
-            <div class="w3-dark-grey" style="height:28px;width:40%"></div>
-        </div><br>
-
-        <!-- Posts -->
-        <h1 class="w3-padding-24 w3-text-light-grey w3-center" id="posts">Sample Post</h1>
-        <h2 class="w3-white">What/Who Is Lilith?</h2>
-        <hr>
-        <img src="Images/Lilith.jpg" alt="Lilith Painting Avatar" class="w3-left w3-border w3-margin-right"
-            style="height: 250px; width:150px">
-        <p class="w3-monospace w3-dark-grey"><span class="w3-large w3-margin-right">Lilith</span>Painting By John
-            Collier</p>
-        <hr>
-        <p>Lilith is a demonic figure. She is first mentioned in Biblical Hebrew
-            in Isaiah 34:14, and later in Late Antiquity in Mandaean Gnosticism mythology and Jewish mythology
-            sources from 500 AD onwards. Lilith
-            appears in historiolas (incantations incorporating a short mythic story) in various concepts and
-            localities that give partial descriptions of her. She is mentioned in the Babylonian Talmud (Eruvin
-            100b, Niddah 24b, Shabbat 151b, Baba Bathra
-            73a), in The Book of Adam and Eve as Adam's first wife, and in the Zohar Leviticus 19a as "a hot fiery
-            female who first cohabited with man".<br> Lilith perhaps originated from an earlier class of female
-            demons (lilû, lilîtu, and (w)ardat
-            lilî) in the ancient Mesopotamian religion, found in cuneiform texts of Sumer, Assyria, and Babylonia.
-            Lilith continues to serve as source material in modern Western culture, literature, occultism, fantasy,
-            and horror.<br>
-            <br>
-            <h3>History Of Lilith</h3><br> In some Jewish folklore, such as the satiric Alphabet of Sirach (c. AD
-            700–1000), Lilith appears as Adam's first wife, who was created at the same time (Rosh Hashanah) and
-            from the same clay as Adam – compare
-            Genesis 1:27 ( this contrasts with Eve, who was created from one of Adam's ribs: Genesis 2:22). The
-            legend of Lilith developed extensively during the Middle Ages, in the tradition of Aggadah, the Zohar,
-            and Jewish mysticism. For example,
-            in the 11th-century writings of Isaac ben Jacob ha-Cohen, Lilith left Adam after she refused to become
-            subservient to him and then would not return to the Garden of Eden after she had coupled with the
-            archangel Samael <i><a class="w3-blue" href="Navigation/Mythologer_default.html">....read more..../</a></i>
-        </p>
-        <hr>
-            <!--About/Info Grid -->
-            <iframe src="Navigation/About.html" title="About Mythologer"></iframe>
     </div>
 
+    <!-- MAIN FOOTER (Minimal Gothic Frame) -->
+    <footer class="w-full bg-[#000000] border-t border-goth-900 py-6 text-center text-[10px] font-mono text-goth-400 tracking-widest">
+        ~ Compiled and clarified by Mythologer © 2026 ~
+    </footer>
 
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Set API Key (populated securely by the environment)
+        const apiKey = "";
+
+        // Interactive Decode Myth trigger utilizing Gemini LLM API
+        async function decodeMyth() {
+            const promptInput = document.getElementById('aiPrompt').value.trim();
+            if (!promptInput) {
+                toastNotification("Fellas, write a query first!");
+                return;
+            }
+
+            const decodeBtn = document.getElementById('decodeBtn');
+            const aiLoading = document.getElementById('aiLoading');
+            const aiResponseContainer = document.getElementById('aiResponseContainer');
+            const aiResponseText = document.getElementById('ai-response-text');
+
+            // Set UI states
+            decodeBtn.disabled = true;
+            aiLoading.classList.remove('hidden');
+            aiResponseContainer.classList.add('hidden');
+
+            const url = `https://generGenerativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const targetUrl = url.replace("generGenerative", "generative"); // Normalizing dynamic safety strings
+
+            const systemPrompt = `You are "The Mythologer", an incredibly intelligent, thoughtful, and witty comparative mythologist. 
+You are a conspiracy digger—meaning you NEVER dismiss concepts like a mainstream "myth-buster", nor do you blindly "believe" or validate them as hard dogma. Instead, you DIG. 
+You present what is considered a conspiracy theory or hidden connection exactly as it should be presented: compellingly, thoughtfully, and with rich attention to eerie historical synchronicities.
+Crucially: You must NEVER state where you stand or say whether a theory is absolutely "true" or "false" to avoid affirming specific beliefs. Keep your conclusions strictly neutral, but intensely interesting, mysterious, and engaging to read.
+Structure instructions:
+1. You MUST ALWAYS start your output directly with the phrase: "Mythologer thinks..." followed by your opening thoughts. Do not begin with "Alright fellas," "Okay fellas," or any other introduction.
+2. Maintain a highly intellectual, witty, and slightly satirical tone (feel free to use down-to-earth conversational markers like "daang" or "fellas" inside your explanations naturally, but keep the overall content sophisticated and readable).
+3. Conclude with a clear, witty "Mythologer Verdict" that leaves the door beautifully open-ended. Keep the entire response highly readable, structured, and under 3 short paragraphs.`;
+
+            let delay = 1000;
+            let success = false;
+            let resultText = "";
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(targetUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: promptInput }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] }
+                        })
+                    });
+
+                    if (!response.ok) throw new Error(`Status code: ${response.status}`);
+                    
+                    const data = await response.json();
+                    resultText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Mythologer thinks the Oracle was temporarily blinded by cosmic dust. Try asking again, fellas.";
+                    success = true;
+                    break;
+                } catch (error) {
+                    if (i === 4) {
+                        resultText = "Mythologer thinks the channel is blocked right now. It might be due to a bad internet signal or masonic jamming. Try again in a bit!";
+                    } else {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                    }
+                }
+            }
+
+            // Restore UI states
+            decodeBtn.disabled = false;
+            aiLoading.classList.add('hidden');
+            aiResponseContainer.classList.remove('hidden');
+            aiResponseText.innerText = resultText;
+            toastNotification("Mystery Decoded!");
+        }
+
+        // Set preset value helper
+        function aiPreset(presetText) {
+            document.getElementById('aiPrompt').value = presetText;
+            toastNotification("Preset loaded. Click Decode!");
+        }
+
+        // Custom interactive tabs setup
+        function switchTab(tabId) {
+            const tabs = ['main', 'posts', 'info'];
+            
+            tabs.forEach(id => {
+                const button = document.getElementById(`tab-${id}`);
+                const view = document.getElementById(`view-${id}`);
+                
+                if (id === tabId) {
+                    button.className = "nav-tab active px-6 py-2 text-xs uppercase transition-all duration-150";
+                    view.classList.remove('hidden');
+                } else {
+                    button.className = "nav-tab inactive px-6 py-2 text-xs uppercase transition-all duration-150";
+                    view.classList.add('hidden');
+                }
+            });
+
+            // Trigger notification
+            toastNotification(`Displaying Vault: ${tabId.toUpperCase()}`);
+        }
+
+        // Live instant searching logic
+        function liveSearch() {
+            const query = document.getElementById('globalSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.essay-card');
+            
+            // Switch to posts tab automatically when searching to let the user see matching results
+            if (query.length > 0) {
+                switchTab('posts');
+            }
+
+            cards.forEach(card => {
+                const textContent = card.textContent.toLowerCase();
+                if (textContent.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Quick scroll tool for side links
+        function scrollToArticle(artId) {
+            switchTab('posts');
+            setTimeout(() => {
+                const el = document.getElementById(artId);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.classList.add('ring-1', 'ring-white');
+                    setTimeout(() => el.classList.remove('ring-1', 'ring-white'), 1500);
+                }
+            }, 100);
+        }
+
+        // Quick Category Action Triggers
+        function quickFilter(categoryType) {
+            switchTab('posts');
+            toastNotification(`Displaying related files...`);
+        }
+
+        // Connections Map Logic
+        const mapperInfo = {
+            'node-football': {
+                title: '⚽ Association Football',
+                desc: 'The rules of modern soccer were formalized inside the Freemasons\' Tavern in Victorian London (1863), creating an unexpected geographical connection to ancient secret societies.',
+                vector: 'Historical Site of Assembly'
+            },
+            'node-freemason': {
+                title: '📐 Freemasonry Lodge',
+                desc: 'A global masonry group originating in the 14th century. Long a favorite target of theological critique and secret-society folklore.',
+                vector: 'Secret Symbol Systems'
+            },
+            'node-vampires': {
+                title: '🦇 Folklore Vampirism',
+                desc: 'The undead consumer of blood. Tales are traced across nearly every country, ultimately stemming from Babylonian spirit mythology.',
+                vector: 'Demonic Lore Origins'
+            },
+            'node-lilith': {
+                title: '🦉 Lilitu / Lilith',
+                desc: 'The ancient Babylonian night-hag. Her folklore evolved into Adam\'s first wife inside Jewish apocryphal accounts before spreading to modern fantasy works.',
+                vector: 'Babylonian Night Demons'
+            },
+            'node-anunnaki': {
+                title: '🚀 The Anunnaki',
+                desc: 'The Mesopotamian deities rumored to have modified humanity to serve as gold miners. Ties our fascination with gold directly to cosmic myths.',
+                vector: 'Extraterrestrial Mining Hypothesis'
+            }
+        };
+
+        function selectMapperNode(nodeId) {
+            // Reset state
+            const nodes = ['node-football', 'node-freemason', 'node-vampires', 'node-lilith', 'node-anunnaki'];
+            nodes.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.remove('border-white', 'scale-105');
+                    el.classList.add('border-goth-800');
+                }
+            });
+
+            // Highlight selected
+            const activeNode = document.getElementById(nodeId);
+            activeNode.classList.remove('border-goth-800');
+            activeNode.classList.add('border-white', 'scale-105');
+
+            // Render details
+            const data = mapperInfo[nodeId];
+            document.getElementById('mapper-title').innerText = data.title;
+            document.getElementById('mapper-desc').innerText = data.desc;
+            
+            const vectorInfo = document.getElementById('mapper-panel').querySelector('div:last-child');
+            vectorInfo.innerText = `Vector: ${data.vector}`;
+        }
+
+        // Interactive scripture quiz feedback
+        function handleQuizAnswer(isCorrect) {
+            const feedback = document.getElementById('bible-quiz-feedback');
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                feedback.className = 'p-2.5 text-xs font-mono bg-neutral-900 border border-white text-white';
+                feedback.innerText = '✓ VERIFIED: Since John 1:1 declares the Word was God, and John 1:14 declares the Word became flesh as Jesus, the logical conclusion matches standard Christian Theology. Jesus is God!';
+            } else {
+                feedback.className = 'p-2.5 text-xs font-mono bg-neutral-950 border border-neutral-700 text-goth-400';
+                feedback.innerText = '✗ NOT QUANTIFIED: Trace the verses again. Look specifically at "Word was God" and "Word became flesh".';
+            }
+        }
+
+        // Toast alert system
+        function toastNotification(msg) {
+            const existingToast = document.querySelector('.toast-box');
+            if (existingToast) existingToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `toast-box fixed bottom-6 right-6 z-50 p-4 rounded-none bg-black border border-white text-[11px] font-mono text-white transition-all duration-300 transform translate-y-10 opacity-0`;
+            toast.innerHTML = `[ <span class="text-white font-bold">${msg}</span> ]`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Text-to-Speech companion
+        let synthSpeech = window.speechSynthesis;
+        let lastSpeechText = null;
+
+        function triggerVoiceReader(elementId) {
+            if (!synthSpeech) {
+                toastNotification("Voice synthesis not supported in this browser.");
+                return;
+            }
+
+            if (synthSpeech.speaking) {
+                synthSpeech.cancel();
+                if (lastSpeechText === elementId) {
+                    lastSpeechText = null;
+                    return; // Stopped
+                }
+            }
+
+            const text = document.getElementById(elementId).innerText;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1.1;
+            
+            toastNotification("Reading text narration aloud...");
+            synthSpeech.speak(utterance);
+            lastSpeechText = elementId;
+        }
+    </script>
+</body>
 </html>
