@@ -86,39 +86,20 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Replaces the original `api(p, o = {})` helper inside `index.html`
-// so requests point to your live Render backend and show clear error messages.
-const BACKEND_URL = 'https://mythologer-backend.onrender.com';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ARTICLES=[],ABOUT=[],user=null,token=null,sort='newest',mode='login',posts=[];
+try{token=localStorage.getItem('t')}catch(e){}
 
-async function api(p, o = {}) {
-  try {
-    // Send request to the Render backend API with auth token if logged in
-    const r = await fetch(`${BACKEND_URL}/api${p}`, {
-      method: o.method || 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {})
-      },
-      body: o.body ? JSON.stringify(o.body) : undefined
-    });
-
-    // Safely parse JSON response even if the server returns plain text or empty body
-    const d = await r.json().catch(() => ({}));
-
-    if (!r.ok) {
-      // Automatically clear expired/invalid tokens
-      if (r.status === 403 && token) {
-        logout(true);
-      }
-      throw new Error(d.error || d.message || `Request failed (${r.status})`);
-    }
-
-    return d;
-  } catch (err) {
-    // Re-throw with a helpful message if network/CORS or server error occurs
-    throw new Error(err.message || 'Unable to reach Mythologer backend');
-  }
+async function api(p,o={}){
+  // Call the live Render backend API and include auth header when logged in
+  const r=await fetch('https://mythologer-backend.onrender.com/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined});
+  const d=await r.json().catch(()=>({}));
+  // Surface the actual error message from the backend instead of a generic fallback
+  if(!r.ok){if(r.status===403&&token)logout(true);throw new Error(d.error||d.message||'Error '+r.status)}
+  return d;
 }
+
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 function ago(s){const d=new Date(s.includes('T')?s:s.replace(' ','T')+'Z'),m=Math.floor((Date.now()-d)/6e4);
   return m<1?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':m<43200?Math.floor(m/1440)+'d ago':d.toLocaleDateString()}
