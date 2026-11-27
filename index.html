@@ -90,12 +90,25 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
   <p class="err" id="pe" role="alert"></p>
   <p><button class="btn">Publish</button> <button type="button" class="btn ghost" onclick="postd.close()">Cancel</button></p>
 </form></dialog>
+<dialog id="artd"><form onsubmit="return saveArticle(event)">
+  <h2 id="fh" style="margin-top:0">New article</h2>
+  <label for="fti">Title</label><input id="fti" required maxlength="120">
+  <label for="ftag">Label (small tag on the card, e.g. Egypt)</label><input id="ftag" maxlength="30" value="Myth">
+  <label for="fgl">Emoji for the card</label><input id="fgl" maxlength="8" value="📜">
+  <label for="fhue">Card colour</label>
+  <select id="fhue"><option value="30">Orange</option><option value="45">Gold</option><option value="130">Green</option><option value="175">Teal</option><option value="215">Blue</option><option value="280">Purple</option><option value="350">Red</option></select>
+  <label for="fsrc">Source (where your information comes from)</label><input id="fsrc" maxlength="200" placeholder="Mythologer">
+  <label for="fbody">Article text</label><textarea id="fbody" rows="10" required maxlength="20000"></textarea>
+  <small>Leave a blank line between paragraphs. Start a line with ## to make a heading.</small>
+  <p class="err" id="ferr" role="alert"></p>
+  <p><button class="btn">Save article</button> <button type="button" class="btn ghost" onclick="$('#artd').close()">Cancel</button></p>
+</form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let ARTICLES=[],ABOUT=[],user=null,token=null,sort='newest',mode='login',posts=[];
+let ARTICLES=[],BASE=[],ABOUT=[],user=null,token=null,sort='newest',mode='login',posts=[];
 try{token=localStorage.getItem('t')}catch(e){}
 
 async function api(p,o={}){
@@ -113,6 +126,10 @@ function ago(s){const d=new Date(s.includes('T')?s:s.replace(' ','T')+'Z'),m=Mat
 const words=a=>a.body.map(b=>b[1]).join(' ');
 const mins=a=>Math.max(1,Math.round(words(a).split(/\s+/).length/200));
 const nf=()=>'<h1>Not found</h1><p><a href="#home">Back to the home page</a></p>';
+
+/* ---------- articles written in the admin panel ---------- */
+async function loadDbArticles(){
+  try{const l=await api('/articles');ARTICLES=BASE.concat(l);return l.length}catch(e){return 0}}
 
 /* ---------- views ---------- */
 const card=a=>`<a class="card art" href="#a/${a.id}"><div class="cover" style="background:linear-gradient(135deg,hsl(${a.hue} 45% 20%),hsl(${(a.hue+50)%360} 50% 7%))">${a.glyph}</div><span class="tag">${esc(a.tag)}</span><h3>${esc(a.title)}</h3><p class="muted" style="margin:.3em 0">${esc(a.body[0][1].slice(0,120))}…</p><small>${mins(a)} min read</small></a>`;
@@ -153,27 +170,41 @@ async function admin(){
   if(!user||!user.is_admin){app.innerHTML=`<div class="read"><h1>Admin</h1><p class="muted">${user?'This area is for administrators only.':'Log in as an administrator to view this page.'}</p>${user?'':'<p><button class="btn" onclick="openAuth()">Log in</button></p>'}</div>`;return}
   app.innerHTML='<h1>Admin panel</h1><p class="muted">Loading…</p>';
   try{
-    const [stats,posts,comments]=await Promise.all([api('/admin/stats'),api('/admin/posts'),api('/admin/comments')]);
-    adminData={stats,posts,comments};
+    const [stats,posts,comments,articles]=await Promise.all([api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/articles')]);
+    adminData={stats,posts,comments,articles};
     if(location.hash==='#admin')renderAdmin();
   }catch(e){app.innerHTML=`<h1>Admin panel</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p>`}
 }
 function renderAdmin(){
-  const {stats,posts,comments}=adminData;
-  const sc=[['Users',stats.users],['Posts',stats.posts],['Comments',stats.comments],['Upvotes',stats.upvotes]];
+  const {stats,posts,comments,articles}=adminData;
+  const sc=[['Users',stats.users],['Posts',stats.posts],['Comments',stats.comments],['Articles',stats.articles],['Upvotes',stats.upvotes]];
   const postsTbl=posts.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Post</th><th>Author</th><th>Category</th><th>Comments</th><th>Upvotes</th><th>Posted</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${esc(p.author)}</td><td>${esc(p.category)}</td><td>${p.comment_count}</td><td>${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No posts yet.</p>';
   const commentsTbl=comments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On post</th><th>Posted</th><th></th></tr></thead><tbody>${comments.map(c=>`<tr><td class="pre">${esc(c.content.length>160?c.content.slice(0,160)+'…':c.content)}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No comments yet.</p>';
+  const articlesTbl=`<p><button class="btn" onclick="articleForm()">+ New article</button></p>`+(articles.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Article</th><th>Label</th><th>Posted</th><th></th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#a/db-${a.id}">${esc(a.title)}</a></td><td>${esc(a.tag)}</td><td class="nw">${ago(a.created_at)}</td><td class="nw"><button class="btn ghost" style="padding:5px 12px;font-size:.85rem" onclick="articleForm(${a.id})">Edit</button> <button class="btn danger" onclick="adminDel('articles',${a.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No articles yet. Click "New article" to write your first one.</p>');
   app.innerHTML=`<div class="head"><div><h1>Admin panel</h1><p class="muted">Site overview and moderation.</p></div><button class="btn ghost" onclick="admin()">Refresh</button></div>
   <div class="stats">${sc.map(([l,n])=>`<div class="card stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-  <div class="tabs">${[['posts','Posts ('+posts.length+')'],['comments','Comments ('+comments.length+')']].map(([k,l])=>`<button class="tab${k===adminTab?' on':''}" onclick="setAdminTab('${k}')">${l}</button>`).join('')}</div>
-  <div class="card">${adminTab==='posts'?postsTbl:commentsTbl}</div>`;
+  <div class="tabs">${[['posts','Posts ('+posts.length+')'],['comments','Comments ('+comments.length+')'],['articles','Articles ('+articles.length+')']].map(([k,l])=>`<button class="tab${k===adminTab?' on':''}" onclick="setAdminTab('${k}')">${l}</button>`).join('')}</div>
+  <div class="card">${adminTab==='posts'?postsTbl:adminTab==='comments'?commentsTbl:articlesTbl}</div>`;
 }
 function setAdminTab(k){adminTab=k;renderAdmin()}
 async function adminDel(kind,id){
-  const msg=kind==='posts'?'Delete this post and all its comments permanently?':'Delete this comment permanently?';
+  const msg=kind==='posts'?'Delete this post and all its comments permanently?':kind==='articles'?'Delete this article permanently?':'Delete this comment permanently?';
   if(!confirm(msg))return;
-  try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');admin()}catch(e){toast(e.message)}
+  try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');if(kind==='articles')await loadDbArticles();admin()}catch(e){toast(e.message)}
 }
+
+let editingId=null;
+function articleForm(id){
+  const a=id?adminData.articles.find(x=>x.id===id):null;editingId=a?a.id:null;
+  $('#fh').textContent=a?'Edit article':'New article';
+  $('#fti').value=a?a.title:'';$('#ftag').value=a?a.tag:'Myth';$('#fgl').value=a?a.glyph:'📜';
+  $('#fsrc').value=a&&a.source!=='Mythologer'?a.source:'';$('#fbody').value=a?a.body:'';$('#ferr').textContent='';
+  const sel=$('#fhue'),h=a?a.hue:30;sel.value=[...sel.options].reduce((b,o)=>Math.abs(o.value-h)<Math.abs(b.value-h)?o:b).value;
+  $('#artd').showModal()}
+async function saveArticle(e){e.preventDefault();
+  const body={title:$('#fti').value.trim(),tag:$('#ftag').value.trim(),glyph:$('#fgl').value.trim(),hue:+$('#fhue').value,source:$('#fsrc').value.trim(),body:$('#fbody').value.trim()};
+  try{await api(editingId?'/admin/articles/'+editingId:'/admin/articles',{method:editingId?'PUT':'POST',body});
+    $('#artd').close();toast('Article saved');await loadDbArticles();adminTab='articles';admin()}catch(x){$('#ferr').textContent=x.message}return false}
 
 /* ---------- actions ---------- */
 async function vote(kind,id,el){if(!user)return openAuth();
@@ -205,6 +236,7 @@ $('#q').oninput=()=>{location.hash==='#archive'?route():location.hash='#archive'
   try{const d=await (await fetch('articles.json')).json();ARTICLES=d.articles;ABOUT=d.about}catch(e){}
   if(token){try{user=await api('/auth/me')}catch(e){token=null}}
   nav();route();
+  loadDbArticles().then(n=>{if(n&&/^(#(home|archive|a\/.*))?$/.test(location.hash))route()});
 })();
 </script>
 </body>
