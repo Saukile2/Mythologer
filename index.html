@@ -170,8 +170,8 @@ async function admin(){
   if(!user||!user.is_admin){app.innerHTML=`<div class="read"><h1>Admin</h1><p class="muted">${user?'This area is for administrators only.':'Log in as an administrator to view this page.'}</p>${user?'':'<p><button class="btn" onclick="openAuth()">Log in</button></p>'}</div>`;return}
   app.innerHTML='<h1>Admin panel</h1><p class="muted">Loading…</p>';
   try{
-    const [stats,posts,comments,articles]=await Promise.all([api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/articles')]);
-    adminData={stats,posts,comments,articles};
+    const [stats,posts,comments,articles]=await Promise.all([api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/articles').catch(()=>null)]);
+    adminData={stats:Object.assign({articles:0},stats),posts,comments,articles:articles||[],noArticles:!articles};
     if(location.hash==='#admin')renderAdmin();
   }catch(e){app.innerHTML=`<h1>Admin panel</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p>`}
 }
@@ -180,7 +180,7 @@ function renderAdmin(){
   const sc=[['Users',stats.users],['Posts',stats.posts],['Comments',stats.comments],['Articles',stats.articles],['Upvotes',stats.upvotes]];
   const postsTbl=posts.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Post</th><th>Author</th><th>Category</th><th>Comments</th><th>Upvotes</th><th>Posted</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${esc(p.author)}</td><td>${esc(p.category)}</td><td>${p.comment_count}</td><td>${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No posts yet.</p>';
   const commentsTbl=comments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On post</th><th>Posted</th><th></th></tr></thead><tbody>${comments.map(c=>`<tr><td class="pre">${esc(c.content.length>160?c.content.slice(0,160)+'…':c.content)}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No comments yet.</p>';
-  const articlesTbl=`<p><button class="btn" onclick="articleForm()">+ New article</button></p>`+(articles.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Article</th><th>Label</th><th>Posted</th><th></th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#a/db-${a.id}">${esc(a.title)}</a></td><td>${esc(a.tag)}</td><td class="nw">${ago(a.created_at)}</td><td class="nw"><button class="btn ghost" style="padding:5px 12px;font-size:.85rem" onclick="articleForm(${a.id})">Edit</button> <button class="btn danger" onclick="adminDel('articles',${a.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No articles yet. Click "New article" to write your first one.</p>');
+  const articlesTbl=adminData.noArticles?'<p class="err">The server does not support articles yet. Upload the newest server.js to your backend repository, wait for Render to say Live, then press Refresh.</p>':`<p><button class="btn" onclick="articleForm()">+ New article</button></p>`+(articles.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Article</th><th>Label</th><th>Posted</th><th></th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#a/db-${a.id}">${esc(a.title)}</a></td><td>${esc(a.tag)}</td><td class="nw">${ago(a.created_at)}</td><td class="nw"><button class="btn ghost" style="padding:5px 12px;font-size:.85rem" onclick="articleForm(${a.id})">Edit</button> <button class="btn danger" onclick="adminDel('articles',${a.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No articles yet. Click "New article" to write your first one.</p>');
   app.innerHTML=`<div class="head"><div><h1>Admin panel</h1><p class="muted">Site overview and moderation.</p></div><button class="btn ghost" onclick="admin()">Refresh</button></div>
   <div class="stats">${sc.map(([l,n])=>`<div class="card stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   <div class="tabs">${[['posts','Posts ('+posts.length+')'],['comments','Comments ('+comments.length+')'],['articles','Articles ('+articles.length+')']].map(([k,l])=>`<button class="tab${k===adminTab?' on':''}" onclick="setAdminTab('${k}')">${l}</button>`).join('')}</div>
@@ -233,7 +233,7 @@ function route(){speechSynthesis.cancel();const [k,id]=(location.hash.slice(1)||
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'?route():location.hash='#archive'};
 (async()=>{
-  try{const d=await (await fetch('articles.json')).json();ARTICLES=d.articles;ABOUT=d.about}catch(e){}
+  try{const d=await (await fetch('articles.json')).json();BASE=d.articles||[];ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
   if(token){try{user=await api('/auth/me')}catch(e){token=null}}
   nav();route();
   loadDbArticles().then(n=>{if(n&&/^(#(home|archive|a\/.*))?$/.test(location.hash))route()});
