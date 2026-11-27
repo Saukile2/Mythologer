@@ -52,13 +52,20 @@ dialog::backdrop{background:rgba(0,0,0,.7)}dialog label{display:block;margin:12p
 .err{color:#e57a8a;min-height:1.4em;margin:8px 0 0}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#fff;color:#111;padding:10px 18px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;z-index:99}#toast.show{opacity:1;transform:translate(-50%,0)}
 footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--muted);font-size:.85rem}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0 24px}
+.stat{text-align:center}.stat b{display:block;font:700 2rem/1.2 Cinzel,serif;color:var(--gold)}.stat span{color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.tbl-wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--muted);font-weight:500;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tbl td.nw{white-space:nowrap}
+.btn.danger{background:transparent;color:#e57a8a;border:1px solid #5a2a35;padding:5px 12px;font-size:.85rem}.btn.danger:hover{background:#3a1820;filter:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="logo" href="#home">MYTHOLOGER</a>
-  <nav aria-label="Main"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#community">Community</a><a href="#about">About</a></nav>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#community">Community</a><a href="#about">About</a><a href="#admin" id="adminlink" hidden>Admin</a></nav>
   <input id="q" type="search" placeholder="Search articles…" aria-label="Search articles">
   <span id="who"></span>
 </div></header>
@@ -140,6 +147,34 @@ async function post(id){
     <div class="list">${p.comments.map(c=>`<div class="card cm"><div class="vote"><button class="up${c.upvoted?' on':''}" aria-label="Upvote" onclick="vote('comments',${c.id},this)">▲</button><b>${c.upvotes}</b></div><div><small>${esc(c.author)} · ${ago(c.timestamp)}</small><p class="pre" style="margin:.3em 0">${esc(c.content)}</p>${adm?`<button class="link" onclick="del('comments',${c.id},${p.id})">delete</button>`:''}</div></div>`).join('')}</div></div>`;
   }catch(e){app.innerHTML=nf()}}
 
+/* ---------- admin panel ---------- */
+let adminTab='posts',adminData=null;
+async function admin(){
+  if(!user||!user.is_admin){app.innerHTML=`<div class="read"><h1>Admin</h1><p class="muted">${user?'This area is for administrators only.':'Log in as an administrator to view this page.'}</p>${user?'':'<p><button class="btn" onclick="openAuth()">Log in</button></p>'}</div>`;return}
+  app.innerHTML='<h1>Admin panel</h1><p class="muted">Loading…</p>';
+  try{
+    const [stats,posts,comments]=await Promise.all([api('/admin/stats'),api('/admin/posts'),api('/admin/comments')]);
+    adminData={stats,posts,comments};
+    if(location.hash==='#admin')renderAdmin();
+  }catch(e){app.innerHTML=`<h1>Admin panel</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p>`}
+}
+function renderAdmin(){
+  const {stats,posts,comments}=adminData;
+  const sc=[['Users',stats.users],['Posts',stats.posts],['Comments',stats.comments],['Upvotes',stats.upvotes]];
+  const postsTbl=posts.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Post</th><th>Author</th><th>Category</th><th>Comments</th><th>Upvotes</th><th>Posted</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${esc(p.author)}</td><td>${esc(p.category)}</td><td>${p.comment_count}</td><td>${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No posts yet.</p>';
+  const commentsTbl=comments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On post</th><th>Posted</th><th></th></tr></thead><tbody>${comments.map(c=>`<tr><td class="pre">${esc(c.content.length>160?c.content.slice(0,160)+'…':c.content)}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No comments yet.</p>';
+  app.innerHTML=`<div class="head"><div><h1>Admin panel</h1><p class="muted">Site overview and moderation.</p></div><button class="btn ghost" onclick="admin()">Refresh</button></div>
+  <div class="stats">${sc.map(([l,n])=>`<div class="card stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="tabs">${[['posts','Posts ('+posts.length+')'],['comments','Comments ('+comments.length+')']].map(([k,l])=>`<button class="tab${k===adminTab?' on':''}" onclick="setAdminTab('${k}')">${l}</button>`).join('')}</div>
+  <div class="card">${adminTab==='posts'?postsTbl:commentsTbl}</div>`;
+}
+function setAdminTab(k){adminTab=k;renderAdmin()}
+async function adminDel(kind,id){
+  const msg=kind==='posts'?'Delete this post and all its comments permanently?':'Delete this comment permanently?';
+  if(!confirm(msg))return;
+  try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');admin()}catch(e){toast(e.message)}
+}
+
 /* ---------- actions ---------- */
 async function vote(kind,id,el){if(!user)return openAuth();
   try{const r=await api(`/${kind}/${id}/upvote`,{method:'POST'});el.classList.toggle('on',r.upvoted);el.parentElement.querySelector('b').textContent=r.upvotes}catch(e){toast(e.message)}}
@@ -157,13 +192,13 @@ async function doAuth(e){e.preventDefault();
   try{const r=await api('/auth/'+mode,{method:'POST',body:{username:$('#au').value.trim(),password:$('#ap').value}});token=r.token;user=r.user;
     try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();toast('Welcome, '+user.username)}catch(x){$('#ae').textContent=x.message}return false}
 function logout(silent){token=null;user=null;try{localStorage.removeItem('t')}catch(e){}nav();if(!silent){route();toast('Logged out')}}
-function nav(){$('#who').innerHTML=user?`<small>${esc(user.username)}${user.is_admin?' (admin)':''}</small> <button class="btn ghost" onclick="logout()">Log out</button>`:'<button class="btn" onclick="openAuth()">Log in</button>'}
+function nav(){$('#adminlink').hidden=!(user&&user.is_admin);$('#who').innerHTML=user?`<small>${esc(user.username)}${user.is_admin?' (admin)':''}</small> <button class="btn ghost" onclick="logout()">Log out</button>`:'<button class="btn" onclick="openAuth()">Log in</button>'}
 
 /* ---------- router ---------- */
 function route(){speechSynthesis.cancel();const [k,id]=(location.hash.slice(1)||'home').split('/');
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k)));
   if(k==='home'){app.innerHTML=home();recent()}else if(k==='archive')app.innerHTML=archive();else if(k==='a')app.innerHTML=article(id);
-  else if(k==='community')community();else if(k==='p')post(id);else if(k==='about')app.innerHTML=about();else app.innerHTML=nf()}
+  else if(k==='community')community();else if(k==='p')post(id);else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'?route():location.hash='#archive'};
 (async()=>{
