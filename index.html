@@ -59,13 +59,16 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 .tbl th{color:var(--muted);font-weight:500;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .tbl td.nw{white-space:nowrap}
 .btn.danger{background:transparent;color:#e57a8a;border:1px solid #5a2a35;padding:5px 12px;font-size:.85rem}.btn.danger:hover{background:#3a1820;filter:none}
+.cover.bk{height:170px;position:relative;overflow:hidden}.cover.bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.toc{display:flex;align-items:center;gap:12px;padding:12px 16px}.toc a{flex:1;color:#fff;text-decoration:none}.toc a:hover{color:var(--gold)}.toc .nw{white-space:nowrap}
+.link:disabled{opacity:.3;cursor:default;text-decoration:none}.ch p{white-space:pre-line}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="logo" href="#home">MYTHOLOGER</a>
-  <nav aria-label="Main"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#community">Community</a><a href="#about">About</a><a href="#admin" id="adminlink" hidden>Admin</a></nav>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#books">Books</a><a href="#community">Community</a><a href="#about">About</a><a href="#admin" id="adminlink" hidden>Admin</a></nav>
   <input id="q" type="search" placeholder="Search articles…" aria-label="Search articles">
   <span id="who"></span>
 </div></header>
@@ -99,10 +102,33 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
   <label for="fhue">Card colour</label>
   <select id="fhue"><option value="30">Orange</option><option value="45">Gold</option><option value="130">Green</option><option value="175">Teal</option><option value="215">Blue</option><option value="280">Purple</option><option value="350">Red</option></select>
   <label for="fsrc">Source (where your information comes from)</label><input id="fsrc" maxlength="200" placeholder="Mythologer">
-  <label for="fbody">Article text</label><textarea id="fbody" rows="10" required maxlength="20000"></textarea>
+  <label for="fbody">Article text (max 90,000 characters, about 30 pages)</label><textarea id="fbody" rows="10" required oninput="countUp(this,$('#fcnt'))"></textarea><small id="fcnt"></small><br>
   <small>Leave a blank line between paragraphs. Start a line with ## to make a heading.</small>
   <p class="err" id="ferr" role="alert"></p>
   <p><button class="btn">Save article</button> <button type="button" class="btn ghost" onclick="$('#artd').close()">Cancel</button></p>
+</form></dialog>
+<dialog id="bookd"><form onsubmit="return saveBook(event)">
+  <h2 id="bh" style="margin-top:0">Share a free book</h2>
+  <label for="bti">Book title</label><input id="bti" required maxlength="120">
+  <label for="bau">Author name (shown on the book)</label><input id="bau" maxlength="80">
+  <label for="bde">Short description</label><textarea id="bde" rows="4" maxlength="1500"></textarea>
+  <label for="bco">Cover image link (optional, must start with https://)</label><input id="bco" type="url" maxlength="500" placeholder="https://...">
+  <label for="btag">Label (e.g. Fiction, Poetry)</label><input id="btag" maxlength="30" value="Book">
+  <label for="bgl">Emoji (shown when there is no cover)</label><input id="bgl" maxlength="8" value="📖">
+  <label for="bhue">Colour</label><select id="bhue"></select>
+  <div id="bfreewrap"><label style="display:flex;gap:8px;align-items:flex-start;color:var(--text)"><input id="bfree" type="checkbox" style="width:auto;margin-top:6px"><span>I wrote this book, or I have the right to share it, and I am making it free to read on Mythologer.</span></label></div>
+  <p class="err" id="berr" role="alert"></p>
+  <p><button class="btn">Save book</button> <button type="button" class="btn ghost" onclick="$('#bookd').close()">Cancel</button></p>
+</form></dialog>
+<dialog id="chd" style="width:min(760px,94vw)"><form onsubmit="return saveChapter(event)">
+  <h2 id="chh" style="margin-top:0">Add chapter</h2>
+  <label for="cti">Chapter title</label><input id="cti" required maxlength="120">
+  <label for="cbody">Chapter text</label><textarea id="cbody" rows="16" required oninput="countUp(this,$('#ccnt'))"></textarea>
+  <small id="ccnt"></small><br>
+  <small>Leave a blank line between paragraphs. Start a line with ## to make a heading. One chapter holds up to 90,000 characters (about 30 pages).</small>
+  <p><label class="btn ghost" style="display:inline-block;margin:0;color:var(--text)">Load text from a .txt file<input type="file" id="cfile" accept=".txt,text/plain" hidden onchange="loadTxt(this)"></label></p>
+  <p class="err" id="cerr" role="alert"></p>
+  <p><button class="btn">Save chapter</button> <button type="button" class="btn ghost" onclick="$('#chd').close()">Cancel</button></p>
 </form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -117,7 +143,7 @@ async function api(p,o={}){
   const r=await fetch('https://mythologer-backend.onrender.com/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined});
   const d=await r.json().catch(()=>({}));
   // Surface the actual error message from the backend instead of a generic fallback
-  if(!r.ok){if(r.status===403&&token)logout(true);throw new Error(d.error||d.message||'Error '+r.status)}
+  if(!r.ok){if(r.status===403&&token&&d.error==='Invalid token')logout(true);throw new Error(d.error||d.message||'Error '+r.status)}
   return d;
 }
 
@@ -173,6 +199,79 @@ async function post(id){
     <div class="list">${p.comments.map(c=>`<div class="card cm"><div class="vote"><button class="up${c.upvoted?' on':''}" aria-label="Upvote" onclick="vote('comments',${c.id},this)">▲</button><b>${c.upvotes}</b></div><div><small>${esc(c.author)} · ${ago(c.timestamp)}</small><p class="pre" style="margin:.3em 0">${esc(c.content)}</p>${adm?`<button class="link" onclick="del('comments',${c.id},${p.id})">delete</button>`:''}</div></div>`).join('')}</div></div>`;
   }catch(e){app.innerHTML=nf()}}
 
+/* ---------- books ---------- */
+const MAXC=90000,PAGE=3000;
+const pages=n=>Math.max(1,Math.round((n||0)/PAGE));
+const go=h=>location.hash===h?route():location.hash=h;
+const canEditBook=b=>!!(user&&(user.is_admin||user.id===b.owner_id));
+function countUp(ta,out){const n=ta.value.length;out.textContent=n.toLocaleString()+' / '+MAXC.toLocaleString()+' characters (about '+pages(n)+' pages)';out.style.color=n>MAXC?'#e57a8a':''}
+$('#bhue').innerHTML=$('#fhue').innerHTML;
+let curBook=null,editingBook=null,editingCh=null,chBook=null;
+const bookCover=b=>`<div class="cover bk" style="background:linear-gradient(135deg,hsl(${b.hue} 45% 20%),hsl(${(b.hue+50)%360} 50% 7%))">${esc(b.glyph)}${b.cover?`<img src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;
+const bookCard=b=>`<a class="card art" href="#b/${b.id}">${bookCover(b)}<span class="tag">${esc(b.tag)}</span>${b.status!=='published'?' <span class="tag" style="color:#e57a8a">Hidden</span>':''}<h3>${esc(b.title)}</h3><p class="muted" style="margin:.3em 0">${esc((b.description||'').slice(0,110))}${(b.description||'').length>110?'…':''}</p><small>by ${esc(b.author_name)} · ${b.chapter_count} chapter${b.chapter_count===1?'':'s'} · about ${pages(b.total_chars)} pages</small></a>`;
+
+async function books(){
+  app.innerHTML=`<div class="head"><div><h1>Books</h1><p class="muted">Free books shared by members, read one chapter at a time.</p></div><button class="btn" onclick="bookForm()">+ Share a free book</button></div><div id="blist">Loading…</div>`;
+  try{const q=$('#q').value.toLowerCase(),l=(await api('/books')).filter(b=>(b.title+' '+b.author_name+' '+(b.description||'')).toLowerCase().includes(q));
+    $('#blist').innerHTML=l.length?`<div class="grid">${l.map(bookCard).join('')}</div>`:'<p class="muted">No books yet. Be the first to share one.</p>'}catch(e){$('#blist').textContent=e.message}}
+
+async function bookPage(id){
+  app.innerHTML='Loading…';
+  try{const b=curBook=await api('/books/'+id),ed=canEditBook(b),n=b.chapters.length,pub=b.status==='published';
+    app.innerHTML=`<div class="read"><a href="#books">← Books</a><div style="margin-top:14px">${bookCover(b)}</div>
+    <span class="tag">${esc(b.tag)}</span>${pub?'':' <span class="tag" style="color:#e57a8a">Hidden</span>'}<h1>${esc(b.title)}</h1>
+    <p class="muted">by ${esc(b.author_name)} · shared by ${esc(b.owner)} · ${n} chapter${n===1?'':'s'} · about ${pages(b.total_chars)} pages</p>
+    ${b.description?`<p class="pre">${esc(b.description)}</p>`:''}
+    <p>${n?`<a class="btn" href="#c/${b.chapters[0].id}">Start reading</a> `:''}${ed?`<button class="btn ghost" onclick="chapterForm(${b.id})">+ Add chapter</button> <button class="btn ghost" onclick="bookForm(${b.id})">✏️ Edit book</button> <button class="btn danger" onclick="delBook(${b.id})">Delete book</button>`:''}${isAdmin()?` <button class="btn ghost" onclick="setStatus(${b.id},'${pub?'hidden':'published'}')">${pub?'Hide from site':'Show on site'}</button>`:''}</p>
+    <h2>Chapters</h2>
+    ${n?`<div class="list">${b.chapters.map((c,i)=>`<div class="card toc"><a href="#c/${c.id}"><b>${c.chapter_number}.</b> ${esc(c.title)}</a><small>about ${pages(c.chars)} p.</small>${ed?`<span class="nw"><button class="link" ${i?'':'disabled'} onclick="moveCh(${i},-1)" aria-label="Move up">▲</button> <button class="link" ${i<n-1?'':'disabled'} onclick="moveCh(${i},1)" aria-label="Move down">▼</button> <button class="link" onclick="chapterForm(${b.id},${c.id})">edit</button> <button class="link" onclick="delChapter(${c.id},${b.id})">delete</button></span>`:''}</div>`).join('')}</div>`:`<p class="muted">No chapters yet.${ed?' Use + Add chapter to start.':''}</p>`}</div>`;
+  }catch(e){app.innerHTML=nf()}}
+
+async function chapterPage(id){
+  app.innerHTML='Loading…';
+  try{const c=await api('/chapters/'+id),ed=canEditBook(c.book),m=Math.max(1,Math.round(c.body.map(x=>x[1]).join(' ').split(/\s+/).length/200));
+    const nv=`<div class="head"><span>${c.prev?`<a href="#c/${c.prev.id}">← ${esc(c.prev.title)}</a>`:''}</span><span>${c.next?`<a href="#c/${c.next.id}">${esc(c.next.title)} →</a>`:''}</span></div>`;
+    app.innerHTML=`<article class="read ch"><a href="#b/${c.book.id}">← ${esc(c.book.title)}</a>
+    <p class="muted" style="margin-top:1em">Chapter ${c.chapter_number} of ${c.total} · by ${esc(c.book.author_name)} · ${m} min read</p><h1>${esc(c.title)}</h1>
+    ${ed?`<p><button class="btn ghost" onclick="chapterForm(${c.book.id},${c.id})">✏️ Edit chapter</button> <button class="btn danger" onclick="delChapter(${c.id},${c.book.id})">Delete</button></p>`:''}
+    ${c.body.map(([t,x])=>t==='h'?`<h3>${esc(x)}</h3>`:`<p>${esc(x)}</p>`).join('')}<hr style="border-color:var(--line)">${nv}</article>`;
+  }catch(e){app.innerHTML=nf()}}
+
+function bookForm(id){
+  if(!user)return openAuth();
+  const b=id&&curBook&&curBook.id===id?curBook:null;editingBook=b?b.id:null;
+  $('#bh').textContent=b?'Edit book':'Share a free book';
+  $('#bti').value=b?b.title:'';$('#bau').value=b?b.author_name:user.username;$('#bde').value=b?b.description||'':'';$('#bco').value=b?b.cover||'':'';
+  $('#btag').value=b?b.tag:'Book';$('#bgl').value=b?b.glyph:'📖';$('#bfree').checked=!!b;$('#bfreewrap').hidden=!!b;$('#berr').textContent='';
+  const sel=$('#bhue'),h=b?b.hue:30;sel.value=[...sel.options].reduce((m,o)=>Math.abs(o.value-h)<Math.abs(m.value-h)?o:m).value;
+  $('#bookd').showModal()}
+async function saveBook(e){e.preventDefault();
+  const body={title:$('#bti').value.trim(),author_name:$('#bau').value.trim(),description:$('#bde').value.trim(),cover:$('#bco').value.trim(),tag:$('#btag').value.trim(),glyph:$('#bgl').value.trim(),hue:+$('#bhue').value,free_confirm:$('#bfree').checked};
+  try{const r=await api(editingBook?'/books/'+editingBook:'/books',{method:editingBook?'PUT':'POST',body});$('#bookd').close();toast('Book saved');go('#b/'+r.id)}
+  catch(x){$('#berr').textContent=x.message}return false}
+async function delBook(id){if(!confirm('Delete this book and ALL its chapters permanently?'))return;
+  try{await api('/books/'+id,{method:'DELETE'});toast('Deleted');go('#books')}catch(e){toast(e.message)}}
+async function setStatus(id,s){try{await api(`/books/${id}/status`,{method:'PUT',body:{status:s}});toast(s==='hidden'?'Hidden from the site':'Visible again');bookPage(id)}catch(e){toast(e.message)}}
+
+async function chapterForm(bookId,chId){
+  if(!user)return openAuth();
+  chBook=bookId;editingCh=chId||null;
+  $('#chh').textContent=chId?'Edit chapter':'Add chapter';$('#cti').value='';$('#cbody').value='';$('#cerr').textContent='';
+  if(chId){try{const c=await api('/chapters/'+chId);$('#cti').value=c.title;$('#cbody').value=blocksToText(c.body)}catch(e){return toast(e.message)}}
+  countUp($('#cbody'),$('#ccnt'));$('#chd').showModal()}
+function loadTxt(inp){const f=inp.files[0];if(!f)return;
+  if(f.size>400000){$('#cerr').textContent='That file is too large for one chapter. Split it into chapters first.';inp.value='';return}
+  f.text().then(t=>{$('#cbody').value=t.replace(/\r\n/g,'\n').trim();countUp($('#cbody'),$('#ccnt'));$('#cerr').textContent='';inp.value=''})}
+async function saveChapter(e){e.preventDefault();
+  const body={title:$('#cti').value.trim(),body:$('#cbody').value.trim()};
+  if(body.body.length>MAXC){$('#cerr').textContent='This chapter is over the limit. Split it into two chapters.';return false}
+  try{await api(editingCh?'/chapters/'+editingCh:`/books/${chBook}/chapters`,{method:editingCh?'PUT':'POST',body});$('#chd').close();toast('Chapter saved');go('#b/'+chBook)}
+  catch(x){$('#cerr').textContent=x.message}return false}
+async function delChapter(id,bid){if(!confirm('Delete this chapter permanently?'))return;
+  try{await api('/chapters/'+id,{method:'DELETE'});toast('Deleted');go('#b/'+bid)}catch(e){toast(e.message)}}
+async function moveCh(i,d){const ids=curBook.chapters.map(c=>c.id),j=i+d;if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];
+  try{await api(`/books/${curBook.id}/order`,{method:'PUT',body:{order:ids}});bookPage(curBook.id)}catch(e){toast(e.message)}}
+
 /* ---------- admin panel ---------- */
 let adminTab='posts',adminData=null;
 async function admin(){
@@ -180,13 +279,13 @@ async function admin(){
   app.innerHTML='<h1>Admin panel</h1><p class="muted">Loading…</p>';
   try{
     const [stats,posts,comments,articles]=await Promise.all([api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/articles').catch(()=>null)]);
-    adminData={stats:Object.assign({articles:0},stats),posts,comments,articles:articles||[],noArticles:!articles};
+    adminData={stats:Object.assign({articles:0,books:0},stats),posts,comments,articles:articles||[],noArticles:!articles};
     if(location.hash==='#admin')renderAdmin();
   }catch(e){app.innerHTML=`<h1>Admin panel</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p>`}
 }
 function renderAdmin(){
   const {stats,posts,comments,articles}=adminData;
-  const sc=[['Users',stats.users],['Posts',stats.posts],['Comments',stats.comments],['Articles',stats.articles],['Upvotes',stats.upvotes]];
+  const sc=[['Users',stats.users],['Posts',stats.posts],['Comments',stats.comments],['Articles',stats.articles],['Books',stats.books],['Upvotes',stats.upvotes]];
   const postsTbl=posts.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Post</th><th>Author</th><th>Category</th><th>Comments</th><th>Upvotes</th><th>Posted</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${esc(p.author)}</td><td>${esc(p.category)}</td><td>${p.comment_count}</td><td>${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No posts yet.</p>';
   const commentsTbl=comments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On post</th><th>Posted</th><th></th></tr></thead><tbody>${comments.map(c=>`<tr><td class="pre">${esc(c.content.length>160?c.content.slice(0,160)+'…':c.content)}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No comments yet.</p>';
   const articlesTbl=adminData.noArticles?'<p class="err">The server does not support articles yet. Upload the newest server.js to your backend repository, wait for Render to say Live, then press Refresh.</p>':`<p><button class="btn" onclick="articleForm()">+ New article</button></p>`+(articles.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Article</th><th>Section</th><th>Posted</th><th></th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#a/${a.replaces||'db-'+a.id}">${esc(a.title)}</a></td><td>${esc(a.section)}</td><td class="nw">${ago(a.created_at)}</td><td class="nw"><button class="btn ghost" style="padding:5px 12px;font-size:.85rem" onclick="articleForm('${a.replaces||'db-'+a.id}')">Edit</button> <button class="btn danger" onclick="adminDel('articles',${a.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No articles written here yet. Click "New article" to write your first one. (Edited built-in articles also show here.)</p>');
@@ -213,7 +312,7 @@ function articleForm(id){
   $('#fti').value=a?a.title:'';$('#ftag').value=a?a.tag:'Myth';$('#fgl').value=a?a.glyph:'📜';
   $('#fsec').value=a?secOf(a):(archiveSec!=='All'?archiveSec:'Mythology');
   $('#secs').innerHTML=[...new Set([...SEC_DEFAULTS,...secList().slice(1)])].map(x=>`<option value="${esc(x)}">`).join('');
-  $('#fsrc').value=a&&a.source!=='Mythologer'?a.source:'';$('#fbody').value=a?blocksToText(a.body):'';$('#ferr').textContent='';
+  $('#fsrc').value=a&&a.source!=='Mythologer'?a.source:'';$('#fbody').value=a?blocksToText(a.body):'';$('#ferr').textContent='';countUp($('#fbody'),$('#fcnt'));
   const sel=$('#fhue'),h=a?a.hue:30;sel.value=[...sel.options].reduce((b,o)=>Math.abs(o.value-h)<Math.abs(b.value-h)?o:b).value;
   $('#artd').showModal()}
 async function saveArticle(e){e.preventDefault();
@@ -249,11 +348,11 @@ function nav(){$('#adminlink').hidden=!(user&&user.is_admin);$('#who').innerHTML
 
 /* ---------- router ---------- */
 function route(){speechSynthesis.cancel();const [k,id]=(location.hash.slice(1)||'home').split('/');
-  $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k)));
+  $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k)));
   if(k==='home'){app.innerHTML=home();recent()}else if(k==='archive')app.innerHTML=archive();else if(k==='a')app.innerHTML=article(id);
-  else if(k==='community')community();else if(k==='p')post(id);else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else app.innerHTML=nf()}
+  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')community();else if(k==='p')post(id);else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
-$('#q').oninput=()=>{location.hash==='#archive'?route():location.hash='#archive'};
+$('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
 (async()=>{
   try{const d=await (await fetch('articles.json')).json();BASE=d.articles||[];ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
   if(token){try{user=await api('/auth/me')}catch(e){token=null}}
