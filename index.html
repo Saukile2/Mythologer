@@ -92,7 +92,7 @@ let ARTICLES=[],ABOUT=[],user=null,token=null,sort='newest',mode='login',posts=[
 try{token=localStorage.getItem('t')}catch(e){}
 
 async function api(p,o={}){
-  const r=await fetch('/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined});
+  const r=await fetch('https://mythologer-backend.onrender.com/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined});
   const d=await r.json().catch(()=>({}));
   if(!r.ok){if(r.status===403&&token)logout(true);throw new Error(d.error||'Something went wrong')}
   return d;
