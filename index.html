@@ -297,9 +297,15 @@ details.menu{position:relative}details.menu>summary{list-style:none;cursor:point
 .mem-card .avatar{width:52px;height:52px;font-size:1.2rem}.mem-card p{margin:.2em 0 0;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mem-actions{display:flex;gap:6px}
 @media(max-width:560px){.mem-card{grid-template-columns:44px minmax(0,1fr)}.mem-actions{grid-column:1/-1}.mem-card .avatar{width:44px;height:44px}}
+/* Mythologer usability additions */
+.mention{color:#f0c46a;background:rgba(217,168,78,.10);border-radius:4px;padding:0 .18em;text-decoration:none;font-weight:600}
+.mention:hover{background:rgba(217,168,78,.2);text-decoration:underline}
+#network-status{position:fixed;z-index:100;top:0;left:0;right:0;text-align:center;font-size:.82rem;padding:5px 10px;background:#6b3d26;color:#fff;display:none}
+#network-status.online{background:#294b35}
+#network-status.offline{display:block;background:#71323b}
 </style>
 </head>
-<body>
+<body><div id="network-status" role="status" aria-live="polite"></div>
 <header><div class="wrap bar">
   <a class="logo" href="#home">MYTHOLOGER</a>
   <nav aria-label="Main"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#books">Books</a><a href="#community">Community</a><a href="#members">Members</a><a href="#about">About</a><a href="#admin" id="adminlink" hidden>Admin</a></nav>
@@ -426,10 +432,16 @@ details.menu{position:relative}details.menu>summary{list-style:none;cursor:point
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function formatMentions(text){
+ return String(text||'').replace(/(^|[\s([{])@([a-zA-Z0-9_]{2,30})\b/g,
+  (m,prefix,name)=>`${prefix}<a class="mention" href="#members" title="Find @${name}">@${name}</a>`);
+}
+
 function inlineFormat(value){
   let out=esc(String(value||''));
   out=out.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   out=out.replace(/\*\*(.+?)\*\*/gs,'<strong>$1</strong>').replace(/\*(.+?)\*/gs,'<em>$1</em>');
+  out=formatMentions(out);
   return out.replace(/\n/g,'<br>');
 }
 function formatSelection(id,before,after){const el=$('#'+id);if(!el)return;const a=el.selectionStart,b=el.selectionEnd,sel=el.value.slice(a,b),replacement=before+(sel||'text')+after;el.setRangeText(replacement,a,b,'select');el.focus()}
@@ -505,7 +517,7 @@ function article(id){const i=ARTICLES.findIndex(a=>a.id===id);if(i<0)return nf()
   return `<article class="read"><a href="#archive">← Archive</a><div class="archive-reading ${p.theme}" id="archiveReader" style="--ar-size:${p.size}px"><div class="archive-tools"><strong>Reading settings</strong><span>Colour:</span><button onclick="setArchivePref('theme','ar-sepia')" title="Sepia">📜 Sepia</button><button onclick="setArchivePref('theme','ar-day')" title="Day">☀️ Day</button><button onclick="setArchivePref('theme','ar-night')" title="Night">🌙 Night</button><span>Text:</span><button onclick="changeArchiveFont(-1)" aria-label="Decrease font">A−</button><span id="archiveFontSize">${p.size}px</span><button onclick="changeArchiveFont(1)" aria-label="Increase font">A+</button></div><div class="archive-prose"><p><span class="tag">${esc(a.tag)}</span></p><h1>${esc(a.title)}</h1><p class="muted">${mins(a)} min read · Source: ${esc(a.source)}</p>${a.body.map(renderBodyBlock).join('')}</div></div><p><button class="btn ghost" onclick="speak('${a.id}')">🔊 Listen</button> <button class="btn ghost" onclick="discuss('${a.id}')">💬 Discuss</button> <button class="btn ghost bookmark-btn" data-bookmark-type="article" data-bookmark-id="${esc(a.id)}" aria-pressed="false" onclick="bookmark('article','${a.id}',this)"><span class="bookmark-star">☆</span> Save</button>${isAdmin()?` <button class="btn ghost" onclick="articleForm('${a.id}')">✏️ Edit</button>${a.dbid?` <button class="btn danger" onclick="delArticle('${a.id}')">${a.replaces?'Revert to original':'Delete'}</button>`:''}`:''}</p><hr style="border-color:var(--line)"><p>Next: <a href="#a/${n.id}">${esc(n.title)}</a></p>${a.dbid?`<section id="articleDiscussion" class="comment-section"><div class="comment-heading">Discussion <span class="comment-count" id="articleCommentCount"></span></div><div id="articleComments">Loading discussion…</div></section>`:''}</article>`}
 function speak(id){const s=speechSynthesis;if(s.speaking)return s.cancel();const a=ARTICLES.find(x=>x.id===id);s.speak(new SpeechSynthesisUtterance(a.title+'. '+words(a)))}
 function discuss(id){const a=ARTICLES.find(x=>x.id===id);newPost();$('#pt').value='Re: '+a.title;$('#pc').value='debate'}
-function about(){return `<div class="read"><h1>About Mythologer</h1>${ABOUT.map(([h,t])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}</div>`}
+function about(){return `<div class="read"><p class="eyebrow">A living archive of wonder and inquiry</p><h1>About Mythologer</h1><p class="lead">Mythologer is a meeting place for stories, evidence, imagination, and the questions that endure across generations.</p><p>We explore mythology, folklore, history, science, philosophy, and creative work with curiosity—and with care for the difference between what a source tells us, what the evidence supports, and what we are still imagining.</p><h3>Wonder, with a lantern</h3><p>Ancient stories are not relics to be put behind glass. They are maps of memory, symbols of fear and hope, and invitations to think. Mythologer gives readers and writers room to investigate, interpret, challenge, and create.</p><h3>Our principles</h3><p><strong>Curiosity without credulity.</strong> <strong>Interpretation without certainty.</strong> <strong>Disagreement without contempt.</strong> <strong>Creative freedom with respect for others.</strong></p><h3>Read. Question. Contribute.</h3><p>Read the archive, join the community, publish your work, or share a thoughtful question. Every contribution should help make the conversation richer, more generous, and more illuminating.</p><p class="muted">Mythologer is an independent community project built around the enduring human impulse to tell stories—and to ask what they mean.</p></div>`}
 
 async function community(){
   app.innerHTML=`<div class="head"><div><h1>Community</h1><p class="muted">A place for ideas, theories, discoveries and thoughtful disagreement.</p></div><button class="btn" onclick="newPost()">New post</button></div><div id="communityCats" class="category-strip"></div><div class="tabs">${[['newest','Newest'],['upvoted','Top'],['comments','Most discussed']].map(([k,l])=>`<button class="tab${k===sort?' on':''}" onclick="setSort('${k}')">${l}</button>`).join('')}</div><div id="list" class="list">Loading…</div>`;
@@ -750,7 +762,7 @@ async function createCategory(kind){const name=prompt('Category name:');if(!name
 async function editCategory(kind,id){const c=(kind==='book'?adminData.categories.books:adminData.categories.community).find(x=>x.id===id);if(!c)return;const name=prompt('Category name:',c.name);if(name===null)return;const icon=prompt('Emoji or icon:',c.icon)||c.icon;const hue=prompt('Accent colour hue:',String(c.hue))||c.hue;const description=prompt('Description:',c.description)||'';const active=confirm('Keep this category active? Cancel will deactivate it.');try{await api(`/admin/categories/${kind}/${id}`,{method:'PUT',body:{name,icon,hue:Number(hue),description,active,sort_order:c.sort_order}});toast('Category updated');await admin()}catch(e){toast(e.message)}}
 async function removeCategory(kind,id){if(!confirm('Delete this category? Categories in use cannot be deleted.'))return;try{await api(`/admin/categories/${kind}/${id}`,{method:'DELETE'});toast('Category deleted');await admin()}catch(e){toast(e.message)}}
 async function setMemberStatus(id,status){if(!confirm(`${status==='active'?'Restore':'Suspend'} this member?`))return;try{await api(`/admin/users/${id}/status`,{method:'PUT',body:{status}});toast('Member status updated');await admin()}catch(e){toast(e.message)}}
-async function reviewReport(id,status){try{await api(`/admin/reports/${id}`,{method:'PUT',body:{status}});toast('Report updated');await admin()}catch(e){toast(e.message)}}
+async function reviewReport(id,status){let action='none',note='';if(status==='resolved'){const choice=prompt('Optional action:\n0: status only\n1: remove/hide reported content\n2: restrict reported member\n3: send a notice\nEnter 0–3','0');if(choice===null)return;action=({'1':'remove','2':'restrict','3':'notify'}[choice]||'none');if(action==='restrict')note=prompt('Restriction status: suspended or banned','suspended')||'suspended';else if(action==='notify')note=prompt('Notice text','Please review our community guidelines.')||''}const reporterMessage=prompt('Optional note for the reporter (blank uses a standard message)','')||'';try{await api(`/admin/reports/${id}`,{method:'PUT',body:{status,action,action_value:note,reporter_message:reporterMessage}});toast('Report reviewed');await admin()}catch(e){toast(e.message)}}
 async function adminDel(kind,id){const msg=kind==='posts'?'Delete this post and all its comments permanently?':kind==='articles'?'Delete this article permanently?':'Delete this comment permanently?';if(!confirm(msg))return;try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');if(kind==='articles')await loadDbArticles();await admin()}catch(e){toast(e.message)}}
 
 const SEC_DEFAULTS=['Mythology','Philosophy','Fiction','History','Essays','Other'];
@@ -1047,6 +1059,8 @@ function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOf
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
 (async()=>{
+function updateNetworkStatus(){const b=$('#network-status');if(!b)return;b.textContent=navigator.onLine?'Connection restored — Mythologer is online.':'Offline — reading cached content may still work; actions requiring the server are paused.';b.className=navigator.onLine?'online':'offline';b.style.display='block';if(navigator.onLine)setTimeout(()=>{if(b.className==='online')b.style.display='none'},3500)}
+addEventListener('online',updateNetworkStatus);addEventListener('offline',updateNetworkStatus);updateNetworkStatus();
   try{const d=await (await fetch('articles.json')).json();BASE=d.articles||[];ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
   if(token){try{user=await api('/auth/me')}catch(e){token=null}}
   nav();route();if(user)refreshUnread();setInterval(()=>{if(user)refreshUnread()},30000);
