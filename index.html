@@ -116,6 +116,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 .rflow p.verse{text-align:left;text-indent:0;white-space:pre-line;margin:0 0 1em;hyphens:manual}
 .rflow h3{font:600 1.2em 'Cormorant Garamond',Georgia,serif;font-variant:small-caps;letter-spacing:.12em;text-align:center;margin:1.5em 0 .8em;break-after:avoid;hyphens:manual;color:var(--ink)}
 .rflow .orn{margin:.9em 0}
+.rflow blockquote{margin:1.1em 1.5em;padding:.25em 1em;border-left:2px solid var(--accent);font-style:italic;text-align:left;break-inside:avoid}
+.rflow ul,.rflow ol{padding-left:1.6em;margin:.7em 0 1em;break-inside:avoid}.rflow li{padding-left:.25em;margin:.2em 0}
 .chop{text-align:center;margin:1.4em 0 1.5em;break-inside:avoid}
 .chn{font:500 .66em Cinzel,Georgia,serif;letter-spacing:.38em;text-transform:uppercase;color:var(--accent)}
 .chop h1{font:600 2.15em/1.1 'Cormorant Garamond',Georgia,serif;margin:.35em 0 .05em;letter-spacing:.01em;hyphens:manual;color:var(--ink)}
@@ -129,6 +131,51 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 .rd.scroll .rhead,.rd.scroll .rfoot,.rd.scroll .pz,.rd.scroll .rhint,.rd.scroll .rbook::before{display:none}
 @media (max-width:700px){.rbook{height:calc(100vh - 310px);height:calc(100dvh - 310px);min-height:380px;padding:40px 26px 50px}.rtool .rpos{display:none}.rhint{display:none}.rd{padding-top:14px}.rhead,.rfoot{left:26px;right:26px}.rhead{top:15px}.rfoot{bottom:16px}.rd.scroll .rbook{padding:40px 24px 56px}.rtool .back{max-width:100%;flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Mythologer community, profiles and extended publishing ===== */
+#who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.userlink{color:inherit;text-decoration:none;font-weight:600}.userlink:hover{color:var(--gold);text-decoration:underline}
+.avatar{width:34px;height:34px;flex:none;border-radius:50%;display:inline-grid;place-items:center;overflow:hidden;background:#2a2430;border:1px solid var(--line);color:var(--gold);font-weight:700}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.category-strip{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.category-chip{--cat-hue:38;border:1px solid hsl(var(--cat-hue) 35% 35%);background:hsl(var(--cat-hue) 25% 14%);color:hsl(var(--cat-hue) 75% 82%);border-radius:99px;padding:6px 12px;font-size:.82rem;cursor:pointer}
+.category-chip.on{background:hsl(var(--cat-hue) 45% 28%);color:#fff;border-color:hsl(var(--cat-hue) 65% 50%)}
+.post{border-left:3px solid hsl(var(--cat-hue,38) 55% 48%);padding:16px 18px}.post .tag{color:hsl(var(--cat-hue,38) 80% 78%);border-color:hsl(var(--cat-hue,38) 35% 35%)}
+.post[data-category="fiction"]{background:linear-gradient(110deg,rgba(97,50,125,.15),transparent 65%),var(--panel)}
+.post[data-category="philosophy"]{background:linear-gradient(110deg,rgba(100,83,150,.18),transparent 68%),var(--panel)}
+.post[data-category="science"]{background:linear-gradient(110deg,rgba(27,130,145,.13),transparent 65%),var(--panel)}
+.post[data-category="economics"]{background:linear-gradient(110deg,rgba(35,120,85,.15),transparent 65%),var(--panel)}
+.post[data-category="history"],.post[data-category="mythology"]{background:linear-gradient(110deg,rgba(160,115,50,.13),transparent 65%),var(--panel)}
+.post[data-category="debate"]{background:linear-gradient(110deg,rgba(165,85,55,.13),transparent 65%),var(--panel)}
+.comment-section{max-width:760px;margin:32px auto 0}.comment-heading{font:600 1.15rem Cinzel,serif;margin:0 0 14px}.comment-count{color:var(--muted);font:400 .9rem Inter,sans-serif;letter-spacing:0}
+.comment-compose{background:#100e13;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0 18px}
+.comment-compose textarea{background:transparent;border:0;border-radius:0;padding:5px 2px;min-height:58px;resize:vertical;box-shadow:none}
+.comment-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:9px}
+.comment-tools button,.comment-actions button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.82rem;padding:3px 5px}
+.comment-tools button:hover,.comment-actions button:hover{color:var(--gold)}
+.comment-item{padding:12px 0;border-bottom:1px solid rgba(168,161,176,.16);display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.comment-item .avatar{width:28px;height:28px;font-size:.75rem}
+.comment-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.comment-body{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;margin:5px 0}.comment-body img{max-width:min(240px,100%);max-height:220px;border-radius:8px;display:block;margin-top:8px;cursor:zoom-in}
+.comment-actions{display:flex;align-items:center;gap:10px;margin-top:4px}.comment-children{margin-left:16px;padding-left:12px;border-left:1px solid var(--line)}
+.comment-reply-form{margin:8px 0 4px 40px}.comment-reply-form textarea{min-height:48px;font-size:.9rem}
+.emoji-menu{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0}.emoji-menu button{font-size:1.1rem}
+.profile-hero{display:grid;grid-template-columns:88px 1fr;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.profile-hero .avatar{width:82px;height:82px;font-size:1.5rem}.profile-hero h1{margin:0}.profile-tabs{margin:20px 0}
+.profile-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.rich-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.rich-toolbar button{background:#211c25;border:1px solid var(--line);border-radius:6px;padding:5px 9px;color:var(--text);cursor:pointer;font-size:.82rem}
+.rich-toolbar button:hover{border-color:var(--gold)}
+.media-figure{margin:1.4em auto;text-align:center;max-width:100%;break-inside:avoid}.media-figure img{max-width:100%;max-height:560px;object-fit:contain;border-radius:4px}.media-figure figcaption{font:italic 1rem 'EB Garamond',serif;color:var(--accent);margin-top:.4em;text-align:center}
+.video-embed{position:relative;aspect-ratio:16/9;width:min(100%,720px);margin:1.5em auto;background:#000}.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.inline-image-preview{max-width:120px;max-height:100px;border-radius:6px;object-fit:cover;vertical-align:middle}
+.admin-subnav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}.admin-panel-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+.status-pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:.75rem;color:var(--muted)}
+.status-pill.pending{color:#f2c66d;border-color:#765c2d;background:#332712}.status-pill.published,.status-pill.approved{color:#8fd0a2;border-color:#315b40}
+.status-pill.rejected{color:#e57a8a;border-color:#5a2a35}
+.form-hint{color:var(--muted);font-size:.82rem;margin:4px 0 10px}
+@media(max-width:660px){.profile-hero{grid-template-columns:60px 1fr;gap:12px}.profile-hero .avatar{width:58px;height:58px}.comment-children{margin-left:8px;padding-left:8px}.comment-section{margin-top:22px}.post{padding:13px}.comment-item{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -168,7 +215,9 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
   <label for="fhue">Card colour</label>
   <select id="fhue"><option value="30">Orange</option><option value="45">Gold</option><option value="130">Green</option><option value="175">Teal</option><option value="215">Blue</option><option value="280">Purple</option><option value="350">Red</option></select>
   <label for="fsrc">Source (where your information comes from)</label><input id="fsrc" maxlength="200" placeholder="Mythologer">
-  <label for="fbody">Article text (max 90,000 characters, about 30 pages)</label><textarea id="fbody" rows="10" required oninput="countUp(this,$('#fcnt'))"></textarea><small id="fcnt"></small><br>
+  <label for="fbody">Article text (max 90,000 characters, about 30 pages)</label>
+  <div class="rich-toolbar"><button type="button" onclick="formatSelection('fbody','**','**')"><b>B</b></button><button type="button" onclick="formatSelection('fbody','*','*')"><i>I</i></button><button type="button" onclick="formatSelection('fbody','## ','')">Heading</button><button type="button" onclick="formatSelection('fbody','> ','')">Quote</button><button type="button" onclick="insertYouTube('fbody')">YouTube</button><button type="button" onclick="insertLink('fbody')">Link</button></div>
+  <textarea id="fbody" rows="10" required oninput="countUp(this,$('#fcnt'))"></textarea><small id="fcnt"></small><br>
   <small>Leave a blank line between paragraphs. Start a line with ## to make a heading.</small>
   <p class="err" id="ferr" role="alert"></p>
   <p><button class="btn">Save article</button> <button type="button" class="btn ghost" onclick="$('#artd').close()">Cancel</button></p>
@@ -181,7 +230,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
   <label>Cover</label>
   <div class="cvup"><div id="cvprev"></div><div><label class="btn ghost" style="display:inline-block;margin:0;color:var(--text)">Upload a cover<input type="file" id="cvfile" accept="image/jpeg,image/png,image/webp" hidden onchange="pickCover(this)"></label> <button type="button" class="link" onclick="$('#bco').value='';cvPreview();cvMsg('')">remove</button><br><small id="cvmsg">JPG, PNG or WebP. It is cropped and resized to a 2:3 book cover for you.</small></div></div>
   <label for="bco">Or paste an image link (must start with https://)</label><input id="bco" type="url" maxlength="500" placeholder="https://..." oninput="cvPreview()">
-  <label for="btag">Label (e.g. Fiction, Poetry)</label><input id="btag" maxlength="30" value="Book">
+  <label for="bookCategory">Book category</label><select id="bookCategory" required><option value="">Choose a category</option></select><p class="form-hint">Categories are managed by the Mythologer administrator.</p>
+  <label for="btag">Additional label (optional)</label><input id="btag" maxlength="30" value="Book">
   <label for="bgl">Emoji (shown on the cover when there is no image)</label><input id="bgl" maxlength="8" value="📖" oninput="cvPreview()">
   <label for="bhue">Cover colour</label><select id="bhue" onchange="cvPreview()"></select>
   <div id="bfreewrap"><label style="display:flex;gap:8px;align-items:flex-start;color:var(--text)"><input id="bfree" type="checkbox" style="width:auto;margin-top:6px"><span>I wrote this book, or I have the right to share it, and I am making it free to read on Mythologer.</span></label></div>
@@ -191,19 +241,40 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 <dialog id="chd" style="width:min(760px,94vw)"><form onsubmit="return saveChapter(event)">
   <h2 id="chh" style="margin-top:0">Add chapter</h2>
   <label for="cti">Chapter title</label><input id="cti" required maxlength="120">
-  <label for="cbody">Chapter text</label><textarea id="cbody" rows="16" required oninput="countUp(this,$('#ccnt'))"></textarea>
+  <label for="cbody">Chapter text</label>
+  <div class="rich-toolbar"><button type="button" onclick="formatSelection('cbody','**','**')"><b>B</b></button><button type="button" onclick="formatSelection('cbody','*','*')"><i>I</i></button><button type="button" onclick="formatSelection('cbody','## ','')">Heading</button><button type="button" onclick="formatSelection('cbody','> ','')">Quote</button><button type="button" onclick="insertChapterImage()">Insert image</button><button type="button" onclick="insertYouTube('cbody')">YouTube</button></div>
+  <input id="chapterImageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadChapterImage(this)">
+  <textarea id="cbody" rows="16" required oninput="countUp(this,$('#ccnt'))"></textarea>
   <small id="ccnt"></small><br>
   <small>Leave a blank line between paragraphs. Start a line with ## to make a heading. One chapter holds up to 90,000 characters (about 30 pages).</small>
   <p><label class="btn ghost" style="display:inline-block;margin:0;color:var(--text)">Load text from a .txt file<input type="file" id="cfile" accept=".txt,text/plain" hidden onchange="loadTxt(this)"></label></p>
   <p class="err" id="cerr" role="alert"></p>
   <p><button class="btn">Save chapter</button> <button type="button" class="btn ghost" onclick="$('#chd').close()">Cancel</button></p>
 </form></dialog>
+<dialog id="reviewd" style="width:min(860px,94vw)"><h2 style="margin-top:0">Submission preview</h2><div id="reviewContent"></div><p><button class="btn ghost" onclick="$('#reviewd').close()">Close preview</button></p></dialog>
+<dialog id="notifyd"><h2 style="margin-top:0">Notifications</h2><div id="notifylist"></div><p><button class="btn ghost" onclick="markAllNotifications()">Mark all read</button> <button class="btn" onclick="$('#notifyd').close()">Close</button></p></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function inlineFormat(value){
+  let out=esc(String(value||''));
+  out=out.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  out=out.replace(/\*\*(.+?)\*\*/gs,'<strong>$1</strong>').replace(/\*(.+?)\*/gs,'<em>$1</em>');
+  return out.replace(/\n/g,'<br>');
+}
+function formatSelection(id,before,after){const el=$('#'+id);if(!el)return;const a=el.selectionStart,b=el.selectionEnd,sel=el.value.slice(a,b),replacement=before+(sel||'text')+after;el.setRangeText(replacement,a,b,'select');el.focus()}
+function insertAtCursor(id,text){const el=$('#'+id);if(!el)return;const a=el.selectionStart,b=el.selectionEnd;el.setRangeText(text,a,b,'end');el.focus();el.dispatchEvent(new Event('input'))}
+function formatList(id,ordered=false){const el=$('#'+id);if(!el)return;const a=el.selectionStart,b=el.selectionEnd,source=el.value.slice(a,b)||'List item',lines=source.split('\n');const text=lines.map((line,i)=>`${ordered?i+1+'. ':'- '}${line.replace(/^(?:[-*]\s+|\d+\.\s+)/,'')}`).join('\n');el.setRangeText(text,a,b,'select');el.focus();el.dispatchEvent(new Event('input'))}
+function insertYouTube(id){const raw=prompt('Paste a YouTube video URL:');if(!raw)return;let video='';try{const u=new URL(raw);if(['youtu.be','www.youtu.be'].includes(u.hostname))video=u.pathname.slice(1);else if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname))video=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop();}catch(e){}if(!/^[A-Za-z0-9_-]{11}$/.test(video))return toast('That does not look like a valid YouTube video link.');insertAtCursor(id,`\n\n[[youtube:${video}]]\n\n`)}
+function insertLink(id){const url=prompt('Paste an HTTPS link:');if(!url)return;if(!/^https:\/\//i.test(url))return toast('Only HTTPS links are supported.');const label=prompt('Link text:',url)||url;insertAtCursor(id,`[${label.replace(/[\]]/g,'')} ](${url})`)}
+function compressPhoto(file,maxKB,maxSide){return new Promise((resolve,reject)=>{if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))return reject(new Error('Choose a JPG, PNG or WebP image.'));const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);const scale=Math.min(1,maxSide/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale)),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);for(const q of [.82,.74,.66,.58,.5]){const data=cv.toDataURL('image/jpeg',q);if(data.length*0.75<=maxKB*1024){resolve(data);return}}reject(new Error('Image is too large after compression. Try a smaller image.'))};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read that image.'))};img.src=url})}
+function insertChapterImage(){if(!user)return openAuth();$('#chapterImageFile').click()}
+async function uploadChapterImage(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{toast('Compressing illustration…');const image=await compressPhoto(file,175,1500),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'chapter'}});const caption=prompt('Optional image caption:','')||'';insertAtCursor('cbody',`\n\n[[image:${r.url}|${caption.replace(/[\]\n]/g,' ')}]]\n\n`);countUp($('#cbody'),$('#ccnt'));toast('Illustration uploaded and inserted.')}catch(e){toast(e.message)}}
+
 let ARTICLES=[],BASE=[],archiveSec='All',ABOUT=[],user=null,token=null,sort='newest',mode='login',posts=[];
+let BOOK_CATEGORIES=[],COMMUNITY_CATEGORIES=[],communityFilter='all',replyParent=null,pendingCommentImage=null,pendingContentReply=null,pendingContentImage=null;
 try{token=localStorage.getItem('t')}catch(e){}
 
 async function api(p,o={}){
@@ -232,7 +303,12 @@ const secList=()=>['All',...new Set(ARTICLES.map(secOf))];
 
 /* ---------- views ---------- */
 const card=a=>`<a class="card art" href="#a/${a.id}"><div class="cover" style="background:linear-gradient(135deg,hsl(${a.hue} 45% 20%),hsl(${(a.hue+50)%360} 50% 7%))">${a.glyph}</div><span class="tag">${esc(a.tag)}</span><h3>${esc(a.title)}</h3><p class="muted" style="margin:.3em 0">${esc(a.body[0][1].slice(0,120))}…</p><small>${mins(a)} min read</small></a>`;
-const postRow=p=>`<div class="card post"><div class="vote"><button class="up${p.upvoted?' on':''}" aria-label="Upvote" onclick="vote('posts',${p.id},this)">▲</button><b>${p.upvotes}</b></div><div><span class="tag ${p.category}">${p.category}</span><h3><a href="#p/${p.id}">${esc(p.title)}</a></h3><p class="muted">${esc(p.content.slice(0,170))}${p.content.length>170?'…':''}</p><small>${esc(p.author)} · ${ago(p.created_at)} · ${p.comment_count} comments</small></div></div>`;
+const catFor=(list,slug)=>list.find(c=>c.slug===slug)||null;
+const authorLink=(id,name)=>id?`<a class="userlink" href="#u/${id}">${esc(name||'Member')}</a>`:esc(name||'Member');
+const avatarHtml=(url,name,size='')=>`<span class="avatar ${size}">${url?`<img src="${esc(url)}" alt="" loading="lazy">`:esc((name||'?').slice(0,1).toUpperCase())}</span>`;
+const postRow=p=>{const c=catFor(COMMUNITY_CATEGORIES,p.category),h=c?c.hue:38;return `<div class="card post" data-category="${esc(p.category)}" style="--cat-hue:${h}"><div class="vote"><button class="up${p.upvoted?' on':''}" aria-label="Upvote" onclick="vote('posts',${p.id},this)">▲</button><b>${p.upvotes}</b></div><div><span class="tag">${esc(c?c.name:p.category)}</span><h3><a href="#p/${p.id}">${esc(p.title)}</a></h3><p class="muted">${esc(p.content.slice(0,170))}${p.content.length>170?'…':''}</p><small>${authorLink(p.author_id,p.author)} · ${ago(p.created_at)} · ${p.comment_count} comments</small></div></div>`};
+async function loadCategories(){try{const d=await api('/categories');BOOK_CATEGORIES=d.books||[];COMMUNITY_CATEGORIES=d.community||[];return d}catch(e){return{books:[],community:[]}}}
+function categoryOptions(list,selected){return list.map(c=>`<option value="${c.id}" ${String(selected||'')===String(c.id)?'selected':''}>${esc(c.icon)} ${esc(c.name)}</option>`).join('')}
 
 function home(){return `<section class="hero"><p class="eyebrow">Myth · History · Mystery</p><h1>Ancient stories, tested against the evidence.</h1><p class="lead">Mythologer investigates the legends, symbols and mysteries people argue about: what the sources say, and where the speculation begins.</p><p><a class="btn" href="#archive">Read the archive</a> <a class="btn ghost" href="#community">Join the debate</a></p></section>
 <h2>Featured investigations</h2><div class="grid">${ARTICLES.slice(0,3).map(card).join('')}</div>
@@ -248,23 +324,36 @@ function archive(){const q=$('#q').value.toLowerCase(),secs=secList();if(!secs.i
   ${secs.length>2?`<div class="tabs">${secs.map((x,i)=>`<button class="tab${x===archiveSec?' on':''}" onclick="setSec(${i})">${esc(x)}</button>`).join('')}</div>`:''}
   ${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="muted">Nothing here yet.</p>'}`}
 function setSec(i){archiveSec=secList()[i]||'All';route()}
+function renderBodyBlock(block){const [t,x,caption]=block;if(t==='h')return `<h3>${esc(x)}</h3>`;if(t==='quote')return `<blockquote>${inlineFormat(x)}</blockquote>`;if(t==='ul'||t==='ol'){const items=String(x).split('\n').map(line=>line.replace(/^(?:[-*]\s+|\d+\.\s+)/,'')).filter(Boolean);return `<${t}>${items.map(item=>`<li>${inlineFormat(item)}</li>`).join('')}</${t}>`}if(t==='img')return `<figure class="media-figure"><img src="${esc(x)}" alt="${esc(caption||'Illustration')}" loading="lazy">${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`;if(t==='yt')return `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x)}" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;return `<p>${inlineFormat(x)}</p>`}
 function article(id){const i=ARTICLES.findIndex(a=>a.id===id);if(i<0)return nf();const a=ARTICLES[i],n=ARTICLES[(i+1)%ARTICLES.length];
-  return `<article class="read"><a href="#archive">← Archive</a><p style="margin-top:1em"><span class="tag">${esc(a.tag)}</span></p><h1>${esc(a.title)}</h1><p class="muted">${mins(a)} min read · Source: ${esc(a.source)}</p><p><button class="btn ghost" onclick="speak('${a.id}')">🔊 Listen</button> <button class="btn ghost" onclick="discuss('${a.id}')">💬 Discuss</button>${isAdmin()?` <button class="btn ghost" onclick="articleForm('${a.id}')">✏️ Edit</button>${a.dbid?` <button class="btn danger" onclick="delArticle('${a.id}')">${a.replaces?'Revert to original':'Delete'}</button>`:''}`:''}</p>${a.body.map(([t,x])=>t==='h'?`<h3>${esc(x)}</h3>`:`<p>${esc(x)}</p>`).join('')}<hr style="border-color:var(--line)"><p>Next: <a href="#a/${n.id}">${esc(n.title)}</a></p></article>`}
+  return `<article class="read"><a href="#archive">← Archive</a><p style="margin-top:1em"><span class="tag">${esc(a.tag)}</span></p><h1>${esc(a.title)}</h1><p class="muted">${mins(a)} min read · Source: ${esc(a.source)}</p><p><button class="btn ghost" onclick="speak('${a.id}')">🔊 Listen</button> <button class="btn ghost" onclick="discuss('${a.id}')">💬 Discuss</button> <button class="btn ghost" onclick="bookmark('article','${a.id}')">☆ Save</button>${isAdmin()?` <button class="btn ghost" onclick="articleForm('${a.id}')">✏️ Edit</button>${a.dbid?` <button class="btn danger" onclick="delArticle('${a.id}')">${a.replaces?'Revert to original':'Delete'}</button>`:''}`:''}</p>${a.body.map(renderBodyBlock).join('')}<hr style="border-color:var(--line)"><p>Next: <a href="#a/${n.id}">${esc(n.title)}</a></p>${a.dbid?`<section id="articleDiscussion" class="comment-section"><div class="comment-heading">Discussion <span class="comment-count" id="articleCommentCount"></span></div><div id="articleComments">Loading discussion…</div></section>`:''}</article>`}
 function speak(id){const s=speechSynthesis;if(s.speaking)return s.cancel();const a=ARTICLES.find(x=>x.id===id);s.speak(new SpeechSynthesisUtterance(a.title+'. '+words(a)))}
 function discuss(id){const a=ARTICLES.find(x=>x.id===id);newPost();$('#pt').value='Re: '+a.title;$('#pc').value='debate'}
 function about(){return `<div class="read"><h1>About Mythologer</h1>${ABOUT.map(([h,t])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}</div>`}
 
 async function community(){
-  app.innerHTML=`<div class="head"><div><h1>Community</h1><p class="muted">Theories, discoveries and debates from readers.</p></div><button class="btn" onclick="newPost()">New post</button></div><div class="tabs">${[['newest','Newest'],['upvoted','Top'],['comments','Most discussed']].map(([k,l])=>`<button class="tab${k===sort?' on':''}" onclick="setSort('${k}')">${l}</button>`).join('')}</div><div id="list" class="list">Loading…</div>`;
-  try{posts=await api('/posts?sort='+sort);$('#list').innerHTML=posts.length?posts.map(postRow).join(''):'<div class="card">No posts yet. Be the first to start a debate.</div>'}catch(e){$('#list').textContent=e.message}}
+  app.innerHTML=`<div class="head"><div><h1>Community</h1><p class="muted">A place for ideas, theories, discoveries and thoughtful disagreement.</p></div><button class="btn" onclick="newPost()">New post</button></div><div id="communityCats" class="category-strip"></div><div class="tabs">${[['newest','Newest'],['upvoted','Top'],['comments','Most discussed']].map(([k,l])=>`<button class="tab${k===sort?' on':''}" onclick="setSort('${k}')">${l}</button>`).join('')}</div><div id="list" class="list">Loading…</div>`;
+  await loadCategories();
+  $('#communityCats').innerHTML=`<button class="category-chip${communityFilter==='all'?' on':''}" style="--cat-hue:38" onclick="setCommunityFilter('all')">All topics</button>`+COMMUNITY_CATEGORIES.map(c=>`<button class="category-chip${communityFilter===c.slug?' on':''}" style="--cat-hue:${c.hue}" onclick="setCommunityFilter('${esc(c.slug)}')">${esc(c.icon)} ${esc(c.name)}</button>`).join('');
+  const p=$('#pc');if(p)p.innerHTML=COMMUNITY_CATEGORIES.map(c=>`<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
+  try{posts=await api('/posts?sort='+sort+(communityFilter!=='all'?'&category='+encodeURIComponent(communityFilter):''));const q=$('#q').value.toLowerCase();if(q)posts=posts.filter(x=>(x.title+' '+x.content+' '+x.author).toLowerCase().includes(q));$('#list').innerHTML=posts.length?posts.map(postRow).join(''):'<div class="card">No discussions here yet. Be the first to start one.</div>'}catch(e){$('#list').textContent=e.message}}
 function setSort(k){sort=k;community()}
+function setCommunityFilter(k){communityFilter=k;community()}
+function renderComment(c,children,admin){return `<div class="comment-item" id="comment-${c.id}">${avatarHtml(c.avatar_url,c.author)}<div><div class="comment-meta">${authorLink(c.author_id,c.author)} <span>· ${ago(c.timestamp)}</span>${c.updated_at?'<span>· edited</span>':''}</div><div class="comment-body">${inlineFormat(c.content||'')}${c.image_url?`<img src="${esc(c.image_url)}" alt="Comment attachment" loading="lazy" onclick="window.open('${esc(c.image_url)}','_blank','noopener')">`:''}</div><div class="comment-actions"><button onclick="replyToComment(${c.id})">Reply</button><button onclick="vote('comments',${c.id},this)">▲ ${c.upvotes||0}</button>${user&&user.id===c.author_id?`<button onclick="editComment(${c.id},${c.post_id||0})">Edit</button><button onclick="deleteComment(${c.id},${c.post_id||0})">Delete</button>`:''}${admin?`<button onclick="deleteComment(${c.id},${c.post_id||0})">Moderate</button>`:''}</div>${children?`<div class="comment-children">${children}</div>`:''}</div></div>`}
+function buildCommentTree(items,parentId=null,admin=false,depth=0){if(depth>3)return '';return items.filter(c=>(c.parent_id||null)===(parentId||null)).map(c=>renderComment(c,buildCommentTree(items,c.id,admin,depth+1),admin)).join('')}
+function commentComposer(postId){return user?`<div class="comment-compose"><div id="replyingTo" class="form-hint" ${replyParent?'':'hidden'}>Replying to a comment <button class="link" onclick="cancelReply()">Cancel</button></div><textarea id="cc" rows="2" maxlength="2000" placeholder="Add something thoughtful…"></textarea><div id="commentImagePreview" class="form-hint">${pendingCommentImage?'Image attached':''}</div><div class="comment-tools"><button type="button" onclick="formatSelection('cc','**','**')"><b>B</b></button><button type="button" onclick="formatSelection('cc','*','*')"><i>I</i></button><button type="button" onclick="toggleEmojiMenu()">☺ Emoji</button><button type="button" onclick="$('#commentImageFile').click()">＋ Image</button><input type="file" id="commentImageFile" accept="image/jpeg,image/png,image/webp" hidden onchange="pickCommentImage(this)"><span style="flex:1"></span><button class="btn" onclick="addComment(${postId})">Comment</button></div><div class="emoji-menu" id="emojiMenu" hidden>${['😀','😂','🤔','💡','🔥','👏','❤️','👍','👎','📚','🧠','🏛️','✨','😮'].map(e=>`<button onclick="addEmoji('cc','${e}')">${e}</button>`).join('')}</div></div>`:`<p><button class="btn ghost" onclick="openAuth()">Log in to join the discussion</button></p>`}
+function replyToComment(id){if(!user)return openAuth();replyParent=id;const label=$('#replyingTo');if(label){label.hidden=false;label.firstChild.textContent='Replying to comment #'+id+' ';$('#cc').focus()} }
+function cancelReply(){replyParent=null;const label=$('#replyingTo');if(label)label.hidden=true}
+function toggleEmojiMenu(){const el=$('#emojiMenu');if(el)el.hidden=!el.hidden}
+function addEmoji(id,e){const el=$('#'+id);if(!el)return;const a=el.selectionStart;insertAtCursor(id,e);el.setSelectionRange(a+e.length,a+e.length);el.focus()}
+async function pickCommentImage(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const image=await compressPhoto(file,150,1200),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'comment'}});pendingCommentImage=r.url;$('#commentImagePreview').innerHTML=`Image attached <img class="inline-image-preview" src="${esc(r.url)}" alt="Preview"> <button class="link" onclick="pendingCommentImage=null;$('#commentImagePreview').textContent=''">remove</button>`}catch(e){toast(e.message)}}
+async function editComment(id,postId){const current=document.querySelector(`#comment-${id} .comment-body`)?.textContent||'';const content=prompt('Edit your comment:',current);if(content===null)return;try{await api('/comments/'+id,{method:'PUT',body:{content}});if(postId)post(postId);else toast('Comment updated')}catch(e){toast(e.message)}}
+async function deleteComment(id,postId){if(!confirm('Delete this comment and its replies?'))return;try{await api('/comments/'+id,{method:'DELETE'});if(postId)post(postId);else toast('Comment deleted')}catch(e){toast(e.message)}}
 async function post(id){
-  app.innerHTML='Loading…';
-  try{const p=await api('/posts/'+id),mine=(posts.find(x=>x.id===p.id)||{}).upvoted,adm=user&&user.is_admin;
-    app.innerHTML=`<div class="read"><a href="#community">← Community</a><div class="card" style="margin-top:14px"><span class="tag ${p.category}">${p.category}</span><h1>${esc(p.title)}</h1><p class="muted">${esc(p.author)} · ${ago(p.created_at)}</p><p class="pre">${esc(p.content)}</p><div class="vote" style="flex-direction:row;justify-content:flex-start;gap:10px"><button class="up${mine?' on':''}" onclick="vote('posts',${p.id},this)">▲ Upvote</button><b>${p.upvotes}</b></div>${adm?`<p><button class="link" onclick="del('posts',${p.id})">Delete post</button></p>`:''}</div>
-    <h2>${p.comments.length} comment${p.comments.length===1?'':'s'}</h2>
-    ${user?`<textarea id="cc" rows="3" maxlength="1000" placeholder="Add to the discussion…"></textarea><p><button class="btn" onclick="addComment(${p.id})">Comment</button></p>`:'<p><button class="btn ghost" onclick="openAuth()">Log in to comment</button></p>'}
-    <div class="list">${p.comments.map(c=>`<div class="card cm"><div class="vote"><button class="up${c.upvoted?' on':''}" aria-label="Upvote" onclick="vote('comments',${c.id},this)">▲</button><b>${c.upvotes}</b></div><div><small>${esc(c.author)} · ${ago(c.timestamp)}</small><p class="pre" style="margin:.3em 0">${esc(c.content)}</p>${adm?`<button class="link" onclick="del('comments',${c.id},${p.id})">delete</button>`:''}</div></div>`).join('')}</div></div>`;
+  app.innerHTML='Loading…';replyParent=null;pendingCommentImage=null;
+  try{const p=await api('/posts/'+id),mine=(posts.find(x=>x.id===p.id)||{}).upvoted,adm=user&&user.is_admin,c=catFor(COMMUNITY_CATEGORIES,p.category),h=c?c.hue:38;
+    app.innerHTML=`<div class="read"><a href="#community">← Community</a><div class="card post" data-category="${esc(p.category)}" style="--cat-hue:${h};margin-top:14px"><span class="tag">${esc(c?c.name:p.category)}</span><h1>${esc(p.title)}</h1><p class="muted">${authorLink(p.author_id,p.author)} · ${ago(p.created_at)}</p><p class="pre">${inlineFormat(p.content)}</p><div class="vote" style="flex-direction:row;justify-content:flex-start;gap:10px"><button class="up${mine?' on':''}" onclick="vote('posts',${p.id},this)">▲ Upvote</button><b>${p.upvotes}</b> <button class="link" onclick="reportContent('post',${p.id})">Report</button></div>${adm?`<p><button class="link" onclick="del('posts',${p.id})">Delete post</button></p>`:''}</div>
+    <section class="comment-section"><h2 class="comment-heading">Discussion <span class="comment-count">${p.comments.length} comment${p.comments.length===1?'':'s'}</span></h2>${commentComposer(p.id)}<div class="list">${buildCommentTree(p.comments,null,adm)}</div></section></div>`;
   }catch(e){app.innerHTML=nf()}}
 
 /* ---------- books ---------- */
@@ -275,34 +364,41 @@ const go=h=>location.hash===h?route():location.hash=h;
 const canEditBook=b=>!!(user&&(user.is_admin||user.id===b.owner_id));
 function countUp(ta,out){const n=ta.value.length;out.textContent=n.toLocaleString()+' / '+MAXC.toLocaleString()+' characters (about '+pages(n)+' pages)';out.style.color=n>MAXC?'#e57a8a':''}
 $('#bhue').innerHTML=$('#fhue').innerHTML;
-let curBook=null,editingBook=null,editingCh=null,chBook=null;
+let curBook=null,editingBook=null,editingCh=null,chBook=null,bookFilter='all';
 const NW=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],TW=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
 const numWord=n=>n<20?NW[n]:n<100?TW[Math.floor(n/10)]+(n%10?'-'+NW[n%10]:''):String(n);
 const roman=n=>{let r='';[[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,x])=>{while(n>=v){r+=x;n-=v}});return r};
 const bookCover=(b,cls='')=>`<div class="bcov ${cls}" style="--h1:${b.hue};--h2:${(b.hue+40)%360}"><div class="bc-in"><span class="bc-g">${esc(b.glyph)}</span><b>${esc(b.title)}</b><i>${esc(b.author_name)}</i></div>${b.cover?`<img src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="spine"></span></div>`;
-const bookCard=b=>`<a class="bshelf" href="#b/${b.id}">${bookCover(b)}<h3>${esc(b.title)}</h3><p class="by">${esc(b.author_name)}</p><small>${b.chapter_count?`${b.chapter_count} chapter${b.chapter_count===1?'':'s'} · ${pagesTxt(b.total_chars)}`:'No chapters yet'}${b.status!=='published'?' · hidden':''}</small></a>`;
+const bookCard=b=>`<a class="bshelf" href="#b/${b.id}">${bookCover(b)}<span class="tag">${esc(b.category_name||b.tag||'Book')}</span><h3>${esc(b.title)}</h3><p class="by">${esc(b.author_name)}</p><small>${b.chapter_count?`${b.chapter_count} chapter${b.chapter_count===1?'':'s'} · ${pagesTxt(b.total_chars)}`:'No chapters yet'}${b.status==='pending'?' · pending approval':b.status==='draft'?' · draft':b.status==='hidden'?' · hidden':''}</small></a>`;
 const mbGet=id=>{try{return JSON.parse(localStorage.getItem('mb:'+id)||'null')}catch(e){return null}};
 
 async function books(){
-  app.innerHTML=`<div class="head bpad" style="align-items:flex-end"><div class="bk-hero"><p class="eyebrow">The Library</p><h1>Books</h1><p class="lead muted">Free books shared by our members. Open one and read it like a real book.</p></div><button class="btn" onclick="bookForm()">+ Share a free book</button></div><div id="blist">Loading…</div>`;
-  try{const q=$('#q').value.toLowerCase(),l=(await api('/books')).filter(b=>(b.title+' '+b.author_name+' '+(b.description||'')).toLowerCase().includes(q));
-    $('#blist').innerHTML=l.length?`<div class="shelf">${l.map(bookCard).join('')}</div>`:'<p class="muted">No books yet. Be the first to share one.</p>'}catch(e){$('#blist').textContent=e.message}}
+  app.innerHTML=`<div class="head bpad" style="align-items:flex-end"><div class="bk-hero"><p class="eyebrow">The Library</p><h1>Books</h1><p class="lead muted">Free books shared by our members. Open one and read it like a real book.</p></div><button class="btn" onclick="bookForm()">+ Share a free book</button></div><div id="bookCats" class="category-strip"></div><div id="blist">Loading…</div>`;
+  await loadCategories();
+  $('#bookCats').innerHTML=`<button class="category-chip${bookFilter==='all'?' on':''}" onclick="setBookFilter('all')">All books</button>`+BOOK_CATEGORIES.map(c=>`<button class="category-chip${String(bookFilter)===String(c.id)?' on':''}" style="--cat-hue:${c.hue}" onclick="setBookFilter('${c.id}')">${esc(c.icon)} ${esc(c.name)}</button>`).join('');
+  try{const q=$('#q').value.toLowerCase();let l=(await api('/books')).filter(b=>(b.title+' '+b.author_name+' '+(b.description||'')).toLowerCase().includes(q));if(bookFilter!=='all')l=l.filter(b=>String(b.category_id)===String(bookFilter));
+    $('#blist').innerHTML=l.length?`<div class="shelf">${l.map(bookCard).join('')}</div>`:'<p class="muted">No books in this category yet. Be the first to share one.</p>'}catch(e){$('#blist').textContent=e.message}}
+function setBookFilter(id){bookFilter=id;books()}
 
 async function bookPage(id){
   app.innerHTML='Loading…';
-  try{const b=curBook=await api('/books/'+id),ed=canEditBook(b),n=b.chapters.length,pub=b.status==='published',mb=mbGet(b.id),cont=mb&&b.chapters.find(c=>c.id===mb.c);
+  try{const b=curBook=await api('/books/'+id),ed=canEditBook(b),editable=ed&&b.status!=='pending',n=b.chapters.length,pub=b.status==='published',mb=mbGet(b.id),cont=mb&&b.chapters.find(c=>c.id===mb.c),state=b.status==='pending'?'Pending approval':b.status==='draft'?'Draft':b.status==='hidden'?'Hidden':'Published';
     let acc=0;
     app.innerHTML=`<div class="bpad"><a href="#books">← Books</a></div>
     <div class="bk-top"><div>${bookCover(b,'lg')}</div><div>
-      <span class="tag">${esc(b.tag)}</span>${pub?'':' <span class="tag" style="color:#e57a8a">Hidden</span>'}
+      <span class="tag">${esc(b.category_name||b.tag)}</span> <span class="status-pill ${b.status==='pending'?'pending':b.status==='published'?'published':''}">${state}</span>
       <h1 class="bk-title">${esc(b.title)}</h1><p class="bk-by">by ${esc(b.author_name)}</p>
-      <p class="bk-meta">${n?`${n} chapter${n===1?'':'s'} · about ${pagesTxt(b.total_chars)}`:'No chapters yet'} · shared by ${esc(b.owner)}</p>
+      <p class="bk-meta">${n?`${n} chapter${n===1?'':'s'} · about ${pagesTxt(b.total_chars)}`:'No chapters yet'} · shared by ${authorLink(b.owner_id,b.owner)}</p>
       ${b.description?`<p class="bk-desc">${esc(b.description)}</p>`:''}
-      <p>${n?(cont?`<a class="btn" href="#c/${cont.id}">Continue reading</a> <a class="btn ghost" href="#c/${b.chapters[0].id}">Start over</a>`:`<a class="btn" href="#c/${b.chapters[0].id}">Begin reading</a>`):''}${ed?` <button class="btn ghost" onclick="chapterForm(${b.id})">+ Add chapter</button> <button class="btn ghost" onclick="bookForm(${b.id})">✏️ Edit book</button> <button class="btn danger" onclick="delBook(${b.id})">Delete book</button>`:''}${isAdmin()?` <button class="btn ghost" onclick="setStatus(${b.id},'${pub?'hidden':'published'}')">${pub?'Hide from site':'Show on site'}</button>`:''}</p>
+      ${b.status==='pending'&&ed?'<p class="form-hint">This book is awaiting your administrator’s review. You can continue editing after the review is complete.</p>':''}
+      <p>${n?(cont?`<a class="btn" href="#c/${cont.id}">Continue reading</a> <a class="btn ghost" href="#c/${b.chapters[0].id}">Start over</a>`:`<a class="btn" href="#c/${b.chapters[0].id}">Begin reading</a>`):''}${editable?` <button class="btn ghost" onclick="chapterForm(${b.id})">+ Add chapter</button> <button class="btn ghost" onclick="bookForm(${b.id})">✏️ ${pub?'Propose book changes':'Edit book'}</button> ${(b.status==='draft'||isAdmin())?`<button class="btn danger" onclick="delBook(${b.id})">Delete book</button>`:''}`:''}${b.status==='draft'&&ed?` <button class="btn" onclick="submitBook(${b.id})">Submit for approval</button>`:''}${pub?` <button class="btn ghost" onclick="bookmark('book','${b.id}')">☆ Save to library</button>`:''}${isAdmin()&&['published','hidden'].includes(b.status)?` <button class="btn ghost" onclick="setStatus(${b.id},'${pub?'hidden':'published'}')">${pub?'Hide from site':'Show on site'}</button>`:''}</p>
     </div></div>
     <section class="bk-toc"><h2>Contents</h2><div class="orn">❦</div>
-    ${n?`<ol>${b.chapters.map((c,i)=>{const st=1+Math.floor(acc/PAGE);acc+=c.chars;return `<li><a href="#c/${c.id}"><span class="tn">${roman(c.chapter_number)}</span><span class="tt">${esc(c.title)}</span><span class="dots"></span><span class="tp">${st}</span></a>${ed?`<span class="nw"><button class="link" ${i?'':'disabled'} onclick="moveCh(${i},-1)" aria-label="Move up">▲</button> <button class="link" ${i<n-1?'':'disabled'} onclick="moveCh(${i},1)" aria-label="Move down">▼</button> <button class="link" onclick="chapterForm(${b.id},${c.id})">edit</button> <button class="link" onclick="delChapter(${c.id},${b.id})">delete</button></span>`:''}</li>`}).join('')}</ol>`:`<p class="muted" style="text-align:center">No chapters yet.${ed?' Use + Add chapter to start.':''}</p>`}</section>`;
+    ${n?`<ol>${b.chapters.map((c,i)=>{const st=1+Math.floor(acc/PAGE);acc+=c.chars;return `<li><a href="#c/${c.id}"><span class="tn">${roman(c.chapter_number)}</span><span class="tt">${esc(c.title)}</span><span class="dots"></span><span class="tp">${st}</span></a>${editable?`<span class="nw"><button class="link" ${i?'':'disabled'} onclick="moveCh(${i},-1)" aria-label="Move up">▲</button> <button class="link" ${i<n-1?'':'disabled'} onclick="moveCh(${i},1)" aria-label="Move down">▼</button> <button class="link" onclick="chapterForm(${b.id},${c.id})">edit</button> <button class="link" onclick="delChapter(${c.id},${b.id})">delete</button></span>`:''}</li>`}).join('')}</ol>`:`<p class="muted" style="text-align:center">No chapters yet.${editable?' Use + Add chapter to start.':''}</p>`}</section>`;
+    if(user&&user.id===b.owner_id){loadMySubmissions(b.id)}
   }catch(e){app.innerHTML=nf()}}
+async function submitBook(id){if(!confirm('Submit this book for administrator review? It will not be public until approved.'))return;try{await api(`/books/${id}/submit`,{method:'POST',body:{}});toast('Book submitted for approval');bookPage(id)}catch(e){toast(e.message)}}
+async function loadMySubmissions(bookId){try{const rows=await api('/me/submissions'),mine=rows.filter(x=>x.book_id===bookId);if(!mine.length)return;const box=document.createElement('div');box.className='form-hint';box.innerHTML='<strong>Submission history</strong><br>'+mine.slice(0,4).map(x=>`${esc(x.submission_type.replaceAll('_',' '))}: <span class="status-pill ${x.status}">${esc(x.status)}</span>${x.feedback?` — ${esc(x.feedback)}`:''}`).join('<br>');document.querySelector('.bk-top')?.after(box)}catch(e){}}
 
 /* ---- the reader: paginated like a printed book (two-page spread on wide screens) ---- */
 let rdOff=null,RD=null,curChapter=null,rdLast=false;
@@ -312,12 +408,17 @@ const smart=t=>t.replace(/(^|[\s(\[{\u2014\u2013-])"/g,'$1\u201C').replace(/"/g,
 const isVerse=x=>{const l=x.split('\n');return l.length>=2&&l.every(t=>t.length<=60)};
 function rdHtml(c){
   let first=true;
-  const body=c.body.map(([t,x])=>{
+  const body=c.body.map(([t,x,caption])=>{
     if(t==='h'){first=true;return `<h3>${esc(smart(x))}</h3>`}
-    if(/^(?:[*\u2042\u2217]\s*){3,}$|^[-_=]{3,}$|^#$/.test(x.trim())){first=true;return '<div class="orn">❦</div>'}
-    if(isVerse(x)){first=false;return `<p class="verse">${esc(smart(x))}</p>`}
-    const h=`<p${first?' class="first"':''}>${esc(smart(x))}</p>`;first=false;return h}).join('');
+    if(t==='quote'){first=false;return `<blockquote>${inlineFormat(smart(x))}</blockquote>`}
+    if(t==='ul'||t==='ol'){first=false;const items=String(x).split('\n').map(line=>line.replace(/^(?:[-*]\s+|\d+\.\s+)/,'')).filter(Boolean);return `<${t}>${items.map(item=>`<li>${inlineFormat(smart(item))}</li>`).join('')}</${t}>`}
+    if(t==='img'){first=false;return `<figure class="media-figure"><img src="${esc(x)}" alt="${esc(caption||'Chapter illustration')}" loading="lazy">${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`}
+    if(t==='yt'){first=false;return `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x)}" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`}
+    if(/^(?:[*\u2042\u2217]\s*){3,}$|^[-_=]{3,}$|^#$/.test(String(x).trim())){first=true;return '<div class="orn">❦</div>'}
+    if(isVerse(x)){first=false;return `<p class="verse">${inlineFormat(smart(x))}</p>`}
+    const h=`<p${first?' class="first"':''}>${inlineFormat(smart(x))}</p>`;first=false;return h}).join('');
   return `<div class="chop"><div class="chn">Chapter ${numWord(c.chapter_number)}</div><h1>${esc(smart(c.title))}</h1><div class="orn">❦</div></div>${body}<div class="endc"><div class="orn">❦</div><p>End of Chapter ${numWord(c.chapter_number)}</p>${c.next?`<a class="btn" href="#c/${c.next.id}">Next: ${esc(c.next.title)} →</a>`:`<a class="btn ghost" href="#b/${c.book.id}">Back to contents</a>`}</div>`}
+
 
 async function chapterPage(id){
   app.innerHTML='<p class="muted">Opening the book…</p>';
@@ -331,10 +432,11 @@ async function chapterPage(id){
       <div class="rview" id="rview"><div class="rflow" id="rflow" lang="en">${rdHtml(c)}</div></div>
       <div class="rfoot"><span id="rf1"></span><span id="rf2"></span></div>
       <button class="pz pl" onclick="rdTurn(-1)" aria-label="Previous page">‹</button><button class="pz pr" onclick="rdTurn(1)" aria-label="Next page">›</button></div>
-    <p class="rhint">Tap the page edges, swipe, or use the ← → keys to turn pages</p></div>`;
-  const st=mbGet(c.book.id);let f=rdLast?1:(st&&st.c===c.id?st.f:0);rdLast=false;
+    <p class="rhint">Tap the page edges, swipe, or use the ← → keys to turn pages</p></div><section id="chapterDiscussion" class="comment-section"><div class="comment-heading">Chapter discussion</div><div id="chapterComments">Loading discussion…</div></section>`;
+  const cameFromPrevious=rdLast,st=mbGet(c.book.id);let f=cameFromPrevious?1:(st&&st.c===c.id?st.f:0);rdLast=false;if(user&&!cameFromPrevious){try{const saved=await api('/me/reading-progress/'+c.book.id);if(saved&&Number(saved.chapter_id)===Number(c.id))f=Number(saved.page_fraction)||0}catch(e){}}
   RD={page:0,pages:1,cols:1,step:0,total:1,W:0,G:0};
   rdLayout(f);
+  loadContentDiscussion('chapter',c.id,'chapterComments');
   document.fonts&&document.fonts.ready.then(()=>{if(RD)rdLayout()});
   let rt,tx=0,ty=0;
   const onResize=()=>{clearTimeout(rt);rt=setTimeout(()=>RD&&rdLayout(),120)};
@@ -367,7 +469,7 @@ function rdPaint(){
   flow.style.transform=`translateX(${-RD.page*RD.cols*RD.step}px)`;
   const a=RD.page*RD.cols+1,b=a+1;
   $('#rf1').textContent=RD.cols===2?a:a+' / '+RD.total;$('#rf2').textContent=RD.cols===2&&b<=RD.total?b:''}
-function rdSave(){if(!RD||!curChapter)return;try{localStorage.setItem('mb:'+curChapter.book.id,JSON.stringify({c:curChapter.id,f:RD.pages>1?RD.page/(RD.pages-1):0}))}catch(e){}}
+function rdSave(){if(!RD||!curChapter)return;const f=RD.pages>1?RD.page/(RD.pages-1):0;try{localStorage.setItem('mb:'+curChapter.book.id,JSON.stringify({c:curChapter.id,f}))}catch(e){}if(user)api('/me/reading-progress/'+curChapter.book.id,{method:'PUT',body:{chapter_id:curChapter.id,page_fraction:f}}).catch(()=>{})}
 function rdTurn(d){
   if(!RD)return;const c=curChapter;
   if($('#rd').classList.contains('scroll')){scrollBy({top:d*innerHeight*.85,behavior:'smooth'});return}
@@ -394,17 +496,19 @@ async function pickCover(inp){const f=inp.files[0];inp.value='';if(!f)return;
   if(!/^image\/(jpeg|png|webp)$/.test(f.type))return cvMsg('Please choose a JPG, PNG or WebP image.');
   try{cvMsg('Uploading…');const r=await api('/uploads/cover',{method:'POST',body:{image:await resizeCover(f)}});$('#bco').value=r.url;cvPreview();cvMsg('Cover uploaded.')}catch(e){cvMsg(e.message)}}
 
-function bookForm(id){
+async function bookForm(id){
   if(!user)return openAuth();
+  await loadCategories();
+  $('#bookCategory').innerHTML='<option value="">Choose a category</option>'+categoryOptions(BOOK_CATEGORIES,id&&curBook?curBook.category_id:null);
   const b=id&&curBook&&curBook.id===id?curBook:null;editingBook=b?b.id:null;
   $('#bh').textContent=b?'Edit book':'Share a free book';
   $('#bti').value=b?b.title:'';$('#bau').value=b?b.author_name:user.username;$('#bde').value=b?b.description||'':'';$('#bco').value=b?b.cover||'':'';
-  $('#btag').value=b?b.tag:'Book';$('#bgl').value=b?b.glyph:'📖';$('#bfree').checked=!!b;$('#bfreewrap').hidden=!!b;$('#berr').textContent='';
+  $('#btag').value=b?b.tag:'Book';$('#bgl').value=b?b.glyph:'📖';$('#bookCategory').value=b&&b.category_id?String(b.category_id):'';$('#bfree').checked=!!b;$('#bfreewrap').hidden=!!b;$('#berr').textContent='';
   const sel=$('#bhue'),h=b?b.hue:30;sel.value=[...sel.options].reduce((m,o)=>Math.abs(o.value-h)<Math.abs(m.value-h)?o:m).value;
   cvPreview();cvMsg('JPG, PNG or WebP. It is cropped and resized to a 2:3 book cover for you.');$('#bookd').showModal()}
 async function saveBook(e){e.preventDefault();
-  const body={title:$('#bti').value.trim(),author_name:$('#bau').value.trim(),description:$('#bde').value.trim(),cover:$('#bco').value.trim(),tag:$('#btag').value.trim(),glyph:$('#bgl').value.trim(),hue:+$('#bhue').value,free_confirm:$('#bfree').checked};
-  try{const r=await api(editingBook?'/books/'+editingBook:'/books',{method:editingBook?'PUT':'POST',body});$('#bookd').close();toast('Book saved');go('#b/'+r.id)}
+  const body={title:$('#bti').value.trim(),author_name:$('#bau').value.trim(),description:$('#bde').value.trim(),cover:$('#bco').value.trim(),tag:$('#btag').value.trim(),glyph:$('#bgl').value.trim(),hue:+$('#bhue').value,category_id:$('#bookCategory').value?Number($('#bookCategory').value):null,free_confirm:$('#bfree').checked};
+  try{const r=await api(editingBook?'/books/'+editingBook:'/books',{method:editingBook?'PUT':'POST',body});$('#bookd').close();toast(r.status==='pending_review'?'Changes submitted for approval':'Draft saved');go('#b/'+r.id)}
   catch(x){$('#berr').textContent=x.message}return false}
 async function delBook(id){if(!confirm('Delete this book and ALL its chapters permanently?'))return;
   try{await api('/books/'+id,{method:'DELETE'});toast('Deleted');go('#books')}catch(e){toast(e.message)}}
@@ -422,44 +526,59 @@ function loadTxt(inp){const f=inp.files[0];if(!f)return;
 async function saveChapter(e){e.preventDefault();
   const body={title:$('#cti').value.trim(),body:$('#cbody').value.trim()};
   if(body.body.length>MAXC){$('#cerr').textContent='This chapter is over the limit. Split it into two chapters.';return false}
-  try{await api(editingCh?'/chapters/'+editingCh:`/books/${chBook}/chapters`,{method:editingCh?'PUT':'POST',body});$('#chd').close();toast('Chapter saved');go('#b/'+chBook)}
+  try{const r=await api(editingCh?'/chapters/'+editingCh:`/books/${chBook}/chapters`,{method:editingCh?'PUT':'POST',body});$('#chd').close();toast(r.status==='pending_review'?'Chapter changes submitted for approval':'Chapter saved to draft');go('#b/'+chBook)}
   catch(x){$('#cerr').textContent=x.message}return false}
 async function delChapter(id,bid){if(!confirm('Delete this chapter permanently?'))return;
-  try{await api('/chapters/'+id,{method:'DELETE'});toast('Deleted');go('#b/'+bid)}catch(e){toast(e.message)}}
+  try{const r=await api('/chapters/'+id,{method:'DELETE'});toast(r.status==='pending_review'?'Chapter deletion submitted for approval':'Deleted from draft');go('#b/'+bid)}catch(e){toast(e.message)}}
 async function moveCh(i,d){const ids=curBook.chapters.map(c=>c.id),j=i+d;if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];
-  try{await api(`/books/${curBook.id}/order`,{method:'PUT',body:{order:ids}});bookPage(curBook.id)}catch(e){toast(e.message)}}
+  try{const r=await api(`/books/${curBook.id}/order`,{method:'PUT',body:{order:ids}});toast(r.status==='pending_review'?'Chapter order submitted for approval':'Chapter order updated');bookPage(curBook.id)}catch(e){toast(e.message)}}
 
-/* ---------- admin panel ---------- */
-let adminTab='posts',adminData=null;
+/* ---------- administration command centre ---------- */
+let adminTab='submissions',adminData=null;
 async function admin(){
   if(!user||!user.is_admin){app.innerHTML=`<div class="read"><h1>Admin</h1><p class="muted">${user?'This area is for administrators only.':'Log in as an administrator to view this page.'}</p>${user?'':'<p><button class="btn" onclick="openAuth()">Log in</button></p>'}</div>`;return}
-  app.innerHTML='<h1>Admin panel</h1><p class="muted">Loading…</p>';
+  app.innerHTML='<h1>Admin panel</h1><p class="muted">Loading your control centre…</p>';
   try{
-    const [stats,posts,comments,articles]=await Promise.all([api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/articles').catch(()=>null)]);
-    adminData={stats:Object.assign({articles:0,books:0},stats),posts,comments,articles:articles||[],noArticles:!articles};
+    const [stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,auditRows,booksData]=await Promise.all([
+      api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/content-comments'),api('/admin/articles').catch(()=>[]),api('/admin/submissions'),api('/admin/categories'),api('/admin/users'),api('/admin/reports'),api('/admin/storage'),api('/admin/audit'),api('/books')
+    ]);
+    adminData={stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit:auditRows,books:booksData};
     if(location.hash==='#admin')renderAdmin();
   }catch(e){app.innerHTML=`<h1>Admin panel</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p>`}
 }
 function renderAdmin(){
-  const {stats,posts,comments,articles}=adminData;
-  const sc=[['Users',stats.users],['Posts',stats.posts],['Comments',stats.comments],['Articles',stats.articles],['Books',stats.books],['Upvotes',stats.upvotes]];
-  const postsTbl=posts.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Post</th><th>Author</th><th>Category</th><th>Comments</th><th>Upvotes</th><th>Posted</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${esc(p.author)}</td><td>${esc(p.category)}</td><td>${p.comment_count}</td><td>${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No posts yet.</p>';
-  const commentsTbl=comments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On post</th><th>Posted</th><th></th></tr></thead><tbody>${comments.map(c=>`<tr><td class="pre">${esc(c.content.length>160?c.content.slice(0,160)+'…':c.content)}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No comments yet.</p>';
-  const articlesTbl=adminData.noArticles?'<p class="err">The server does not support articles yet. Upload the newest server.js to your backend repository, wait for Render to say Live, then press Refresh.</p>':`<p><button class="btn" onclick="articleForm()">+ New article</button></p>`+(articles.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Article</th><th>Section</th><th>Posted</th><th></th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#a/${a.replaces||'db-'+a.id}">${esc(a.title)}</a></td><td>${esc(a.section)}</td><td class="nw">${ago(a.created_at)}</td><td class="nw"><button class="btn ghost" style="padding:5px 12px;font-size:.85rem" onclick="articleForm('${a.replaces||'db-'+a.id}')">Edit</button> <button class="btn danger" onclick="adminDel('articles',${a.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No articles written here yet. Click "New article" to write your first one. (Edited built-in articles also show here.)</p>');
-  app.innerHTML=`<div class="head"><div><h1>Admin panel</h1><p class="muted">Site overview and moderation.</p></div><button class="btn ghost" onclick="admin()">Refresh</button></div>
-  <div class="stats">${sc.map(([l,n])=>`<div class="card stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-  <div class="tabs">${[['posts','Posts ('+posts.length+')'],['comments','Comments ('+comments.length+')'],['articles','Articles ('+articles.length+')']].map(([k,l])=>`<button class="tab${k===adminTab?' on':''}" onclick="setAdminTab('${k}')">${l}</button>`).join('')}</div>
-  <div class="card">${adminTab==='posts'?postsTbl:adminTab==='comments'?commentsTbl:articlesTbl}</div>`;
+  if(!adminData)return;
+  const d=adminData,{stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit,books}=d;
+  const sc=[['Members',stats.users],['Books',stats.books],['Awaiting review',stats.pending_submissions||0],['Articles',stats.articles],['Community posts',stats.posts],['Comments',stats.comments],['Upvotes',stats.upvotes]];
+  const postsTbl=posts.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Post</th><th>Author</th><th>Category</th><th>Comments</th><th>Upvotes</th><th>Posted</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${authorLink(p.user_id,p.author)}</td><td>${esc(p.category)}</td><td>${p.comment_count}</td><td>${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No posts yet.</p>';
+  const commentsTbl=comments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On post</th><th>Posted</th><th></th></tr></thead><tbody>${comments.map(c=>`<tr><td class="pre">${esc((c.content||'').slice(0,160))}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No comments yet.</p>';
+  const contentCommentsTbl=contentComments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On content</th><th>Posted</th><th></th></tr></thead><tbody>${contentComments.map(c=>`<tr><td class="pre">${esc((c.content||'').slice(0,160))}${c.image_url?' · [image]':''}</td><td>${authorLink(c.author_id,c.author)}</td><td><a href="${c.target_type==='chapter'?'#c/':'#a/db-'}${c.target_id}">${esc(c.target_title||c.target_type+' #'+c.target_id)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('content-comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No article or chapter comments yet.</p>';
+  const articlesTbl=`<p><button class="btn" onclick="articleForm()">+ New article</button></p>`+(articles.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Article</th><th>Section</th><th>Posted</th><th></th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#a/${a.replaces||'db-'+a.id}">${esc(a.title)}</a></td><td>${esc(a.section)}</td><td class="nw">${ago(a.created_at)}</td><td class="nw"><button class="btn ghost" style="padding:5px 12px;font-size:.85rem" onclick="articleForm('${a.replaces||'db-'+a.id}')">Edit</button> <button class="btn danger" onclick="adminDel('articles',${a.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No articles authored in the panel yet.</p>');
+  const submissionsTbl=submissions.length?`<div class="list">${submissions.map(x=>{const detail=x.submission_type==='metadata_update'?`Proposed metadata: ${esc(x.payload.title||'Title')}, ${esc(x.payload.category_id?'category changed':'metadata updated')}`:x.submission_type==='chapter_update'?`Chapter revision: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_add'?`New chapter: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_delete'?'Chapter deletion request':x.submission_type==='chapter_reorder'?'Chapter order change':'First publication';return `<div class="card"><div class="head"><div><span class="status-pill pending">Pending review</span> <span class="tag">${esc(x.submission_type.replaceAll('_',' '))}</span><h3 style="margin:7px 0">${esc(x.book_title)}</h3><small>By ${esc(x.author)} · ${ago(x.created_at)}</small><p>${detail}</p></div><div class="admin-panel-actions"><button class="btn ghost" onclick="reviewPreview(${x.id})">Preview changes</button> <button class="btn ghost" onclick="location.hash='#b/${x.book_id}'">Open book</button><button class="btn" onclick="reviewSubmission(${x.id},'approve')">Approve</button><button class="btn danger" onclick="reviewSubmission(${x.id},'reject')">Reject</button></div></div></div>`}).join('')}</div>`:'<p class="muted">Nothing is waiting for approval. New books and revisions will appear here.</p>';
+  const categoryTable=(kind,rows)=>`<h3>${kind==='book'?'Book categories':'Community categories'}</h3><p><button class="btn" onclick="createCategory('${kind}')">+ Add category</button></p>${rows.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Category</th><th>Slug</th><th>Order</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.icon)} ${esc(c.name)}</td><td>${esc(c.slug)}</td><td>${c.sort_order}</td><td>${c.active?'Active':'Inactive'}</td><td><button class="btn ghost" onclick="editCategory('${kind}',${c.id})">Edit</button> <button class="btn danger" onclick="removeCategory('${kind}',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No categories yet.</p>'}`;
+  const categoriesTbl=categoryTable('book',categories.books||[])+categoryTable('community',categories.community||[]);
+  const userTbl=users.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Member</th><th>Joined</th><th>Books</th><th>Posts</th><th>Status</th><th>Action</th></tr></thead><tbody>${users.map(u=>`<tr><td><a href="#u/${u.id}">${esc(u.display_name||u.username)}</a> <small>@${esc(u.username)}</small></td><td>${ago(u.created_at)}</td><td>${u.book_count}</td><td>${u.post_count}</td><td>${esc(u.account_status)}</td><td>${u.account_status==='active'?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No members.</p>';
+  const reportTbl=reports.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Report</th><th>Reason</th><th>Reporter</th><th>Status</th><th></th></tr></thead><tbody>${reports.map(r=>`<tr><td>${esc(r.target_type)} #${r.target_id}</td><td>${esc(r.reason)}<br><small>${esc(r.details)}</small></td><td>${esc(r.reporter)}</td><td>${esc(r.status)}</td><td><button class="btn ghost" onclick="reviewReport(${r.id},'resolved')">Resolve</button> <button class="btn danger" onclick="reviewReport(${r.id},'dismissed')">Dismiss</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No reports submitted.</p>';
+  const storageTbl=`<div class="admin-grid"><div class="card stat"><b>${storage.total?.files||0}</b><span>Tracked images</span></div><div class="card stat"><b>${((storage.total?.bytes||0)/1024/1024).toFixed(2)} MB</b><span>Tracked image size</span></div></div>${(storage.breakdown||[]).map(x=>`<p>${esc(x.purpose)}: ${x.files} files · ${(x.bytes/1024).toFixed(1)} KB</p>`).join('')||'<p class="muted">No uploaded images tracked yet.</p>'}`;
+  const auditTbl=audit.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>Details</th><th>When</th></tr></thead><tbody>${audit.map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(x.actor||'System')}</td><td>${esc(x.target_type||'')} ${esc(x.target_id||'')}</td><td>${esc(x.details)}</td><td>${ago(x.created_at)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Administrative activity will appear here.</p>';
+  const tabs=[['submissions',`Review queue (${submissions.length})`],['categories','Categories'],['users',`Members (${users.length})`],['posts',`Posts (${posts.length})`],['comments',`Comments (${comments.length})`],['content-comments',`Article / chapter comments (${contentComments.length})`],['articles',`Articles (${articles.length})`],['reports',`Reports (${reports.length})`],['storage','Storage'],['audit','Audit log']];
+  const contents={submissions:submissionsTbl,categories:categoriesTbl,users:userTbl,posts:postsTbl,comments:commentsTbl,'content-comments':contentCommentsTbl,articles:articlesTbl,reports:reportTbl,storage:storageTbl,audit:auditTbl};
+  app.innerHTML=`<div class="head"><div><h1>Admin command centre</h1><p class="muted">Publishing, community, members and platform health.</p></div><button class="btn ghost" onclick="admin()">Refresh</button></div>
+  <div class="stats">${sc.map(([l,n])=>`<div class="card stat"><b>${Number(n)||0}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="admin-subnav">${tabs.map(([k,l])=>`<button class="tab${k===adminTab?' on':''}" onclick="setAdminTab('${k}')">${l}</button>`).join('')}</div><div class="card">${contents[adminTab]||submissionsTbl}</div>`;
 }
 function setAdminTab(k){adminTab=k;renderAdmin()}
-async function adminDel(kind,id){
-  const msg=kind==='posts'?'Delete this post and all its comments permanently?':kind==='articles'?'Delete this article permanently?':'Delete this comment permanently?';
-  if(!confirm(msg))return;
-  try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');if(kind==='articles')await loadDbArticles();admin()}catch(e){toast(e.message)}
-}
+async function reviewPreview(id){const x=adminData?.submissions.find(s=>s.id===id);if(!x)return;let original='';try{const b=await api('/books/'+x.book_id);original=`<p><strong>Current published book:</strong> ${esc(b.title)} · ${esc(b.category_name||b.tag)}</p>`;if(x.submission_type==='chapter_update'){const c=await api('/chapters/'+x.payload.chapter_id);original+=`<h3>Current chapter: ${esc(c.title)}</h3><div class="card pre">${esc(blocksToText(c.body))}</div>`}}catch(e){original='<p class="muted">Current version could not be loaded.</p>'}let proposal='';if(x.submission_type==='metadata_update')proposal=`<h3>Proposed book details</h3><p><strong>Title:</strong> ${esc(x.payload.title)}</p><p><strong>Author:</strong> ${esc(x.payload.author_name)}</p><p><strong>Description:</strong> ${esc(x.payload.description)}</p><p><strong>Category ID:</strong> ${esc(x.payload.category_id||'Unassigned')}</p>${x.payload.cover?`<img class="inline-image-preview" src="${esc(x.payload.cover)}" alt="Proposed cover">`:''}`;else if(x.submission_type==='chapter_update'||x.submission_type==='chapter_add')proposal=`<h3>Proposed chapter: ${esc(x.payload.title)}</h3><div class="card pre">${esc(x.payload.body||'')}</div>`;else proposal=`<p><strong>Requested change:</strong> ${esc(x.submission_type.replaceAll('_',' '))}</p>${x.submission_type==='chapter_delete'?'<p>The selected chapter will be removed when approved.</p>':''}`;$('#reviewContent').innerHTML=`<p><span class="tag">${esc(x.submission_type.replaceAll('_',' '))}</span> ${esc(x.book_title)} · by ${esc(x.author)}</p>${original}<h3>Proposed change</h3>${proposal}`;$('#reviewd').showModal()}
+async function reviewSubmission(id,action){let feedback='';if(action==='reject'){feedback=prompt('Explain what the author should change before resubmitting:','Please revise the submission and resubmit.')||'';if(!feedback)return}if(!confirm(action==='approve'?'Approve this submission?':'Reject this submission?'))return;try{await api(`/admin/submissions/${id}/review`,{method:'POST',body:{action,feedback}});toast(action==='approve'?'Approved':'Rejected with feedback');await admin()}catch(e){toast(e.message)}}
+async function createCategory(kind){const name=prompt('Category name:');if(!name)return;const icon=prompt('Emoji or icon:','📚')||'📚';const hue=prompt('Accent colour hue (0–360):','35')||'35';const description=prompt('Short description (optional):','')||'';try{await api(`/admin/categories/${kind}`,{method:'POST',body:{name,icon,hue:Number(hue),description}});toast('Category created');await admin()}catch(e){toast(e.message)}}
+async function editCategory(kind,id){const c=(kind==='book'?adminData.categories.books:adminData.categories.community).find(x=>x.id===id);if(!c)return;const name=prompt('Category name:',c.name);if(name===null)return;const icon=prompt('Emoji or icon:',c.icon)||c.icon;const hue=prompt('Accent colour hue:',String(c.hue))||c.hue;const description=prompt('Description:',c.description)||'';const active=confirm('Keep this category active? Cancel will deactivate it.');try{await api(`/admin/categories/${kind}/${id}`,{method:'PUT',body:{name,icon,hue:Number(hue),description,active,sort_order:c.sort_order}});toast('Category updated');await admin()}catch(e){toast(e.message)}}
+async function removeCategory(kind,id){if(!confirm('Delete this category? Categories in use cannot be deleted.'))return;try{await api(`/admin/categories/${kind}/${id}`,{method:'DELETE'});toast('Category deleted');await admin()}catch(e){toast(e.message)}}
+async function setMemberStatus(id,status){if(!confirm(`${status==='active'?'Restore':'Suspend'} this member?`))return;try{await api(`/admin/users/${id}/status`,{method:'PUT',body:{status}});toast('Member status updated');await admin()}catch(e){toast(e.message)}}
+async function reviewReport(id,status){try{await api(`/admin/reports/${id}`,{method:'PUT',body:{status}});toast('Report updated');await admin()}catch(e){toast(e.message)}}
+async function adminDel(kind,id){const msg=kind==='posts'?'Delete this post and all its comments permanently?':kind==='articles'?'Delete this article permanently?':'Delete this comment permanently?';if(!confirm(msg))return;try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');if(kind==='articles')await loadDbArticles();await admin()}catch(e){toast(e.message)}}
 
 const SEC_DEFAULTS=['Mythology','Philosophy','Fiction','History','Essays','Other'];
-const blocksToText=bl=>bl.map(([t,x])=>t==='h'?'## '+x:x).join('\n\n');
+const blocksToText=bl=>bl.map(([t,x,caption])=>t==='h'?'## '+x:t==='quote'?String(x).split('\n').map(line=>'> '+line).join('\n'):t==='img'?`[[image:${x}|${caption||''}]]`:t==='yt'?`[[youtube:${x}]]`:x).join('\n\n');
 let editingId=null,replacingId=null;
 function articleForm(id){
   if(!isAdmin())return openAuth();
@@ -487,11 +606,32 @@ async function delArticle(id){const a=ARTICLES.find(x=>x.id===id);if(!a||!a.dbid
 /* ---------- actions ---------- */
 async function vote(kind,id,el){if(!user)return openAuth();
   try{const r=await api(`/${kind}/${id}/upvote`,{method:'POST'});el.classList.toggle('on',r.upvoted);el.parentElement.querySelector('b').textContent=r.upvotes}catch(e){toast(e.message)}}
-async function addComment(id){const c=$('#cc').value.trim();if(!c)return;try{await api(`/posts/${id}/comments`,{method:'POST',body:{content:c}});post(id)}catch(e){toast(e.message)}}
+async function addComment(id){const c=$('#cc')?.value.trim()||'';if(!c&&!pendingCommentImage)return toast('Write a comment or attach an image.');try{await api(`/posts/${id}/comments`,{method:'POST',body:{content:c,parent_id:replyParent,image_url:pendingCommentImage}});pendingCommentImage=null;replyParent=null;post(id)}catch(e){toast(e.message)}}
 async function del(kind,id,pid){if(!confirm('Delete this permanently?'))return;try{await api(`/${kind}/${id}`,{method:'DELETE'});kind==='posts'?location.hash='#community':post(pid)}catch(e){toast(e.message)}}
-function newPost(){if(!user)return openAuth();$('#pe').textContent='';$('#pt').value='';$('#pb').value='';$('#postd').showModal()}
+async function newPost(){if(!user)return openAuth();await loadCategories();$('#pc').innerHTML=COMMUNITY_CATEGORIES.map(c=>`<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');$('#pe').textContent='';$('#pt').value='';$('#pb').value='';$('#postd').showModal()}
 async function doPost(e){e.preventDefault();
   try{const p=await api('/posts',{method:'POST',body:{title:$('#pt').value.trim(),content:$('#pb').value.trim(),category:$('#pc').value}});$('#postd').close();toast('Published');location.hash='#p/'+p.id;route()}catch(x){$('#pe').textContent=x.message}return false}
+async function bookmark(type,id){if(!user)return openAuth();try{const list=await api('/me/bookmarks');const saved=list.some(x=>x.target_type===type&&String(x.target_id)===String(id));if(saved){await api(`/me/bookmarks/${type}/${encodeURIComponent(id)}`,{method:'DELETE'});toast('Removed from your reading list')}else{await api('/me/bookmarks',{method:'POST',body:{target_type:type,target_id:id}});toast('Saved to your reading list')}}catch(e){toast(e.message)}}
+async function reportContent(type,id){if(!user)return openAuth();const reason=prompt('Why are you reporting this content?');if(!reason)return;const details=prompt('Additional details (optional):','')||'';try{await api('/reports',{method:'POST',body:{target_type:type,target_id:id,reason,details}});toast('Report submitted for review')}catch(e){toast(e.message)}}
+
+async function loadContentDiscussion(type,id,containerId){const box=$('#'+containerId);if(!box)return;try{const rows=await api(`/content/${type}/${id}/comments`);box.innerHTML=`<div class="comment-count">${rows.length} comments</div>${user?`<div class="comment-compose"><textarea id="contentComment" rows="2" data-type="${type}" data-target="${id}" placeholder="Join this discussion…"></textarea><div id="contentImagePreview" class="form-hint">${pendingContentImage?'Image attached':''}</div><div class="comment-tools"><button type="button" onclick="formatSelection('contentComment','**','**')"><b>B</b></button><button type="button" onclick="formatSelection('contentComment','*','*')"><i>I</i></button><button type="button" onclick="toggleContentEmoji()">☺ Emoji</button><button type="button" onclick="$('#contentImageFile').click()">＋ Image</button><input id="contentImageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="pickContentCommentImage(this)"><button class="btn" onclick="sendContentComment('${type}',${id})">Comment</button></div><div id="contentEmoji" class="emoji-menu" hidden>${['😀','🤔','💡','👏','❤️','🔥','📚','🧠'].map(e=>`<button onclick="addEmoji('contentComment','${e}')">${e}</button>`).join('')}</div></div>`:'<p><button class="btn ghost" onclick="openAuth()">Log in to comment</button></p>'}<div>${renderContentCommentTree(rows)}</div>`}catch(e){box.textContent=e.message}}
+function renderContentCommentTree(rows,parent=null,depth=0){if(depth>3)return '';return rows.filter(c=>(c.parent_id||null)===(parent||null)).map(c=>`<div class="comment-item" id="content-comment-${c.id}">${avatarHtml(c.avatar_url,c.author)}<div><div class="comment-meta">${authorLink(c.author_id,c.author)} · ${ago(c.created_at)}</div><div class="comment-body">${inlineFormat(c.content||'')}${c.image_url?`<img src="${esc(c.image_url)}" alt="Comment attachment">`:''}</div><div class="comment-actions"><button onclick="replyToContent(${c.id},'${c.target_type}',${c.target_id})">Reply</button>${user&&user.id===c.author_id?`<button onclick="editContentComment(${c.id})">Edit</button><button onclick="deleteContentComment(${c.id},'${c.target_type}',${c.target_id})">Delete</button>`:''}<button onclick="reportContent('content_comment',${c.id})">Report</button></div>${renderContentCommentTree(rows,c.id,depth+1)}</div></div>`).join('')}
+function toggleContentEmoji(){const x=$('#contentEmoji');if(x)x.hidden=!x.hidden}
+function replyToContent(id,type,target){pendingContentReply=id;const t=$('#contentComment');if(t){t.placeholder='Replying to comment #'+id+'…';t.focus();t.dataset.parent=id;t.dataset.type=type;t.dataset.target=target}}
+async function pickContentCommentImage(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const image=await compressPhoto(file,150,1200),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'comment'}});pendingContentImage=r.url;$('#contentImagePreview').innerHTML=`Image attached <img class="inline-image-preview" src="${esc(r.url)}" alt="Preview"> <button class="link" onclick="pendingContentImage=null;$('#contentImagePreview').textContent=''">remove</button>`}catch(e){toast(e.message)}}
+async function sendContentComment(type,id){if(!user)return openAuth();const t=$('#contentComment'),content=t.value.trim();if(!content&&!pendingContentImage)return toast('Write a comment or attach an image.');try{await api(`/content/${type}/${id}/comments`,{method:'POST',body:{content,image_url:pendingContentImage,parent_id:t.dataset.parent?Number(t.dataset.parent):null}});pendingContentReply=null;pendingContentImage=null;loadContentDiscussion(type,id,type==='chapter'?'chapterComments':'articleComments')}catch(e){toast(e.message)}}
+async function editContentComment(id){const node=$(`#content-comment-${id} .comment-body`),content=prompt('Edit your comment:',node?.textContent||'');if(content===null)return;try{await api('/content-comments/'+id,{method:'PUT',body:{content}});const t=$('#contentComment');if(t?.dataset.type)loadContentDiscussion(t.dataset.type,t.dataset.target,t.dataset.type==='chapter'?'chapterComments':'articleComments');else route()}catch(e){toast(e.message)}}
+async function deleteContentComment(id,type,target){if(!confirm('Delete this comment and its replies?'))return;try{await api('/content-comments/'+id,{method:'DELETE'});loadContentDiscussion(type,target,type==='chapter'?'chapterComments':'articleComments')}catch(e){toast(e.message)}}
+
+async function profile(id){app.innerHTML='<p class="muted">Loading member profile…</p>';try{const d=await api('/users/'+id+'/profile'),u=d.user,own=user&&user.id===u.id;app.innerHTML=`<div class="read"><a href="#community">← Back</a><div class="profile-hero">${avatarHtml(u.avatar_url,u.display_name||u.username)}<div><h1>${esc(u.display_name||u.username)}</h1><p class="muted">@${esc(u.username)} · Member since ${new Date(u.created_at).toLocaleDateString()}</p>${own?`<button class="btn ghost" onclick="editProfile(${u.id})">Edit profile</button> <button class="btn ghost" onclick="$('#avatarUpload').click()">Change avatar</button><input type="file" id="avatarUpload" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadAvatar(this)">`:''}</div></div><p>${esc(u.bio||'')}</p><div class="tabs profile-tabs"><button class="tab on" onclick="profileTab(this,'books')">Books (${d.books.length})</button><button class="tab" onclick="profileTab(this,'articles')">Articles (${(d.articles||[]).length})</button><button class="tab" onclick="profileTab(this,'posts')">Community (${d.posts.length})</button><button class="tab" onclick="profileTab(this,'comments')">Comments (${d.comments.length+d.content_comments.length})</button>${own?"<button class='tab' onclick=\"profileTab(this,'saved')\">Saved</button>":''}</div><div id="profileContent">${profileContent(d,'books')}</div></div>`;window.currentProfile=d}catch(e){app.innerHTML=nf()}}
+function profileContent(d,tab){if(tab==='books')return d.books.length?d.books.map(b=>`<div class="profile-item"><a href="#b/${b.id}"><strong>${esc(b.title)}</strong></a><p class="muted">${esc(b.category_name||b.tag)} · by ${esc(b.author_name)}</p></div>`).join(''):'<p class="muted">No published books yet.</p>';if(tab==='articles')return (d.articles||[]).length?d.articles.map(a=>`<div class="profile-item"><a href="#a/${a.replaces||'db-'+a.id}"><strong>${esc(a.title)}</strong></a><p class="muted">${esc(a.section||'Article')} · ${ago(a.created_at)}</p></div>`).join(''):'<p class="muted">No published articles yet.</p>';if(tab==='posts')return d.posts.length?d.posts.map(p=>`<div class="profile-item"><a href="#p/${p.id}"><strong>${esc(p.title)}</strong></a><small> · ${ago(p.created_at)}</small></div>`).join(''):'<p class="muted">No community posts yet.</p>';if(tab==='comments')return [...d.comments.map(c=>({...c,kind:'post'})),...d.content_comments.map(c=>({...c,kind:c.target_type}))].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(c=>{const href=c.kind==='post'?'#p/'+c.post_id:c.kind==='chapter'?'#c/'+c.target_id:'#a/db-'+c.target_id;const label=c.target_title||`${c.kind} #${c.target_id||c.post_id}`;return `<div class="profile-item"><p>${inlineFormat(c.content||'').slice(0,220)}</p><small>Commented on: <a href="${href}">${esc(label)}</a> · ${ago(c.created_at)}</small></div>`}).join('')||'<p class="muted">No comments yet.</p>';if(tab==='saved')return '<p class="muted">Saved books and articles are available in your reading list.</p>';return ''}
+function profileTab(btn,tab){$$('.profile-tabs .tab').forEach(x=>x.classList.toggle('on',x===btn));$('#profileContent').innerHTML=profileContent(window.currentProfile,tab);if(tab==='saved')loadSavedItems()}
+async function loadSavedItems(){try{const rows=await api('/me/bookmarks');$('#profileContent').innerHTML=rows.map(x=>`<div class="profile-item"><a href="${x.target_type==='book'?'#b/':'#a/'}${esc(x.target_id)}">${esc(x.target_type)} ${esc(x.target_id)}</a></div>`).join('')||'<p class="muted">Your reading list is empty.</p>'}catch(e){toast(e.message)}}
+async function editProfile(id){try{const d=await api('/users/'+id+'/profile');const dn=prompt('Display name:',d.user.display_name||'');if(dn===null)return;const bi=prompt('Short biography (maximum 400 characters):',d.user.bio||'');if(bi===null)return;await api('/users/me/profile',{method:'PUT',body:{display_name:dn,bio:bi,avatar_url:d.user.avatar_url}});toast('Profile updated');profile(id)}catch(e){toast(e.message)}}
+async function uploadAvatar(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const d=await api('/users/'+user.id+'/profile'),image=await compressPhoto(file,110,500),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'avatar'}});await api('/users/me/profile',{method:'PUT',body:{display_name:d.user.display_name||'',bio:d.user.bio||'',avatar_url:r.url}});toast('Profile image updated');profile(user.id)}catch(e){toast(e.message)}}
+async function showNotifications(){if(!user)return openAuth();try{const rows=await api('/me/notifications');$('#notifylist').innerHTML=rows.length?rows.map(n=>`<div class="profile-item"><p>${esc(n.message)}</p><small>${ago(n.created_at)} · ${n.is_read?'Read':'Unread'}</small>${!n.is_read?` <button class="link" onclick="markNotification(${n.id})">Mark read</button>`:''}</div>`).join(''):'<p class="muted">No notifications yet.</p>';$('#notifyd').showModal()}catch(e){toast(e.message)}}
+async function markNotification(id){try{await api('/me/notifications/'+id+'/read',{method:'PUT'});showNotifications()}catch(e){toast(e.message)}}
+async function markAllNotifications(){try{await api('/me/notifications/read-all',{method:'PUT'});showNotifications()}catch(e){toast(e.message)}}
 
 /* ---------- auth ---------- */
 function openAuth(m='login'){mode=m;const l=m==='login';$('#at').textContent=l?'Log in':'Create account';$('#as').textContent=l?'Log in':'Sign up';
@@ -501,13 +641,13 @@ async function doAuth(e){e.preventDefault();
   try{const r=await api('/auth/'+mode,{method:'POST',body:{username:$('#au').value.trim(),password:$('#ap').value}});token=r.token;user=r.user;
     try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();toast('Welcome, '+user.username)}catch(x){$('#ae').textContent=x.message}return false}
 function logout(silent){token=null;user=null;try{localStorage.removeItem('t')}catch(e){}nav();if(!silent){route();toast('Logged out')}}
-function nav(){$('#adminlink').hidden=!(user&&user.is_admin);$('#who').innerHTML=user?`<small>${esc(user.username)}${user.is_admin?' (admin)':''}</small> <button class="btn ghost" onclick="logout()">Log out</button>`:'<button class="btn" onclick="openAuth()">Log in</button>'}
+function nav(){$('#adminlink').hidden=!(user&&user.is_admin);$('#who').innerHTML=user?`<a class="userlink" href="#u/${user.id}">${esc(user.display_name||user.username)}</a> <button class="btn ghost" onclick="showNotifications()" title="Notifications">🔔</button> <button class="btn ghost" onclick="logout()">Log out</button>`:'<button class="btn" onclick="openAuth()">Log in</button>'}
 
 /* ---------- router ---------- */
 function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
-  $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k)));
-  if(k==='home'){app.innerHTML=home();recent()}else if(k==='archive')app.innerHTML=archive();else if(k==='a')app.innerHTML=article(id);
-  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')community();else if(k==='p')post(id);else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else app.innerHTML=nf()}
+  $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k)));
+  if(k==='home'){app.innerHTML=home();recent()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);const a=ARTICLES.find(x=>x.id===id);if(a&&a.dbid)loadContentDiscussion('article',a.dbid,'articleComments')}
+  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')community();else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
 (async()=>{
