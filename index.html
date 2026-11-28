@@ -6,7 +6,7 @@
 <title>Mythologer — Ancient stories, tested against the evidence</title>
 <meta name="description" content="Investigations into myths, folklore and ancient mysteries: what the sources say, where the speculation starts, and a community to debate it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0a0d;--panel:#141217;--line:#2b2730;--text:#ece8ee;--muted:#a8a1b0;--gold:#d9a84e}
 *{box-sizing:border-box}
@@ -59,9 +59,75 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 .tbl th{color:var(--muted);font-weight:500;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .tbl td.nw{white-space:nowrap}
 .btn.danger{background:transparent;color:#e57a8a;border:1px solid #5a2a35;padding:5px 12px;font-size:.85rem}.btn.danger:hover{background:#3a1820;filter:none}
-.cover.bk{height:170px;position:relative;overflow:hidden}.cover.bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.toc{display:flex;align-items:center;gap:12px;padding:12px 16px}.toc a{flex:1;color:#fff;text-decoration:none}.toc a:hover{color:var(--gold)}.toc .nw{white-space:nowrap}
-.link:disabled{opacity:.3;cursor:default;text-decoration:none}.ch p{white-space:pre-line}
+/* ===== Books ===== */
+.orn{text-align:center;color:var(--accent,var(--gold));margin:1.1em 0;font-size:1.25em;letter-spacing:.4em;text-indent:0;line-height:1}
+.link:disabled{opacity:.3;cursor:default;text-decoration:none}
+.bcov{--h1:30;--h2:70;position:relative;aspect-ratio:2/3;width:100%;font-size:14px;border-radius:3px 7px 7px 3px;overflow:hidden;background:linear-gradient(150deg,hsl(var(--h1) 40% 27%),hsl(var(--h2) 46% 9%));box-shadow:0 18px 30px -12px rgba(0,0,0,.85),0 3px 6px rgba(0,0,0,.5);transition:transform .25s}
+.bcov.lg{font-size:20px}.bcov.sm{font-size:7px}
+.bc-in{position:absolute;inset:6% 7% 6% 13%;border:1px solid rgba(217,168,78,.6);outline:1px solid rgba(217,168,78,.25);outline-offset:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55em;text-align:center;padding:8% 6%;overflow:hidden;word-break:break-word}
+.bc-g{font-size:2.3em;line-height:1}.bc-in b{font:600 1.2em/1.15 'Cormorant Garamond',Georgia,serif;color:#f4e9cf;letter-spacing:.04em}.bc-in i{font:italic 1em 'EB Garamond',Georgia,serif;color:#d9a84e}
+.bcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bcov .spine{position:absolute;left:0;top:0;bottom:0;width:6.5%;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.16) 52%,rgba(0,0,0,.2) 80%,transparent);pointer-events:none}
+.bpad{padding-top:30px}.rd{padding-top:26px}.bk-hero{max-width:640px;margin:0 0 30px}.bk-hero h1{font:600 clamp(2.4rem,6vw,3.6rem)/1.05 'Cormorant Garamond',Georgia,serif;margin:.1em 0 .15em}
+.bk-hero p.lead{font:1.25rem/1.6 'EB Garamond',Georgia,serif}
+.shelf{display:grid;gap:38px 28px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+.bshelf{display:block;color:inherit;text-decoration:none}.bshelf:hover .bcov{transform:translateY(-7px) rotate(-1deg)}
+.bshelf h3{font:600 1.3rem/1.15 'Cormorant Garamond',Georgia,serif;margin:1em 0 .1em;color:#fff}
+.bshelf .by{font:italic 1.05rem 'EB Garamond',Georgia,serif;color:var(--gold);margin:0 0 .2em}
+.bk-top{display:grid;grid-template-columns:minmax(180px,250px) 1fr;gap:42px;align-items:start;margin:20px 0 6px}
+.bk-title{font:600 clamp(2.2rem,5vw,3.3rem)/1.05 'Cormorant Garamond',Georgia,serif;margin:.3em 0 .1em}
+.bk-by{font:italic 1.4rem 'EB Garamond',Georgia,serif;color:var(--gold);margin:0 0 .5em}
+.bk-meta{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 1.2em}
+.bk-desc{font:1.2rem/1.7 'EB Garamond',Georgia,serif;color:#d9d3df;white-space:pre-line;max-width:34em;margin:0 0 1.3em}
+.bk-toc{max-width:700px;margin:3em auto 0}.bk-toc h2{text-align:center;font:500 1.1rem Cinzel,serif;letter-spacing:.35em;text-transform:uppercase;margin:0}
+.bk-toc ol{list-style:none;margin:0;padding:0}.bk-toc li{display:flex;align-items:baseline;gap:10px}
+.bk-toc li>a{flex:1;display:flex;align-items:baseline;gap:12px;padding:10px 4px;color:var(--text);text-decoration:none;font:1.25rem 'EB Garamond',Georgia,serif;min-width:0}
+.bk-toc .tn{min-width:3.4em;color:var(--gold);font:500 .8rem Cinzel,serif;letter-spacing:.1em}.bk-toc .dots{flex:1;min-width:24px;border-bottom:1px dotted #5d5566;transform:translateY(-4px)}
+.bk-toc .tp{color:var(--muted);font-variant-numeric:tabular-nums;font-size:1rem}.bk-toc li>a:hover .tt{color:var(--gold)}.bk-toc .nw{white-space:nowrap;font-size:.8rem}
+.cvup{display:flex;gap:16px;align-items:center;margin:6px 0}.cvup .bcov{width:84px;flex:none}
+@media (max-width:660px){.bk-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px}.bk-top .bcov{width:190px}.bk-desc{margin-left:auto;margin-right:auto}}
+
+/* ===== Reader ===== */
+.rd{--paper:#f3ead3;--ink:#2b2218;--accent:#8a5a2b}
+.rd.day{--paper:#fbfaf6;--ink:#1d1d1f;--accent:#7a4b2a}
+.rd.night{--paper:#1a171d;--ink:#d8d2c6;--accent:#d9a84e}
+.rtool{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1000px;margin:0 auto 16px;font-size:.9rem}
+.rtool .back{color:var(--muted);text-decoration:none;max-width:34%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rtool .back:hover{color:var(--gold)}
+.rtool .rpos{flex:1;text-align:center;color:var(--muted);font:italic 1.05rem 'EB Garamond',Georgia,serif}
+.rctl{display:flex;gap:6px;align-items:center}
+.rctl button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:8px;min-width:36px;height:34px;padding:0 10px;cursor:pointer;font:500 .85rem Inter,sans-serif}.rctl button:hover{border-color:var(--gold)}
+.rctl .sw{width:24px;height:24px;min-width:0;padding:0;border-radius:50%;border:2px solid var(--line)}.rctl .sw.on{border-color:var(--gold)}
+.rbook{position:relative;max-width:1000px;margin:0 auto;height:min(calc(100vh - 245px),820px);height:min(calc(100dvh - 245px),820px);min-height:460px;box-sizing:border-box;padding:56px 64px 62px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:4px;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 3px 0 -1px rgba(0,0,0,.18),0 6px 0 -2px var(--paper),0 7px 0 -2px rgba(0,0,0,.22),0 10px 0 -3px var(--paper),0 11px 0 -3px rgba(0,0,0,.22),0 40px 60px -18px rgba(0,0,0,.9)}
+.rd.parchment .rbook{background-image:radial-gradient(ellipse at 50% 0,rgba(255,251,238,.6),transparent 70%),linear-gradient(90deg,rgba(130,95,40,.13),transparent 7%,transparent 93%,rgba(130,95,40,.13))}
+.rbook.two::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:110px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.10) 40%,rgba(0,0,0,.24) 50%,rgba(0,0,0,.10) 60%,transparent);pointer-events:none;z-index:1}
+.rd.night .rbook.two::before{background:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 50%,transparent)}
+.rhead,.rfoot{position:absolute;left:64px;right:64px;display:flex;justify-content:space-between;color:var(--accent);pointer-events:none}
+.rhead{top:24px;font:italic 1rem 'Cormorant Garamond',Georgia,serif;letter-spacing:.03em;opacity:.9}
+.rfoot{bottom:24px;font:500 .95rem 'EB Garamond',Georgia,serif;opacity:.85;font-variant-numeric:oldstyle-nums}
+.rbook:not(.two) .rhead,.rbook:not(.two) .rfoot{justify-content:center}.rbook:not(.two) #rh1{display:none}.rbook:not(.two) #rf2{display:none}
+.rview{flex:1;min-height:0;overflow:hidden;margin:0 auto}
+.rflow{font:400 var(--fs,19px)/1.62 'EB Garamond',Georgia,serif;color:var(--ink);text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-kerning:normal;transition:transform .42s cubic-bezier(.3,.7,.2,1);widows:2;orphans:2}
+.rflow.nt{transition:none}
+.rflow p{margin:0;text-indent:1.5em}
+.rflow p.first{text-indent:0}
+.rflow p.first::first-letter{font:600 3.6em/.78 'Cormorant Garamond',Georgia,serif;float:left;padding:.07em .09em 0 0;color:var(--accent)}
+.rflow p.first::first-line{font-variant:small-caps;letter-spacing:.05em}
+.rflow p.verse{text-align:left;text-indent:0;white-space:pre-line;margin:0 0 1em;hyphens:manual}
+.rflow h3{font:600 1.2em 'Cormorant Garamond',Georgia,serif;font-variant:small-caps;letter-spacing:.12em;text-align:center;margin:1.5em 0 .8em;break-after:avoid;hyphens:manual;color:var(--ink)}
+.rflow .orn{margin:.9em 0}
+.chop{text-align:center;margin:1.4em 0 1.5em;break-inside:avoid}
+.chn{font:500 .66em Cinzel,Georgia,serif;letter-spacing:.38em;text-transform:uppercase;color:var(--accent)}
+.chop h1{font:600 2.15em/1.1 'Cormorant Garamond',Georgia,serif;margin:.35em 0 .05em;letter-spacing:.01em;hyphens:manual;color:var(--ink)}
+.endc{text-align:center;margin-top:2.2em;break-inside:avoid}.endc p{text-indent:0;margin:.2em 0 1.2em;font-style:italic;color:var(--accent)}
+.pz{position:absolute;top:0;bottom:0;width:12%;background:none;border:0;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent;color:var(--accent);font-size:2.2rem;opacity:0;transition:opacity .2s}
+.pz:hover,.pz:focus-visible{opacity:.7}.pl{left:0}.pr{right:0}
+.rhint{text-align:center;color:var(--muted);font:italic .95rem 'EB Garamond',Georgia,serif;margin:22px 0 0}
+.rd.scroll .rbook{height:auto;min-height:0;max-width:760px;padding:64px 56px 80px;display:block}
+.rd.scroll .rview{overflow:visible;width:auto!important}
+.rd.scroll .rflow{height:auto!important;column-width:auto!important;transform:none!important}
+.rd.scroll .rhead,.rd.scroll .rfoot,.rd.scroll .pz,.rd.scroll .rhint,.rd.scroll .rbook::before{display:none}
+@media (max-width:700px){.rbook{height:calc(100vh - 310px);height:calc(100dvh - 310px);min-height:380px;padding:40px 26px 50px}.rtool .rpos{display:none}.rhint{display:none}.rd{padding-top:14px}.rhead,.rfoot{left:26px;right:26px}.rhead{top:15px}.rfoot{bottom:16px}.rd.scroll .rbook{padding:40px 24px 56px}.rtool .back{max-width:100%;flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -109,13 +175,15 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 </form></dialog>
 <dialog id="bookd"><form onsubmit="return saveBook(event)">
   <h2 id="bh" style="margin-top:0">Share a free book</h2>
-  <label for="bti">Book title</label><input id="bti" required maxlength="120">
-  <label for="bau">Author name (shown on the book)</label><input id="bau" maxlength="80">
+  <label for="bti">Book title</label><input id="bti" required maxlength="120" oninput="cvPreview()">
+  <label for="bau">Author name (shown on the book)</label><input id="bau" maxlength="80" oninput="cvPreview()">
   <label for="bde">Short description</label><textarea id="bde" rows="4" maxlength="1500"></textarea>
-  <label for="bco">Cover image link (optional, must start with https://)</label><input id="bco" type="url" maxlength="500" placeholder="https://...">
+  <label>Cover</label>
+  <div class="cvup"><div id="cvprev"></div><div><label class="btn ghost" style="display:inline-block;margin:0;color:var(--text)">Upload a cover<input type="file" id="cvfile" accept="image/jpeg,image/png,image/webp" hidden onchange="pickCover(this)"></label> <button type="button" class="link" onclick="$('#bco').value='';cvPreview();cvMsg('')">remove</button><br><small id="cvmsg">JPG, PNG or WebP. It is cropped and resized to a 2:3 book cover for you.</small></div></div>
+  <label for="bco">Or paste an image link (must start with https://)</label><input id="bco" type="url" maxlength="500" placeholder="https://..." oninput="cvPreview()">
   <label for="btag">Label (e.g. Fiction, Poetry)</label><input id="btag" maxlength="30" value="Book">
-  <label for="bgl">Emoji (shown when there is no cover)</label><input id="bgl" maxlength="8" value="📖">
-  <label for="bhue">Colour</label><select id="bhue"></select>
+  <label for="bgl">Emoji (shown on the cover when there is no image)</label><input id="bgl" maxlength="8" value="📖" oninput="cvPreview()">
+  <label for="bhue">Cover colour</label><select id="bhue" onchange="cvPreview()"></select>
   <div id="bfreewrap"><label style="display:flex;gap:8px;align-items:flex-start;color:var(--text)"><input id="bfree" type="checkbox" style="width:auto;margin-top:6px"><span>I wrote this book, or I have the right to share it, and I am making it free to read on Mythologer.</span></label></div>
   <p class="err" id="berr" role="alert"></p>
   <p><button class="btn">Save book</button> <button type="button" class="btn ghost" onclick="$('#bookd').close()">Cancel</button></p>
@@ -202,40 +270,129 @@ async function post(id){
 /* ---------- books ---------- */
 const MAXC=90000,PAGE=3000;
 const pages=n=>Math.max(1,Math.round((n||0)/PAGE));
+const pagesTxt=n=>pages(n)===1?'1 page':pages(n)+' pages';
 const go=h=>location.hash===h?route():location.hash=h;
 const canEditBook=b=>!!(user&&(user.is_admin||user.id===b.owner_id));
 function countUp(ta,out){const n=ta.value.length;out.textContent=n.toLocaleString()+' / '+MAXC.toLocaleString()+' characters (about '+pages(n)+' pages)';out.style.color=n>MAXC?'#e57a8a':''}
 $('#bhue').innerHTML=$('#fhue').innerHTML;
 let curBook=null,editingBook=null,editingCh=null,chBook=null;
-const bookCover=b=>`<div class="cover bk" style="background:linear-gradient(135deg,hsl(${b.hue} 45% 20%),hsl(${(b.hue+50)%360} 50% 7%))">${esc(b.glyph)}${b.cover?`<img src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;
-const bookCard=b=>`<a class="card art" href="#b/${b.id}">${bookCover(b)}<span class="tag">${esc(b.tag)}</span>${b.status!=='published'?' <span class="tag" style="color:#e57a8a">Hidden</span>':''}<h3>${esc(b.title)}</h3><p class="muted" style="margin:.3em 0">${esc((b.description||'').slice(0,110))}${(b.description||'').length>110?'…':''}</p><small>by ${esc(b.author_name)} · ${b.chapter_count} chapter${b.chapter_count===1?'':'s'} · about ${pages(b.total_chars)} pages</small></a>`;
+const NW=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],TW=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+const numWord=n=>n<20?NW[n]:n<100?TW[Math.floor(n/10)]+(n%10?'-'+NW[n%10]:''):String(n);
+const roman=n=>{let r='';[[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,x])=>{while(n>=v){r+=x;n-=v}});return r};
+const bookCover=(b,cls='')=>`<div class="bcov ${cls}" style="--h1:${b.hue};--h2:${(b.hue+40)%360}"><div class="bc-in"><span class="bc-g">${esc(b.glyph)}</span><b>${esc(b.title)}</b><i>${esc(b.author_name)}</i></div>${b.cover?`<img src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="spine"></span></div>`;
+const bookCard=b=>`<a class="bshelf" href="#b/${b.id}">${bookCover(b)}<h3>${esc(b.title)}</h3><p class="by">${esc(b.author_name)}</p><small>${b.chapter_count?`${b.chapter_count} chapter${b.chapter_count===1?'':'s'} · ${pagesTxt(b.total_chars)}`:'No chapters yet'}${b.status!=='published'?' · hidden':''}</small></a>`;
+const mbGet=id=>{try{return JSON.parse(localStorage.getItem('mb:'+id)||'null')}catch(e){return null}};
 
 async function books(){
-  app.innerHTML=`<div class="head"><div><h1>Books</h1><p class="muted">Free books shared by members, read one chapter at a time.</p></div><button class="btn" onclick="bookForm()">+ Share a free book</button></div><div id="blist">Loading…</div>`;
+  app.innerHTML=`<div class="head bpad" style="align-items:flex-end"><div class="bk-hero"><p class="eyebrow">The Library</p><h1>Books</h1><p class="lead muted">Free books shared by our members. Open one and read it like a real book.</p></div><button class="btn" onclick="bookForm()">+ Share a free book</button></div><div id="blist">Loading…</div>`;
   try{const q=$('#q').value.toLowerCase(),l=(await api('/books')).filter(b=>(b.title+' '+b.author_name+' '+(b.description||'')).toLowerCase().includes(q));
-    $('#blist').innerHTML=l.length?`<div class="grid">${l.map(bookCard).join('')}</div>`:'<p class="muted">No books yet. Be the first to share one.</p>'}catch(e){$('#blist').textContent=e.message}}
+    $('#blist').innerHTML=l.length?`<div class="shelf">${l.map(bookCard).join('')}</div>`:'<p class="muted">No books yet. Be the first to share one.</p>'}catch(e){$('#blist').textContent=e.message}}
 
 async function bookPage(id){
   app.innerHTML='Loading…';
-  try{const b=curBook=await api('/books/'+id),ed=canEditBook(b),n=b.chapters.length,pub=b.status==='published';
-    app.innerHTML=`<div class="read"><a href="#books">← Books</a><div style="margin-top:14px">${bookCover(b)}</div>
-    <span class="tag">${esc(b.tag)}</span>${pub?'':' <span class="tag" style="color:#e57a8a">Hidden</span>'}<h1>${esc(b.title)}</h1>
-    <p class="muted">by ${esc(b.author_name)} · shared by ${esc(b.owner)} · ${n} chapter${n===1?'':'s'} · about ${pages(b.total_chars)} pages</p>
-    ${b.description?`<p class="pre">${esc(b.description)}</p>`:''}
-    <p>${n?`<a class="btn" href="#c/${b.chapters[0].id}">Start reading</a> `:''}${ed?`<button class="btn ghost" onclick="chapterForm(${b.id})">+ Add chapter</button> <button class="btn ghost" onclick="bookForm(${b.id})">✏️ Edit book</button> <button class="btn danger" onclick="delBook(${b.id})">Delete book</button>`:''}${isAdmin()?` <button class="btn ghost" onclick="setStatus(${b.id},'${pub?'hidden':'published'}')">${pub?'Hide from site':'Show on site'}</button>`:''}</p>
-    <h2>Chapters</h2>
-    ${n?`<div class="list">${b.chapters.map((c,i)=>`<div class="card toc"><a href="#c/${c.id}"><b>${c.chapter_number}.</b> ${esc(c.title)}</a><small>about ${pages(c.chars)} p.</small>${ed?`<span class="nw"><button class="link" ${i?'':'disabled'} onclick="moveCh(${i},-1)" aria-label="Move up">▲</button> <button class="link" ${i<n-1?'':'disabled'} onclick="moveCh(${i},1)" aria-label="Move down">▼</button> <button class="link" onclick="chapterForm(${b.id},${c.id})">edit</button> <button class="link" onclick="delChapter(${c.id},${b.id})">delete</button></span>`:''}</div>`).join('')}</div>`:`<p class="muted">No chapters yet.${ed?' Use + Add chapter to start.':''}</p>`}</div>`;
+  try{const b=curBook=await api('/books/'+id),ed=canEditBook(b),n=b.chapters.length,pub=b.status==='published',mb=mbGet(b.id),cont=mb&&b.chapters.find(c=>c.id===mb.c);
+    let acc=0;
+    app.innerHTML=`<div class="bpad"><a href="#books">← Books</a></div>
+    <div class="bk-top"><div>${bookCover(b,'lg')}</div><div>
+      <span class="tag">${esc(b.tag)}</span>${pub?'':' <span class="tag" style="color:#e57a8a">Hidden</span>'}
+      <h1 class="bk-title">${esc(b.title)}</h1><p class="bk-by">by ${esc(b.author_name)}</p>
+      <p class="bk-meta">${n?`${n} chapter${n===1?'':'s'} · about ${pagesTxt(b.total_chars)}`:'No chapters yet'} · shared by ${esc(b.owner)}</p>
+      ${b.description?`<p class="bk-desc">${esc(b.description)}</p>`:''}
+      <p>${n?(cont?`<a class="btn" href="#c/${cont.id}">Continue reading</a> <a class="btn ghost" href="#c/${b.chapters[0].id}">Start over</a>`:`<a class="btn" href="#c/${b.chapters[0].id}">Begin reading</a>`):''}${ed?` <button class="btn ghost" onclick="chapterForm(${b.id})">+ Add chapter</button> <button class="btn ghost" onclick="bookForm(${b.id})">✏️ Edit book</button> <button class="btn danger" onclick="delBook(${b.id})">Delete book</button>`:''}${isAdmin()?` <button class="btn ghost" onclick="setStatus(${b.id},'${pub?'hidden':'published'}')">${pub?'Hide from site':'Show on site'}</button>`:''}</p>
+    </div></div>
+    <section class="bk-toc"><h2>Contents</h2><div class="orn">❦</div>
+    ${n?`<ol>${b.chapters.map((c,i)=>{const st=1+Math.floor(acc/PAGE);acc+=c.chars;return `<li><a href="#c/${c.id}"><span class="tn">${roman(c.chapter_number)}</span><span class="tt">${esc(c.title)}</span><span class="dots"></span><span class="tp">${st}</span></a>${ed?`<span class="nw"><button class="link" ${i?'':'disabled'} onclick="moveCh(${i},-1)" aria-label="Move up">▲</button> <button class="link" ${i<n-1?'':'disabled'} onclick="moveCh(${i},1)" aria-label="Move down">▼</button> <button class="link" onclick="chapterForm(${b.id},${c.id})">edit</button> <button class="link" onclick="delChapter(${c.id},${b.id})">delete</button></span>`:''}</li>`}).join('')}</ol>`:`<p class="muted" style="text-align:center">No chapters yet.${ed?' Use + Add chapter to start.':''}</p>`}</section>`;
   }catch(e){app.innerHTML=nf()}}
 
+/* ---- the reader: paginated like a printed book (two-page spread on wide screens) ---- */
+let rdOff=null,RD=null,curChapter=null,rdLast=false;
+const rdPrefs=()=>{let p={};try{p=JSON.parse(localStorage.getItem('rdp')||'{}')}catch(e){}return{theme:['parchment','day','night'].includes(p.theme)?p.theme:'parchment',fs:Math.min(26,Math.max(15,+p.fs||19)),mode:p.mode==='scroll'?'scroll':'page'}};
+const rdSet=p=>{try{localStorage.setItem('rdp',JSON.stringify(p))}catch(e){}};
+const smart=t=>t.replace(/(^|[\s(\[{\u2014\u2013-])"/g,'$1\u201C').replace(/"/g,'\u201D').replace(/(^|[\s(\[{\u2014\u2013-])'/g,'$1\u2018').replace(/'/g,'\u2019').replace(/\.\.\./g,'\u2026').replace(/ -- /g,' \u2014 ');
+const isVerse=x=>{const l=x.split('\n');return l.length>=2&&l.every(t=>t.length<=60)};
+function rdHtml(c){
+  let first=true;
+  const body=c.body.map(([t,x])=>{
+    if(t==='h'){first=true;return `<h3>${esc(smart(x))}</h3>`}
+    if(/^(?:[*\u2042\u2217]\s*){3,}$|^[-_=]{3,}$|^#$/.test(x.trim())){first=true;return '<div class="orn">❦</div>'}
+    if(isVerse(x)){first=false;return `<p class="verse">${esc(smart(x))}</p>`}
+    const h=`<p${first?' class="first"':''}>${esc(smart(x))}</p>`;first=false;return h}).join('');
+  return `<div class="chop"><div class="chn">Chapter ${numWord(c.chapter_number)}</div><h1>${esc(smart(c.title))}</h1><div class="orn">❦</div></div>${body}<div class="endc"><div class="orn">❦</div><p>End of Chapter ${numWord(c.chapter_number)}</p>${c.next?`<a class="btn" href="#c/${c.next.id}">Next: ${esc(c.next.title)} →</a>`:`<a class="btn ghost" href="#b/${c.book.id}">Back to contents</a>`}</div>`}
+
 async function chapterPage(id){
-  app.innerHTML='Loading…';
-  try{const c=await api('/chapters/'+id),ed=canEditBook(c.book),m=Math.max(1,Math.round(c.body.map(x=>x[1]).join(' ').split(/\s+/).length/200));
-    const nv=`<div class="head"><span>${c.prev?`<a href="#c/${c.prev.id}">← ${esc(c.prev.title)}</a>`:''}</span><span>${c.next?`<a href="#c/${c.next.id}">${esc(c.next.title)} →</a>`:''}</span></div>`;
-    app.innerHTML=`<article class="read ch"><a href="#b/${c.book.id}">← ${esc(c.book.title)}</a>
-    <p class="muted" style="margin-top:1em">Chapter ${c.chapter_number} of ${c.total} · by ${esc(c.book.author_name)} · ${m} min read</p><h1>${esc(c.title)}</h1>
-    ${ed?`<p><button class="btn ghost" onclick="chapterForm(${c.book.id},${c.id})">✏️ Edit chapter</button> <button class="btn danger" onclick="delChapter(${c.id},${c.book.id})">Delete</button></p>`:''}
-    ${c.body.map(([t,x])=>t==='h'?`<h3>${esc(x)}</h3>`:`<p>${esc(x)}</p>`).join('')}<hr style="border-color:var(--line)">${nv}</article>`;
-  }catch(e){app.innerHTML=nf()}}
+  app.innerHTML='<p class="muted">Opening the book…</p>';
+  let c;try{c=await api('/chapters/'+id)}catch(e){app.innerHTML=nf();return}
+  curChapter=c;const P=rdPrefs(),ed=canEditBook(c.book);
+  const sw=(t,col)=>`<button class="sw${P.theme===t?' on':''}" data-t="${t}" style="background:${col}" onclick="rdTheme('${t}')" aria-label="${t} theme" title="${t}"></button>`;
+  app.innerHTML=`<div class="rd ${P.theme}${P.mode==='scroll'?' scroll':''}" id="rd" style="--fs:${P.fs}px">
+    <div class="rtool"><a class="back" href="#b/${c.book.id}">← ${esc(c.book.title)}</a><span class="rpos">Chapter ${c.chapter_number} of ${c.total}</span>
+      <span class="rctl"><button onclick="rdFont(-1)" aria-label="Smaller text" title="Smaller text">A−</button><button onclick="rdFont(1)" aria-label="Larger text" title="Larger text">A+</button>${sw('parchment','#f3ead3')}${sw('day','#fbfaf6')}${sw('night','#1a171d')}<button id="rmode" onclick="rdMode()">${P.mode==='scroll'?'Pages':'Scroll'}</button>${ed?`<button onclick="chapterForm(${c.book.id},${c.id})">Edit</button>`:''}</span></div>
+    <div class="rbook" id="rbook"><div class="rhead"><span id="rh1">${esc(c.book.title)}</span><span id="rh2">${esc(c.title)}</span></div>
+      <div class="rview" id="rview"><div class="rflow" id="rflow" lang="en">${rdHtml(c)}</div></div>
+      <div class="rfoot"><span id="rf1"></span><span id="rf2"></span></div>
+      <button class="pz pl" onclick="rdTurn(-1)" aria-label="Previous page">‹</button><button class="pz pr" onclick="rdTurn(1)" aria-label="Next page">›</button></div>
+    <p class="rhint">Tap the page edges, swipe, or use the ← → keys to turn pages</p></div>`;
+  const st=mbGet(c.book.id);let f=rdLast?1:(st&&st.c===c.id?st.f:0);rdLast=false;
+  RD={page:0,pages:1,cols:1,step:0,total:1,W:0,G:0};
+  rdLayout(f);
+  document.fonts&&document.fonts.ready.then(()=>{if(RD)rdLayout()});
+  let rt,tx=0,ty=0;
+  const onResize=()=>{clearTimeout(rt);rt=setTimeout(()=>RD&&rdLayout(),120)};
+  const onKey=e=>{if(!RD||e.target.closest('input,textarea,select,dialog')||e.ctrlKey||e.metaKey||e.altKey)return;
+    if($('#rd').classList.contains('scroll'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey)){e.preventDefault();rdTurn(1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'||(e.key===' '&&e.shiftKey)){e.preventDefault();rdTurn(-1)}};
+  const bk=$('#rbook'),ts=e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY},te=e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dy)<70&&!$('#rd').classList.contains('scroll'))rdTurn(dx<0?1:-1)};
+  addEventListener('resize',onResize);addEventListener('keydown',onKey);bk.addEventListener('touchstart',ts,{passive:true});bk.addEventListener('touchend',te,{passive:true});
+  rdOff=()=>{removeEventListener('resize',onResize);removeEventListener('keydown',onKey);clearTimeout(rt);RD=null}}
+
+function rdLayout(keepFrac){
+  const bk=$('#rbook');if(!bk||!RD)return;
+  const rd=$('#rd'),flow=$('#rflow'),view=$('#rview');
+  if(rd.classList.contains('scroll')){flow.style.cssText='';view.style.cssText='';bk.classList.remove('two');RD.pages=1;RD.page=0;RD.total=1;return}
+  const f=keepFrac===undefined?(RD.pages>1?RD.page/(RD.pages-1):0):keepFrac;
+  const cs=getComputedStyle(bk),avail=bk.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const cols=innerWidth>=1000?2:1,G=cols===2?Math.max(56,Math.round(avail*.07)):0,W=Math.floor((avail-(cols-1)*G)/cols);
+  bk.classList.toggle('two',cols===2);
+  view.style.width=(cols*W+(cols-1)*G)+'px';
+  const H=view.clientHeight;
+  flow.classList.add('nt');flow.style.transform='none';
+  flow.style.cssText=`height:${H}px;column-width:${W}px;column-gap:${G}px;column-fill:auto;transform:none`;
+  const step=W+G,total=Math.max(1,Math.round((flow.scrollWidth+G)/step));
+  RD={...RD,cols,G,W,step,total,pages:Math.max(1,Math.ceil(total/cols))};
+  RD.page=Math.min(RD.pages-1,Math.max(0,Math.round(f*(RD.pages-1))));
+  rdPaint();void flow.offsetWidth;flow.classList.remove('nt')}
+function rdPaint(){
+  const flow=$('#rflow');if(!flow||!RD)return;
+  flow.style.transform=`translateX(${-RD.page*RD.cols*RD.step}px)`;
+  const a=RD.page*RD.cols+1,b=a+1;
+  $('#rf1').textContent=RD.cols===2?a:a+' / '+RD.total;$('#rf2').textContent=RD.cols===2&&b<=RD.total?b:''}
+function rdSave(){if(!RD||!curChapter)return;try{localStorage.setItem('mb:'+curChapter.book.id,JSON.stringify({c:curChapter.id,f:RD.pages>1?RD.page/(RD.pages-1):0}))}catch(e){}}
+function rdTurn(d){
+  if(!RD)return;const c=curChapter;
+  if($('#rd').classList.contains('scroll')){scrollBy({top:d*innerHeight*.85,behavior:'smooth'});return}
+  const n=RD.page+d;
+  if(n<0){if(c.prev){rdLast=true;location.hash='#c/'+c.prev.id}else toast('This is the first page');return}
+  if(n>=RD.pages){if(c.next)location.hash='#c/'+c.next.id;else go('#b/'+c.book.id);return}
+  RD.page=n;rdPaint();rdSave()}
+function rdFont(d){const p=rdPrefs();p.fs=Math.min(26,Math.max(15,p.fs+d));rdSet(p);$('#rd').style.setProperty('--fs',p.fs+'px');rdLayout()}
+function rdTheme(t){const p=rdPrefs();p.theme=t;rdSet(p);const rd=$('#rd');rd.classList.remove('parchment','day','night');rd.classList.add(t);$$('.rctl .sw').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function rdMode(){const p=rdPrefs();p.mode=p.mode==='scroll'?'page':'scroll';rdSet(p);const rd=$('#rd'),f=RD&&RD.pages>1?RD.page/(RD.pages-1):0;rd.classList.toggle('scroll',p.mode==='scroll');$('#rmode').textContent=p.mode==='scroll'?'Pages':'Scroll';rdLayout(p.mode==='scroll'?undefined:f);scrollTo(0,0)}
+
+/* ---- cover upload (resized in the browser, stored in your GitHub repo by the server) ---- */
+const cvMsg=t=>{$('#cvmsg').textContent=t};
+function cvPreview(){$('#cvprev').innerHTML=bookCover({cover:$('#bco').value.trim(),hue:+$('#bhue').value||30,glyph:$('#bgl').value||'📖',title:$('#bti').value||'Title',author_name:$('#bau').value||'Author'},'sm')}
+function resizeCover(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);
+    for(const [w,h] of [[600,900],[480,720],[360,540]]){
+      const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);
+      const k=Math.max(w/im.width,h/im.height),dw=im.width*k,dh=im.height*k;x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
+      for(const q of [.86,.76,.66,.56]){const d=cv.toDataURL('image/jpeg',q);if(d.length<330000)return ok(d)}}
+    no(new Error('That image is too detailed to shrink. Try a simpler one.'))};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Could not read that image'))};im.src=u})}
+async function pickCover(inp){const f=inp.files[0];inp.value='';if(!f)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type))return cvMsg('Please choose a JPG, PNG or WebP image.');
+  try{cvMsg('Uploading…');const r=await api('/uploads/cover',{method:'POST',body:{image:await resizeCover(f)}});$('#bco').value=r.url;cvPreview();cvMsg('Cover uploaded.')}catch(e){cvMsg(e.message)}}
 
 function bookForm(id){
   if(!user)return openAuth();
@@ -244,7 +401,7 @@ function bookForm(id){
   $('#bti').value=b?b.title:'';$('#bau').value=b?b.author_name:user.username;$('#bde').value=b?b.description||'':'';$('#bco').value=b?b.cover||'':'';
   $('#btag').value=b?b.tag:'Book';$('#bgl').value=b?b.glyph:'📖';$('#bfree').checked=!!b;$('#bfreewrap').hidden=!!b;$('#berr').textContent='';
   const sel=$('#bhue'),h=b?b.hue:30;sel.value=[...sel.options].reduce((m,o)=>Math.abs(o.value-h)<Math.abs(m.value-h)?o:m).value;
-  $('#bookd').showModal()}
+  cvPreview();cvMsg('JPG, PNG or WebP. It is cropped and resized to a 2:3 book cover for you.');$('#bookd').showModal()}
 async function saveBook(e){e.preventDefault();
   const body={title:$('#bti').value.trim(),author_name:$('#bau').value.trim(),description:$('#bde').value.trim(),cover:$('#bco').value.trim(),tag:$('#btag').value.trim(),glyph:$('#bgl').value.trim(),hue:+$('#bhue').value,free_confirm:$('#bfree').checked};
   try{const r=await api(editingBook?'/books/'+editingBook:'/books',{method:editingBook?'PUT':'POST',body});$('#bookd').close();toast('Book saved');go('#b/'+r.id)}
@@ -347,7 +504,7 @@ function logout(silent){token=null;user=null;try{localStorage.removeItem('t')}ca
 function nav(){$('#adminlink').hidden=!(user&&user.is_admin);$('#who').innerHTML=user?`<small>${esc(user.username)}${user.is_admin?' (admin)':''}</small> <button class="btn ghost" onclick="logout()">Log out</button>`:'<button class="btn" onclick="openAuth()">Log in</button>'}
 
 /* ---------- router ---------- */
-function route(){speechSynthesis.cancel();const [k,id]=(location.hash.slice(1)||'home').split('/');
+function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k)));
   if(k==='home'){app.innerHTML=home();recent()}else if(k==='archive')app.innerHTML=archive();else if(k==='a')app.innerHTML=article(id);
   else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')community();else if(k==='p')post(id);else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else app.innerHTML=nf()}
