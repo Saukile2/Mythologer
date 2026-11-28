@@ -293,12 +293,16 @@ details.menu{position:relative}details.menu>summary{list-style:none;cursor:point
   .msg-shell.has-main .msg-side,.msg-shell:not(.has-main) .msg-main{display:none}
   .msg-back{display:inline-grid}.bub{max-width:84%}.msg-scroll{padding:12px 12px}
 }
+.mem-card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px}
+.mem-card .avatar{width:52px;height:52px;font-size:1.2rem}.mem-card p{margin:.2em 0 0;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem-actions{display:flex;gap:6px}
+@media(max-width:560px){.mem-card{grid-template-columns:44px minmax(0,1fr)}.mem-actions{grid-column:1/-1}.mem-card .avatar{width:44px;height:44px}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="logo" href="#home">MYTHOLOGER</a>
-  <nav aria-label="Main"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#books">Books</a><a href="#community">Community</a><a href="#about">About</a><a href="#admin" id="adminlink" hidden>Admin</a></nav>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#books">Books</a><a href="#community">Community</a><a href="#members">Members</a><a href="#about">About</a><a href="#admin" id="adminlink" hidden>Admin</a></nav>
   <input id="q" type="search" placeholder="Search articles…" aria-label="Search articles">
   <span id="who"></span>
 </div></header>
@@ -821,6 +825,17 @@ async function markNotification(id){try{await api('/me/notifications/'+id+'/read
 async function markAllNotifications(){try{await api('/me/notifications/read-all',{method:'PUT'});showNotifications()}catch(e){toast(e.message)}}
 async function clearNotifications(){if(!confirm('Clear all notifications?'))return;try{await api('/me/notifications',{method:'DELETE'});showNotifications()}catch(e){toast(e.message)}}
 
+/* ---------- member directory ---------- */
+let memSeq=0;
+function membersPage(){
+  if(!user)return authWall();
+  app.innerHTML=`<div class="read" style="max-width:720px"><p class="eyebrow">Community</p><h1>Members</h1><p class="muted">Find people by display name or username.</p><input id="mq" type="search" placeholder="Search members…" aria-label="Search members" autocomplete="off"><div id="mres" class="list" style="margin-top:16px">${skel(4)}</div></div>`;
+  const run=async()=>{const q=$('#mq').value.trim(),my=++memSeq;
+    try{const r=await api('/users/search?q='+encodeURIComponent(q));if(my!==memSeq||!$('#mres'))return;
+      $('#mres').innerHTML=r.length?r.map(u=>`<div class="card mem-card">${avatarHtml(u.avatar_url,nameOf(u))}<div style="min-width:0"><a class="userlink" href="#u/${u.id}">${esc(nameOf(u))}</a> <small class="muted">@${esc(u.username)}</small>${u.bio?`<p class="muted">${esc(u.bio)}</p>`:''}</div><div class="mem-actions"><a class="btn ghost sm" href="#u/${u.id}">Profile</a><a class="btn sm" href="#inbox/${u.id}">Message</a></div></div>`).join(''):emptyBox('🔍','No members found','Try a different name or username.')}
+    catch(e){if(my===memSeq&&$('#mres'))$('#mres').innerHTML=emptyBox('⚠️','Search failed',esc(e.message))}};
+  let t;$('#mq').oninput=()=>{clearTimeout(t);t=setTimeout(run,250)};run();if(matchMedia('(pointer:fine)').matches)$('#mq').focus()}
+
 /* ---------- private messaging: requests, inbox and chat ---------- */
 /* Rules live on the server. This file only presents them:
    first contact = message request (optional 200-char note); recipient can accept / decline / block / report;
@@ -839,7 +854,7 @@ const retryDate=iso=>new Date(iso).toLocaleDateString([],{day:'numeric',month:'l
 
 function msgShell(){
   if($('#msgShell'))return;
-  app.innerHTML=`<div class="msg-shell" id="msgShell"><aside class="msg-side"><div class="msg-side-head"><h1>Messages</h1><a class="icon-btn" href="#inbox/settings" title="Privacy &amp; blocked members" aria-label="Messaging privacy and blocked members">⚙</a></div><div class="msg-tabs" id="msgTabs"></div><div class="msg-list" id="msgList">${skel(5)}</div></aside><section class="msg-main" id="msgMain"></section></div>`}
+  app.innerHTML=`<div class="msg-shell" id="msgShell"><aside class="msg-side"><div class="msg-side-head"><h1>Messages</h1><span style="display:flex;gap:2px"><a class="icon-btn" href="#members" title="Find members to message" aria-label="Find members">＋</a><a class="icon-btn" href="#inbox/settings" title="Privacy &amp; blocked members" aria-label="Messaging privacy and blocked members">⚙</a></span></div><div class="msg-tabs" id="msgTabs"></div><div class="msg-list" id="msgList">${skel(5)}</div></aside><section class="msg-main" id="msgMain"></section></div>`}
 const setMain=(html,has=true)=>{const s=$('#msgShell');if(!s)return;s.classList.toggle('has-main',has);$('#msgMain').innerHTML=html};
 async function loadInbox(){const [c,r]=await Promise.all([api('/me/messages'),api('/me/message-requests')]);INBOX.convs=c;INBOX.inc=r.incoming;INBOX.out=r.outgoing}
 
@@ -1028,7 +1043,7 @@ function nav(){$('#adminlink').hidden=!(user&&user.is_admin);$('#who').innerHTML
 function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOff){pageOff();pageOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k)));
   if(k==='home'){app.innerHTML=home();recent()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a&&a.dbid)loadContentDiscussion('article',a.dbid,'articleComments')}
-  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')community();else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else if(k==='desk')writerDesk();else app.innerHTML=nf()}
+  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')community();else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else if(k==='desk')writerDesk();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
 (async()=>{
