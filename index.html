@@ -360,6 +360,110 @@ nav a{padding:6px 10px}
 .pref{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pref[hidden]{display:none}
 .refbox p{margin:0}
 .refline{margin:.2em 0;font-size:.85rem;color:var(--muted)}
+
+/* ===== Standalone PWA window: roomier margins when the installed app is resized =====
+   Two existing rules were quietly cancelling margins: .bar's "padding:6px 0" wiped the header's side padding, and
+   .wrap's "padding:0 20px" (main is also a .wrap) out-ranked main's top/bottom padding. main.wrap fixes the second. */
+@media (display-mode:standalone){
+  .wrap{padding-left:26px;padding-right:26px}
+  /* .bar's "padding:6px 0" was wiping the header's side padding, leaving the logo flush against the window edge */
+  header .bar{padding:12px 26px;gap:14px}
+  main.wrap{padding-top:36px;padding-bottom:56px}
+  footer{padding:28px 0}
+  .card{padding:22px}
+  .grid,.list{gap:20px}
+  .msg-shell,.lounge{height:calc(100vh - 176px);height:calc(100dvh - 176px)}
+  .rbook{height:min(calc(100vh - 272px),820px);height:min(calc(100dvh - 272px),820px)}
+}
+@media (display-mode:standalone) and (max-width:980px){
+  header .bar{row-gap:10px;padding:12px 26px 8px}
+  nav{margin:0 -4px}
+}
+@media (display-mode:standalone) and (max-width:760px){
+  .wrap,header .bar{padding-left:20px;padding-right:20px}
+  main.wrap{padding-top:28px;padding-bottom:44px}
+  .card{padding:18px}
+  .msg-shell,.lounge{height:calc(100vh - 210px);height:calc(100dvh - 210px)}
+}
+@media (display-mode:standalone) and (max-width:700px){
+  .rbook{height:calc(100vh - 336px);height:calc(100dvh - 336px)}
+}
+@media (display-mode:standalone) and (max-height:600px){
+  header{position:relative}
+  main.wrap{padding-top:22px;padding-bottom:32px}
+  .msg-shell,.lounge{height:auto;min-height:440px}
+}
+.app-version{letter-spacing:.08em;opacity:.85}
+.badge[hidden]{display:none}
+
+/* ===== The Lounge (shared group chat) ===== */
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#59d17f;margin-right:6px;vertical-align:middle;animation:lgpulse 2.2s infinite}
+.live-dot.off{background:#6b6572;animation:none}
+@keyframes lgpulse{0%{box-shadow:0 0 0 0 rgba(89,209,127,.55)}70%,100%{box-shadow:0 0 0 7px rgba(89,209,127,0)}}
+.lounge-teaser{margin:0 0 22px;padding:20px 22px;border-color:#4d3b2a;background:radial-gradient(520px 200px at 0 0,rgba(217,168,78,.18),transparent),linear-gradient(110deg,#1e1620,#141217 72%)}
+.lt-row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lt-main{min-width:0;flex:1 1 320px}.lt-main h2{margin:0 0 .15em;font-size:1.2rem;letter-spacing:.14em;text-transform:uppercase}
+.lt-main p{margin:.25em 0}.lt-prompt{font:italic 1.05rem 'EB Garamond',Georgia,serif;color:#d9d3df}
+.lounge{position:relative;display:flex;flex-direction:column;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:480px;max-height:900px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(0,0,0,.9)}
+.lg-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:#100e13}
+.lg-title{flex:1;min-width:0}.lg-title h1{font-size:1.05rem;letter-spacing:.16em;margin:0;text-transform:uppercase;line-height:1.2}.lg-title small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-prompt{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 14px;background:rgba(217,168,78,.07);border-bottom:1px solid var(--line);font:italic 1rem 'EB Garamond',Georgia,serif;color:#e4dccb}
+.lg-prompt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg-prompt button{flex:none;font:500 .82rem Inter,sans-serif}
+.lg-body{position:relative;flex:1;min-height:0;display:flex}
+.lg-feed{flex:1;min-width:0;overflow-y:auto;padding:10px 12px 14px;background:radial-gradient(600px 240px at 50% 0,rgba(43,26,36,.5),transparent),var(--bg)}
+.lg-day{text-align:center;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.lg-sys{text-align:center;color:var(--muted);font-size:.9rem;font-style:italic;padding:4px 10px;overflow-wrap:anywhere}
+.lg-sys .lg-nick{font-style:normal}
+.lg-line{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:5px 8px;border-radius:8px}
+.lg-line:hover{background:rgba(255,255,255,.035)}
+.lg-line.hl{background:rgba(217,168,78,.09);box-shadow:inset 3px 0 0 var(--gold)}
+.lg-line.cont{padding-top:0;padding-bottom:1px}
+.lg-line .avatar{width:34px;height:34px;font-size:.85rem}
+.lg-meta{display:flex;align-items:baseline;gap:8px;line-height:1.3}.lg-meta small{font-size:.72rem}
+.lg-nick{font-weight:700;text-decoration:none}.lg-nick:hover{text-decoration:underline}
+.lg-text{overflow-wrap:anywhere;line-height:1.5;font-size:.97rem;min-width:0}
+.lg-mention{cursor:default}.lg-mention.me{background:rgba(217,168,78,.28);color:#fff}
+.lg-line.del .lg-text{color:var(--muted);font-style:italic;font-size:.9rem}
+.lg-quote{border-left:3px solid var(--gold);background:rgba(255,255,255,.04);border-radius:4px 8px 8px 4px;padding:3px 9px;margin:2px 0 4px;font-size:.84rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-img{display:block;max-width:min(280px,100%);max-height:240px;border-radius:10px;margin-top:6px;cursor:zoom-in;border:1px solid var(--line)}
+.lg-react{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.lg-pill{background:#1d1921;border:1px solid var(--line);border-radius:99px;padding:0 9px;font-size:.82rem;line-height:22px;cursor:pointer;color:var(--text)}
+.lg-pill:hover{border-color:var(--gold)}.lg-pill.mine{border-color:var(--gold);background:rgba(217,168,78,.16)}
+.lg-acts{position:absolute;right:8px;top:-13px;display:flex;gap:1px;background:#1d1921;border:1px solid var(--line);border-radius:8px;padding:1px;opacity:0;transition:opacity .12s;z-index:2}
+.lg-line:hover .lg-acts,.lg-acts:focus-within{opacity:1}
+.lg-acts button{background:none;border:0;border-radius:6px;padding:2px 7px;cursor:pointer;color:var(--muted);font-size:.9rem}.lg-acts button:hover{background:#2a2430;color:#fff}
+@media(hover:none){.lg-acts{opacity:.75;top:2px}}
+.lg-picker{position:fixed;z-index:60;display:flex;gap:2px;background:#1d1921;border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 16px 34px rgba(0,0,0,.65)}
+.lg-picker[hidden]{display:none}.lg-picker button{background:none;border:0;border-radius:8px;font-size:1.25rem;padding:4px 7px;cursor:pointer}.lg-picker button:hover{background:#2a2430}
+.lg-roster{position:absolute;top:0;right:0;bottom:0;width:min(330px,88%);background:#120f15;border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:5;transform:translateX(104%);transition:transform .25s;box-shadow:-18px 0 30px -18px rgba(0,0,0,.85);visibility:hidden}
+.lg-roster.open{transform:none;visibility:visible}
+.lg-r-head{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}.lg-r-head b{flex:1;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+.lg-r-body{flex:1;min-height:0;overflow-y:auto;padding:4px 0}
+.lg-r-sec{padding:12px 16px 4px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lg-mem{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 16px}
+.lg-mem .avatar{width:36px;height:36px;font-size:.9rem;position:relative;overflow:visible}
+.lg-mem .avatar img{border-radius:50%}
+.lg-mem .pres{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#59d17f;border:2px solid #120f15}.lg-mem .pres.off{background:#5a5460}
+.lg-mem b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.93rem;line-height:1.25}.lg-mem small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-badge{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid #5b4720;border-radius:99px;padding:0 6px;margin-left:5px;vertical-align:middle}
+.lg-req{padding:8px 16px;border-bottom:1px solid rgba(43,39,48,.55)}.lg-req .req-actions{margin-top:6px}
+.lg-add{display:flex;gap:8px;padding:10px 16px}.lg-add input{padding:7px 10px}
+.lg-r-foot{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line)}
+.lg-composer{position:relative;border-top:1px solid var(--line);background:var(--panel);padding:8px 12px 10px}
+.lg-composer .composer-row{align-items:flex-end;gap:6px}
+.lg-composer textarea{resize:none;min-height:42px;max-height:130px;border-radius:21px;padding:10px 16px;line-height:1.4;overflow-y:auto}
+.lg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;font-size:.8rem}
+.lg-foot .link{font-size:.8rem}
+.lg-tray{display:flex;gap:6px;flex-wrap:wrap;padding:6px 2px 8px}.lg-tray[hidden]{display:none}
+.lg-tray button{background:#1d1921;border:1px solid var(--line);border-radius:99px;padding:3px 11px;cursor:pointer;color:var(--text);font-size:.85rem}.lg-tray button:hover,.lg-tray button.on{border-color:var(--gold)}
+.lg-tray.emo button{border:0;background:none;font-size:1.25rem;padding:2px 5px}
+.lg-suggest{position:absolute;left:12px;right:12px;bottom:100%;z-index:6;background:#1d1921;border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 -12px 30px rgba(0,0,0,.55);display:grid;gap:1px;margin-bottom:4px}
+.lg-suggest[hidden]{display:none}
+.lg-suggest button{display:flex;gap:10px;align-items:center;background:none;border:0;text-align:left;padding:6px 9px;border-radius:7px;cursor:pointer;color:var(--text)}
+.lg-suggest button.on,.lg-suggest button:hover{background:#2a2430}.lg-suggest small{margin-left:auto}
+.lg-attach{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--muted);padding:4px 2px 6px}
+.lg-invite{max-width:520px;margin:0 auto;text-align:center}.lg-invite h1{font-size:1.5rem}
+@media(max-width:560px){.lg-head .lbl{display:none}.lg-head .btn.sm{padding:6px 11px}.lg-prompt button{display:none}.lg-feed{padding:8px 6px}}
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
@@ -370,7 +474,7 @@ nav a{padding:6px 10px}
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026<span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <span class="app-version" title="Mythologer version">v3.08</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
@@ -580,7 +684,8 @@ async function discuss(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;awai
 function about(){return `<div class="read"><p class="eyebrow">A living archive of wonder and inquiry</p><h1>About Mythologer</h1><p class="lead">Mythologer is a meeting place for stories, evidence, imagination, and the questions that endure across generations.</p><p>We explore mythology, folklore, history, science, philosophy, and creative work with curiosity—and with care for the difference between what a source tells us, what the evidence supports, and what we are still imagining.</p><h3>Wonder, with a lantern</h3><p>Ancient stories are not relics to be put behind glass. They are maps of memory, symbols of fear and hope, and invitations to think. Mythologer gives readers and writers room to investigate, interpret, challenge, and create.</p><h3>Our principles</h3><p><strong>Curiosity without credulity.</strong> <strong>Interpretation without certainty.</strong> <strong>Disagreement without contempt.</strong> <strong>Creative freedom with respect for others.</strong></p><h3>Read. Question. Contribute.</h3><p>Read the archive, join the community, publish your work, or share a thoughtful question. Every contribution should help make the conversation richer, more generous, and more illuminating.</p><p class="muted">Mythologer is an independent community project built around the enduring human impulse to tell stories—and to ask what they mean.</p></div>`}
 
 async function community(){
-  app.innerHTML=`<div class="head"><div><h1>Community</h1><p class="muted">A place for ideas, theories, discoveries and thoughtful disagreement.</p></div><button class="btn" onclick="newPost()">New post</button></div><div id="communityCats" class="category-strip"></div><div class="tabs">${[['newest','Newest'],['upvoted','Top'],['comments','Most discussed']].map(([k,l])=>`<button class="tab${k===sort?' on':''}" onclick="setSort('${k}')">${l}</button>`).join('')}</div><div id="list" class="list">Loading…</div>`;
+  app.innerHTML=`<div class="head"><div><h1>Community</h1><p class="muted">A place for ideas, theories, discoveries and thoughtful disagreement.</p></div><button class="btn" onclick="newPost()">New post</button></div><section class="card lounge-teaser" id="loungeTeaser"><div class="lt-row"><div class="lt-main"><h2>🕯️ The Lounge</h2><p class="muted">Opening the room…</p></div></div></section><div id="communityCats" class="category-strip"></div><div class="tabs">${[['newest','Newest'],['upvoted','Top'],['comments','Most discussed']].map(([k,l])=>`<button class="tab${k===sort?' on':''}" onclick="setSort('${k}')">${l}</button>`).join('')}</div><div id="list" class="list">Loading…</div>`;
+  loungeTeaser();
   await loadCategories();
   $('#communityCats').innerHTML=`<button class="category-chip${communityFilter==='all'?' on':''}" style="--cat-hue:38" onclick="setCommunityFilter('all')">All topics</button>`+COMMUNITY_CATEGORIES.map(c=>`<button class="category-chip${communityFilter===c.slug?' on':''}" style="--cat-hue:${c.hue}" onclick="setCommunityFilter('${esc(c.slug)}')">${esc(c.icon)} ${esc(c.name)}</button>`).join('');
   const p=$('#pc');if(p)p.innerHTML=COMMUNITY_CATEGORIES.map(c=>`<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
@@ -910,7 +1015,7 @@ function changePassword(){$('#pwe').textContent='';$('#pwc').value='';$('#pwn').
 async function doChangePassword(e){e.preventDefault();try{await api('/auth/change-password',{method:'POST',body:{current_password:$('#pwc').value,new_password:$('#pwn').value}});$('#pwd').close();toast('Password changed')}catch(x){$('#pwe').textContent=x.message}return false}
 async function uploadAvatar(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const d=await api('/users/'+user.id+'/profile'),image=await compressPhoto(file,110,500),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'avatar'}});await api('/users/me/profile',{method:'PUT',body:{email:d.user.email||'',display_name:d.user.display_name||'',bio:d.user.bio||'',contact_email:d.user.contact_email||'',contact_url:d.user.contact_url||'',whatsapp_number:d.user.whatsapp_number||'',social_links:d.user.social_links||{},avatar_url:r.url}});toast('Profile image updated');profile(user.id)}catch(e){toast(e.message)}}
 async function refreshUnread(){if(!user)return;try{const [n,m]=await Promise.all([api('/me/notifications/unread-count'),api('/me/messages/unread-count')]);const b=$('#notifybadge'),mb=$('#messagebadge'),total=(m.count||0)+(m.requests||0);if(b){b.textContent=n.count>99?'99+':n.count;b.hidden=!n.count}if(mb){mb.textContent=total>99?'99+':total;mb.hidden=!total}const dot=$('#umdot');if(dot)dot.hidden=!total;}catch(e){}}
-const noticeLink=n=>{const go=(h,t)=>` <button class="link" onclick="$('#notifyd').close();location.hash='${h}'">${t}</button>`;if((n.type==='direct_message'||n.type==='message_request_accepted')&&n.target_id)return go('#chat/'+Number(n.target_id),'Open conversation');if(n.type==='message_request')return go('#inbox/requests','Review request');return ''};
+const noticeLink=n=>{const go=(h,t)=>` <button class="link" onclick="$('#notifyd').close();location.hash='${h}'">${t}</button>`;if((n.type==='direct_message'||n.type==='message_request_accepted')&&n.target_id)return go('#chat/'+Number(n.target_id),'Open conversation');if(n.type==='message_request')return go('#inbox/requests','Review request');if(/^lounge_/.test(n.type))return go('#community/lounge','Open the Lounge');return ''};
 async function showNotifications(){if(!user)return openAuth();try{const rows=await api('/me/notifications');$('#notifylist').innerHTML=rows.length?rows.map(n=>`<div class="profile-item"><p>${esc(n.message)}</p><small>${ago(n.created_at)} · ${n.is_read?'Read':'Unread'}</small>${noticeLink(n)}${!n.is_read?` <button class="link" onclick="markNotification(${n.id})">Mark read</button>`:''}</div>`).join(''):'<p class="muted">No notifications yet.</p>';$('#notifyd').showModal();refreshUnread()}catch(e){toast(e.message)}}
 async function markNotification(id){try{await api('/me/notifications/'+id+'/read',{method:'PUT'});showNotifications()}catch(e){toast(e.message)}}
 async function markAllNotifications(){try{await api('/me/notifications/read-all',{method:'PUT'});showNotifications()}catch(e){toast(e.message)}}
@@ -1120,6 +1225,187 @@ function startMessage(id){if(!user)return openAuth();location.hash='#inbox/'+id}
 document.addEventListener('click',e=>{$$('details.menu[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.pop button,.pop a'))d.removeAttribute('open')})});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.bub-tools[open]')){const p=d.querySelector('.pop');if(p)p.scrollIntoView({block:'nearest'})}},true);
 
+/* ---------- The Lounge: one shared group chat room ----------
+   Rules live on the server (admin-only roster, invite requests, 500-character messages).
+   The database only ever receives short text; pictures are uploaded to GitHub first and only their URL is sent. */
+const LG_VIBES=[['Reading myths','📖'],['Debating','⚖️'],['Lurking','👀'],['Caffeinated','☕'],['Brewing a theory','🧪'],['Night owl','🦉'],['Writing','✍️'],['Chilling','🌙']];
+const LG_REACT=['👍','❤️','😂','🔥','🤔','👏','😮','📚'];
+const LG_EMOJI=['😀','😂','🤔','💡','🔥','👏','❤️','👍','🙏','📚','🧠','🏛️','✨','😮','🐉','⚡','🌙','🗿','🪄','🍷'];
+const LG_CMDS=[['/roll','Roll dice: /roll 2d6'],['/wave','Wave at someone: /wave @name'],['/me','Act it out: /me sips tea'],['/shrug','¯\\_(ツ)_/¯'],['/vibe','Set your status: /vibe Debating'],['/prompt','Share the room icebreaker']];
+let LG=null;
+const lgIcon=v=>{const f=LG_VIBES.find(x=>x[0]===v);return f?f[1]:'💭'};
+const lgHue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+const lgNick=m=>`<a class="lg-nick" style="color:hsl(${lgHue(m.username)} 70% 72%)" href="#u/${m.user_id||m.id}">${esc(m.display_name||m.username)}</a>`;
+function lgText(t){
+  const me=user?user.username.toLowerCase():'';
+  return esc(t||'').split(/(https:\/\/[^\s<]+)/g).map((p,i)=>i%2?`<a href="${p}" target="_blank" rel="noopener noreferrer">${p}</a>`:p.replace(/(^|[\s(])@([a-zA-Z0-9_]{2,30})\b/g,(m,pre,n)=>`${pre}<span class="mention lg-mention${n.toLowerCase()===me?' me':''}">@${n}</span>`)).join('').replace(/\n/g,'<br>')}
+const lgMentionsMe=b=>!!user&&new RegExp('(^|\\s)@'+user.username+'\\b','i').test(b||'');
+const lgLink=token=>location.origin+location.pathname+'#lounge-invite/'+token;
+
+/* ---- Community page teaser ---- */
+async function loungeTeaser(){
+  const box=$('#loungeTeaser');if(!box)return;
+  try{
+    const s=await api('/lounge/state');if(!$('#loungeTeaser'))return;
+    const cta=!user?'<button class="btn" onclick="openAuth()">Log in to join</button>':s.is_member?`<a class="btn" href="#community/lounge">Enter the Lounge →</a>`:s.pending?'<span class="status-pill pending">Request pending</span>':'<small class="muted">Invite-only · ask a member for the link</small>';
+    box.innerHTML=`<div class="lt-row"><div class="lt-main"><h2>🕯️ The Lounge</h2><p class="muted"><span class="live-dot${s.active_count?'':' off'}"></span>${s.active_count} here now · ${s.member_count} member${s.member_count===1?'':'s'}${s.is_admin&&s.pending_requests?` · <b>${s.pending_requests} waiting to join</b>`:''}</p><p class="lt-prompt">“${esc(s.prompt)}”</p></div><div>${cta}</div></div>`;
+  }catch(e){box.hidden=true}}
+
+/* ---- invite link landing page ---- */
+async function loungeInvite(token){
+  app.innerHTML=`<div class="read">${skel(2)}</div>`;
+  const wrap=h=>`<div class="read"><div class="card lg-invite">${h}</div></div>`;
+  let p;try{p=await api('/lounge/invite/'+encodeURIComponent(token)+'/preview')}catch(e){app.innerHTML=wrap(emptyBox('⚠️','Couldn’t check this invite',esc(e.message)));return}
+  if(!/^#lounge-invite\//.test(location.hash))return;
+  if(!p.valid){app.innerHTML=wrap(emptyBox('🕯️','This invite is no longer valid','The link may have been replaced. Ask a member for a fresh one.','<p><a class="btn ghost" href="#community">Back to Community</a></p>'));return}
+  if(p.state==='member'){location.replace('#community/lounge');return}
+  const head=`<p class="eyebrow">You’re invited</p><h1>The Lounge</h1><p class="muted">Mythologer’s shared chat room · ${p.member_count} member${p.member_count===1?'':'s'}</p>`;
+  let body;
+  if(p.state==='guest')body=`<p>Log in or create an account, then ask to join. An administrator approves new members.</p><p><button class="btn" onclick="openAuth()">Log in</button> <button class="btn ghost" onclick="openAuth('register')">Create account</button></p>`;
+  else if(p.state==='pending')body=`<p><span class="status-pill pending">Request pending</span></p><p class="muted">An administrator will review your request. You’ll get a notification when it’s approved.</p>`;
+  else body=`<p>Entry is approved by an administrator. Send your request and you’ll be notified.</p><p><button class="btn" id="lgReqBtn" onclick="loungeRequest('${esc(token)}')">Request to join</button></p>`;
+  app.innerHTML=wrap(head+body)}
+async function loungeRequest(token){const b=$('#lgReqBtn');if(b)b.disabled=true;try{const r=await api('/lounge/invite/'+encodeURIComponent(token)+'/request',{method:'POST',body:{}});if(r.state==='member')location.replace('#community/lounge');else{toast('Request sent');loungeInvite(token)}}catch(e){toast(e.message);if(b)b.disabled=false}}
+
+/* ---- the room ---- */
+async function loungePage(){
+  if(!user){app.innerHTML=emptyBox('🕯️','The Lounge is for members','Log in to see whether you have a seat.','<p><button class="btn" onclick="openAuth()">Log in</button></p>');openAuth();return}
+  const my=++navSeq;app.innerHTML=`<div class="lounge">${skel(4)}</div>`;
+  let st;try{st=await api('/lounge/state')}catch(e){app.innerHTML=emptyBox('⚠️','Couldn’t reach The Lounge',esc(e.message));return}
+  if(my!==navSeq||!/^#community\/lounge/.test(location.hash))return;
+  if(!st.is_member){app.innerHTML=emptyBox('🔒','The Lounge is invite-only',st.pending?'Your request to join is waiting for an administrator.':'Ask a member for an invite link, or ask an administrator to add you.','<p><a class="btn ghost" href="#community">Back to Community</a></p>');return}
+  LG={msgs:[],members:[],reqs:[],vibe:'',reply:null,img:null,sig:'',open:false,sending:false,force:true,sugg:null,tick:0};
+  app.innerHTML=`<div class="lounge" id="lounge">
+    <header class="lg-head"><a class="icon-btn" href="#community" aria-label="Back to Community">←</a><div class="lg-title"><h1>The Lounge</h1><small class="muted" id="lgLive"></small></div><button class="btn ghost sm" onclick="lgCopyInvite()" title="Copy an invite link" aria-label="Copy invite link">🔗<span class="lbl"> Invite</span></button><button class="btn ghost sm" onclick="lgToggleRoster()" aria-label="Member roster">👥<span class="lbl"> Roster</span> <span class="badge" id="lgReqBadge" hidden></span></button></header>
+    <div class="lg-prompt"><span id="lgPrompt"></span><button class="link" onclick="lgSend('/prompt')">Share it</button></div>
+    <div class="lg-body"><div class="lg-feed" id="lgFeed" aria-live="polite">${skel(3)}</div><aside class="lg-roster" id="lgRoster" aria-label="Member roster"></aside></div>
+    <div class="lg-composer" id="lgComposer">
+      <div class="lg-suggest" id="lgSuggest" hidden></div>
+      <div id="lgReply"></div><div id="lgAttach"></div>
+      <div class="lg-tray" id="lgVibes" hidden>${LG_VIBES.map(([v,i])=>`<button type="button" data-v="${esc(v)}" onclick="lgSetVibe('${esc(v)}')">${i} ${esc(v)}</button>`).join('')}<button type="button" onclick="lgSetVibe('')">✕ Clear</button></div>
+      <div class="lg-tray emo" id="lgEmoji" hidden>${LG_EMOJI.map(e=>`<button type="button" onclick="addEmoji('lgInput','${e}')">${e}</button>`).join('')}</div>
+      <div class="composer-row"><button class="icon-btn" type="button" onclick="lgToggle('lgEmoji')" aria-label="Emoji" title="Emoji">😊</button><button class="icon-btn" type="button" onclick="$('#lgFile').click()" aria-label="Share a picture" title="Share a picture">📎</button><input type="file" id="lgFile" accept="image/jpeg,image/png,image/webp" hidden onchange="lgPickImage(this)"><textarea id="lgInput" rows="1" maxlength="500" placeholder="Message the room…" title="Type @ to mention someone or / for commands" aria-label="Message"></textarea><button class="btn send-btn" onclick="lgSend()" aria-label="Send">➤</button></div>
+      <div class="lg-foot"><button class="link" id="lgVibeBtn" onclick="lgToggle('lgVibes')"></button><small class="muted" id="lgCount"></small></div>
+    </div></div>
+    <div class="lg-picker" id="lgPicker" hidden>${LG_REACT.map(e=>`<button type="button" onclick="lgReactPick('${e}')">${e}</button>`).join('')}</div>`;
+  const t=$('#lgInput'),coarse=matchMedia('(pointer:coarse)').matches;
+  if(matchMedia('(max-width:560px)').matches)t.placeholder='Message…';
+  t.oninput=()=>{autoGrow(t);const n=t.value.length,c=$('#lgCount');c.textContent=n>380?n+' / 500':'';lgSuggest()};
+  t.onkeydown=e=>{
+    const sg=LG&&LG.sugg;
+    if(sg&&!$('#lgSuggest').hidden){
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sg.i=(sg.i+(e.key==='ArrowDown'?1:-1)+sg.items.length)%sg.items.length;lgPaintSuggest();return}
+      if(e.key==='Tab'||(e.key==='Enter'&&!e.shiftKey)){e.preventDefault();lgPickSuggest(sg.i);return}
+      if(e.key==='Escape'){lgHideSuggest();return}}
+    if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!coarse){e.preventDefault();lgSend()}};
+  t.onclick=t.onkeyup=e=>{if(e.key&&/^(Arrow(Left|Right)|Home|End)$/.test(e.key))lgSuggest()};
+  const onDoc=e=>{const p=$('#lgPicker');if(p&&!p.hidden&&!e.target.closest('#lgPicker,[data-pick]'))p.hidden=true;if(!e.target.closest('#lgSuggest,#lgInput'))lgHideSuggest()};
+  const onVis=()=>{if(!document.hidden)lgPoll()};
+  document.addEventListener('click',onDoc);document.addEventListener('visibilitychange',onVis);
+  const timer=setInterval(()=>{if(!document.hidden)lgPoll()},5000);
+  pageOff=()=>{clearInterval(timer);document.removeEventListener('click',onDoc);document.removeEventListener('visibilitychange',onVis);LG=null};
+  lgRenderVibe();lgRenderRoster();
+  await lgPoll();lgLoadMembers();lgClearNotices();
+  if(matchMedia('(pointer:fine)').matches&&$('#lgInput'))$('#lgInput').focus()}
+
+async function lgPoll(){
+  if(!LG)return;const lg=LG;
+  try{
+    const d=await api('/lounge/messages?limit=80');if(LG!==lg)return;
+    lg.vibe=d.vibe;
+    const sig=d.messages.map(m=>m.id+(m.deleted?'d':'')+m.reactions.map(r=>r.emoji+r.n+(r.mine?'m':'')).join('')).join('|');
+    if(sig!==lg.sig){lg.sig=sig;lg.msgs=d.messages;lgRenderFeed()}
+    const live=$('#lgLive');if(live)live.innerHTML=`<span class="live-dot${d.active_count?'':' off'}"></span>${d.active_count} here now · ${d.member_count} member${d.member_count===1?'':'s'}`;
+    const pr=$('#lgPrompt');if(pr)pr.textContent='🕯️ '+d.prompt;
+    lgRenderVibe();
+    lg.tick++;if(lg.open&&lg.tick%3===0)lgLoadMembers();else if(user.is_admin&&lg.tick%6===0)lgLoadMembers()
+  }catch(e){if(LG===lg&&/approved members/i.test(e.message)){toast('You are no longer on the Lounge roster.');route()}}}
+async function lgLoadMembers(){
+  if(!LG)return;const lg=LG;
+  try{const m=await api('/lounge/members');if(LG!==lg)return;lg.members=m;
+    if(user.is_admin){try{lg.reqs=await api('/lounge/requests')}catch(e){lg.reqs=[]}}
+    const b=$('#lgReqBadge');if(b){b.textContent=lg.reqs.length;b.hidden=!lg.reqs.length}
+    lgRenderRoster()}catch(e){}}
+async function lgClearNotices(){try{const rows=await api('/me/notifications');const mine=rows.filter(n=>!n.is_read&&n.type==='lounge_mention');if(!mine.length)return;await Promise.all(mine.map(n=>api('/me/notifications/'+n.id+'/read',{method:'PUT'}).catch(()=>{})));refreshUnread()}catch(e){}}
+
+function lgLine(m,prev){
+  const nm=esc(m.display_name||m.username),time=clock(m.created_at);
+  if(m.kind==='join')return `<div class="lg-sys">🎉 ${lgNick(m)} joined The Lounge · ${time}</div>`;
+  if(m.deleted&&m.kind!=='msg')return '';
+  if(m.kind==='roll')return `<div class="lg-sys">${lgNick(m)} ${esc(m.body)}</div>`;
+  if(m.kind==='emote')return `<div class="lg-sys">✦ ${lgNick(m)} ${lgText(m.body)}</div>`;
+  if(m.kind==='wave')return `<div class="lg-sys">${lgNick(m)} ${lgText(m.body)}</div>`;
+  if(m.kind==='prompt')return `<div class="lg-sys">🕯️ ${lgNick(m)} shared the icebreaker: “${esc(m.body)}”</div>`;
+  if(m.deleted)return `<div class="lg-line del"><span></span><div class="lg-text">This message was removed.</div></div>`;
+  const cont=!!prev&&prev.kind==='msg'&&!prev.deleted&&prev.user_id===m.user_id&&(tsParse(m.created_at)-tsParse(prev.created_at))<3*60e3&&!m.reply_to_id;
+  const mine=user&&m.user_id===user.id,rx=m.reactions||[];
+  return `<div class="lg-line${cont?' cont':''}${lgMentionsMe(m.body)&&!mine?' hl':''}" id="lgm-${m.id}" title="${cont?time:''}">${cont?'<span></span>':avatarHtml(m.avatar_url,nm)}<div style="min-width:0">${cont?'':`<div class="lg-meta">${lgNick(m)}<small class="muted">${time}</small></div>`}${m.reply_to_id&&m.reply_username?`<div class="lg-quote">↩ ${esc(m.reply_username)}: ${esc((m.reply_body||'(picture)').slice(0,120))}</div>`:''}${m.body?`<div class="lg-text">${lgText(m.body)}</div>`:''}${m.image_url?`<img class="lg-img" src="${esc(m.image_url)}" alt="Shared picture" loading="lazy" onclick="window.open(this.src,'_blank','noopener')">`:''}${rx.length?`<div class="lg-react">${rx.map(r=>`<button class="lg-pill${r.mine?' mine':''}" onclick="lgReact(${m.id},'${r.emoji}')">${r.emoji} ${r.n}</button>`).join('')}</div>`:''}</div><div class="lg-acts"><button onclick="lgReply(${m.id})" title="Reply" aria-label="Reply">↩</button><button data-pick="1" onclick="lgPick(${m.id},this)" title="React" aria-label="React">☺＋</button>${mine||user.is_admin?`<button onclick="lgDel(${m.id})" title="Delete" aria-label="Delete">🗑</button>`:''}</div></div>`}
+function lgRenderFeed(){
+  const box=$('#lgFeed');if(!box||!LG)return;
+  const near=LG.force||box.scrollHeight-box.scrollTop-box.clientHeight<140;
+  let html='',day='',prev=null;
+  if(!LG.msgs.length)html=emptyBox('🕯️','It’s quiet in here','Be the first to say something.');
+  LG.msgs.forEach(m=>{const d=dayLabel(m.created_at);if(d!==day){html+=`<div class="lg-day">${d}</div>`;day=d;prev=null}html+=lgLine(m,prev);prev=m});
+  box.innerHTML=html;if(near)box.scrollTop=box.scrollHeight;LG.force=false}
+
+/* ---- sending, replying, reacting ---- */
+async function lgSend(cmd){
+  const t=$('#lgInput');if(!LG||LG.sending)return;
+  const body=cmd||(t?t.value.trim():'');if(!body&&!LG.img)return;
+  LG.sending=true;
+  try{
+    const r=await api('/lounge/messages',{method:'POST',body:{body,reply_to_id:cmd?null:LG.reply,image_url:cmd?null:LG.img}});
+    if(!cmd&&t){t.value='';autoGrow(t);$('#lgCount').textContent='';LG.reply=null;LG.img=null;lgRenderReply();lgRenderAttach()}
+    lgHideSuggest();
+    if(r.command==='vibe'){LG.vibe=r.vibe;lgRenderVibe();toast(r.vibe?'Vibe set':'Vibe cleared');lgLoadMembers()}
+    LG.force=true;await lgPoll()
+  }catch(e){toast(e.message)}
+  finally{if(LG){LG.sending=false;if(t&&!cmd)t.focus()}}}
+function lgReply(id){if(!LG)return;LG.reply=id;lgRenderReply();const t=$('#lgInput');if(t)t.focus()}
+function lgRenderReply(){const b=$('#lgReply');if(!b||!LG)return;const m=LG.reply&&LG.msgs.find(x=>x.id===LG.reply);b.innerHTML=m?`<div class="reply-bar"><span>Replying to ${esc(m.display_name||m.username)}: ${esc((m.body||'(picture)').slice(0,80))}</span><button class="link" onclick="LG.reply=null;lgRenderReply()" aria-label="Cancel reply">✕</button></div>`:''}
+async function lgReact(id,emoji){try{await api(`/lounge/messages/${id}/react`,{method:'POST',body:{emoji}});await lgPoll()}catch(e){toast(e.message)}}
+function lgPick(id,btn){const p=$('#lgPicker');if(!p||!LG)return;if(!p.hidden&&LG.pickFor===id){p.hidden=true;return}LG.pickFor=id;p.hidden=false;const r=btn.getBoundingClientRect(),w=p.offsetWidth||320;p.style.top=Math.max(8,r.top-p.offsetHeight-6)+'px';p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px'}
+function lgReactPick(e){const p=$('#lgPicker');if(p)p.hidden=true;if(LG&&LG.pickFor)lgReact(LG.pickFor,e)}
+async function lgDel(id){if(!confirm('Delete this message?'))return;try{await api('/lounge/messages/'+id,{method:'DELETE'});await lgPoll()}catch(e){toast(e.message)}}
+function lgToggle(id){const ids=['lgVibes','lgEmoji'];ids.forEach(x=>{const el=$('#'+x);if(el)el.hidden=x===id?!el.hidden:true})}
+function lgRenderVibe(){if(!LG)return;const b=$('#lgVibeBtn');if(b)b.textContent=LG.vibe?`Vibe: ${lgIcon(LG.vibe)} ${LG.vibe} ▾`:'Set your vibe ▾';$$('#lgVibes button[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===LG.vibe))}
+async function lgSetVibe(v){try{const r=await api('/lounge/vibe',{method:'PUT',body:{vibe:v}});LG.vibe=r.vibe;lgRenderVibe();lgToggle('');lgLoadMembers()}catch(e){toast(e.message)}}
+async function lgPickImage(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f||!LG)return;
+  try{toast('Preparing picture…');const image=await compressPhoto(f,150,1200),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'lounge'}});LG.img=r.url;lgRenderAttach()}catch(e){toast(e.message)}}
+function lgRenderAttach(){const b=$('#lgAttach');if(!b||!LG)return;b.innerHTML=LG.img?`<div class="lg-attach"><img class="inline-image-preview" src="${esc(LG.img)}" alt="Picture to send"> Picture ready <button class="link" onclick="LG.img=null;lgRenderAttach()">remove</button></div>`:''}
+
+/* ---- @mention and /command quick-picks ---- */
+function lgSuggest(){
+  const t=$('#lgInput');if(!t||!LG)return;const pos=t.selectionStart,before=t.value.slice(0,pos);
+  let m=/(^|\s)@([a-zA-Z0-9_]{0,30})$/.exec(before);
+  if(m){const q=m[2].toLowerCase(),start=pos-m[2].length-1;
+    const items=LG.members.filter(u=>u.id!==user.id&&(u.username.toLowerCase().startsWith(q)||(u.display_name||'').toLowerCase().startsWith(q))).slice(0,6).map(u=>({label:'@'+u.username,hint:u.display_name||'',text:'@'+u.username+' ',start,end:pos}));
+    if(items.length){LG.sugg={items,i:0};return lgPaintSuggest()}}
+  m=/^\/([a-zA-Z]*)$/.exec(before);
+  if(m){const items=LG_CMDS.filter(c=>c[0].slice(1).startsWith(m[1].toLowerCase())).map(c=>({label:c[0],hint:c[1],text:c[0]+(c[0]==='/wave'?' @':' '),start:0,end:pos}));
+    if(items.length){LG.sugg={items,i:0};return lgPaintSuggest()}}
+  lgHideSuggest()}
+function lgPaintSuggest(){const box=$('#lgSuggest'),sg=LG&&LG.sugg;if(!box||!sg)return;box.hidden=false;box.innerHTML=sg.items.map((it,i)=>`<button type="button" class="${i===sg.i?'on':''}" onmousedown="event.preventDefault()" onclick="lgPickSuggest(${i})"><b>${esc(it.label)}</b><small class="muted">${esc(it.hint)}</small></button>`).join('')}
+function lgHideSuggest(){const box=$('#lgSuggest');if(box)box.hidden=true;if(LG)LG.sugg=null}
+function lgPickSuggest(i){const t=$('#lgInput'),sg=LG&&LG.sugg;if(!t||!sg||!sg.items[i])return;const it=sg.items[i];t.setRangeText(it.text,it.start,it.end,'end');t.focus();autoGrow(t);lgSuggest()}
+
+/* ---- roster drawer ---- */
+function lgToggleRoster(){if(!LG)return;LG.open=!LG.open;$('#lgRoster').classList.toggle('open',LG.open);if(LG.open)lgLoadMembers()}
+function lgRenderRoster(){
+  const r=$('#lgRoster');if(!r||!LG)return;const adm=!!user.is_admin;
+  r.innerHTML=`<div class="lg-r-head"><b>Members · ${LG.members.length}</b><button class="icon-btn" onclick="lgToggleRoster()" aria-label="Close roster">✕</button></div><div class="lg-r-body">
+    ${adm?`<form class="lg-add" onsubmit="return lgAddMember(event)"><input id="lgAddName" placeholder="Add by username…" maxlength="30" autocomplete="off" aria-label="Username to add"><button class="btn sm">Add</button></form>`:''}
+    ${adm&&LG.reqs.length?`<div class="lg-r-sec">Waiting to join</div>${LG.reqs.map(q=>`<div class="lg-req"><a class="userlink" href="#u/${q.id}">${esc(q.display_name||q.username)}</a> <small class="muted">@${esc(q.username)}</small><div class="req-actions"><button class="btn sm" onclick="lgReqAct(${q.id},'approve')">Approve</button><button class="btn ghost sm" onclick="lgReqAct(${q.id},'decline')">Decline</button></div></div>`).join('')}`:''}
+    <div class="lg-r-sec">${LG.members.filter(m=>m.active).length} here now</div>
+    ${LG.members.map(m=>`<div class="lg-mem"><span class="avatar">${m.avatar_url?`<img src="${esc(m.avatar_url)}" alt="" loading="lazy">`:esc((m.display_name||m.username).slice(0,1).toUpperCase())}<span class="pres${m.active?'':' off'}"></span></span><div style="min-width:0"><b><a class="userlink" href="#u/${m.id}">${esc(m.display_name||m.username)}</a>${m.is_admin?'<span class="lg-badge">admin</span>':''}</b><small class="muted">${m.vibe?lgIcon(m.vibe)+' '+esc(m.vibe):'@'+esc(m.username)}</small></div>${adm&&!m.is_admin&&m.id!==user.id?`<button class="btn danger" onclick="lgRemove(${m.id},'${esc(m.username)}')">Remove</button>`:'<span></span>'}</div>`).join('')}</div>
+    <div class="lg-r-foot"><button class="btn ghost sm" onclick="lgCopyInvite()">🔗 Copy invite link</button>${adm?'<button class="btn ghost sm" onclick="lgRotate()">↻ New link</button>':'<button class="btn ghost sm" onclick="lgLeave()">Leave</button>'}</div>`}
+async function lgAddMember(e){e.preventDefault();const i=$('#lgAddName'),username=i.value.trim();if(!username)return false;try{const r=await api('/lounge/members',{method:'POST',body:{username}});toast(r.added?'@'+r.username+' added':'@'+r.username+' is already a member');i.value='';await lgLoadMembers();LG.force=true;lgPoll()}catch(x){toast(x.message)}return false}
+async function lgRemove(id,name){if(!confirm('Remove @'+name+' from The Lounge?'))return;try{await api('/lounge/members/'+id,{method:'DELETE'});toast('Removed');lgLoadMembers()}catch(e){toast(e.message)}}
+async function lgReqAct(id,act){try{await api(`/lounge/requests/${id}/${act}`,{method:'POST',body:{}});toast(act==='approve'?'Approved':'Declined');await lgLoadMembers();if(act==='approve'){LG.force=true;lgPoll()}}catch(e){toast(e.message)}}
+async function lgCopyInvite(){try{const d=await api('/lounge/invite'),url=lgLink(d.token);if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);toast('Invite link copied')}else prompt('Copy this invite link:',url)}catch(e){toast(e.message)}}
+async function lgRotate(){if(!confirm('Create a new invite link? The old link will stop working.'))return;try{const d=await api('/lounge/invite/rotate',{method:'POST',body:{}}),url=lgLink(d.token);if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(url).catch(()=>{});toast('New invite link copied')}catch(e){toast(e.message)}}
+async function lgLeave(){if(!confirm('Leave The Lounge? You will need a new approval to come back.'))return;try{await api('/lounge/leave',{method:'POST',body:{}});toast('You left The Lounge');location.hash='#community'}catch(e){toast(e.message)}}
+
 /* ---------- auth ---------- */
 function openAuth(m='login'){mode=m;const l=m==='login';$('#at').textContent=l?'Log in':'Create account';$('#as').textContent=l?'Log in':'Sign up';
   $('#aw').textContent=l?'No account? Sign up':'Already registered? Log in';$('#aw').onclick=e=>{e.preventDefault();openAuth(l?'register':'login')};$('#ae').textContent='';
@@ -1140,9 +1426,9 @@ addEventListener('hashchange',closeUserMenu);
 
 /* ---------- router ---------- */
 function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOff){pageOff();pageOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
-  $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k)));
+  $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k==='lounge-invite'?'community':k)));
   if(k==='home'){app.innerHTML=home();recent()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a)initArticleTabs(a)}
-  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')community();else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else if(k==='desk')writerDesk();else app.innerHTML=nf()}
+  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else if(k==='desk')writerDesk();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
 /* ---------- PWA: service worker + optional install button ---------- */
