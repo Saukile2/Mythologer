@@ -414,6 +414,7 @@ nav a{padding:6px 10px}
 .lg-day{text-align:center;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
 .lg-sys{text-align:center;color:var(--muted);font-size:.9rem;font-style:italic;padding:4px 10px;overflow-wrap:anywhere}
 .lg-sys .lg-nick{font-style:normal}
+.lg-clear{margin:14px auto;max-width:34em;padding:12px 16px;border:1px dashed #5b4720;border-radius:12px;background:rgba(217,168,78,.07);color:#e4dccb;font:italic 1.05rem 'EB Garamond',Georgia,serif}
 .lg-line{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:5px 8px;border-radius:8px}
 .lg-line:hover{background:rgba(255,255,255,.035)}
 .lg-line.hl{background:rgba(217,168,78,.09);box-shadow:inset 3px 0 0 var(--gold)}
@@ -1330,6 +1331,7 @@ async function lgClearNotices(){try{const rows=await api('/me/notifications');co
 
 function lgLine(m,prev){
   const nm=esc(m.display_name||m.username),time=clock(m.created_at);
+  if(m.kind==='clear')return `<div class="lg-sys lg-clear">${esc(m.body)}</div>`;
   if(m.kind==='join')return `<div class="lg-sys">🎉 ${lgNick(m)} joined The Lounge · ${time}</div>`;
   if(m.deleted&&m.kind!=='msg')return '';
   if(m.kind==='roll')return `<div class="lg-sys">${lgNick(m)} ${esc(m.body)}</div>`;
@@ -1398,13 +1400,17 @@ function lgRenderRoster(){
     ${adm&&LG.reqs.length?`<div class="lg-r-sec">Waiting to join</div>${LG.reqs.map(q=>`<div class="lg-req"><a class="userlink" href="#u/${q.id}">${esc(q.display_name||q.username)}</a> <small class="muted">@${esc(q.username)}</small><div class="req-actions"><button class="btn sm" onclick="lgReqAct(${q.id},'approve')">Approve</button><button class="btn ghost sm" onclick="lgReqAct(${q.id},'decline')">Decline</button></div></div>`).join('')}`:''}
     <div class="lg-r-sec">${LG.members.filter(m=>m.active).length} here now</div>
     ${LG.members.map(m=>`<div class="lg-mem"><span class="avatar">${m.avatar_url?`<img src="${esc(m.avatar_url)}" alt="" loading="lazy">`:esc((m.display_name||m.username).slice(0,1).toUpperCase())}<span class="pres${m.active?'':' off'}"></span></span><div style="min-width:0"><b><a class="userlink" href="#u/${m.id}">${esc(m.display_name||m.username)}</a>${m.is_admin?'<span class="lg-badge">admin</span>':''}</b><small class="muted">${m.vibe?lgIcon(m.vibe)+' '+esc(m.vibe):'@'+esc(m.username)}</small></div>${adm&&!m.is_admin&&m.id!==user.id?`<button class="btn danger" onclick="lgRemove(${m.id},'${esc(m.username)}')">Remove</button>`:'<span></span>'}</div>`).join('')}</div>
-    <div class="lg-r-foot"><button class="btn ghost sm" onclick="lgCopyInvite()">🔗 Copy invite link</button>${adm?'<button class="btn ghost sm" onclick="lgRotate()">↻ New link</button>':'<button class="btn ghost sm" onclick="lgLeave()">Leave</button>'}</div>`}
+    <div class="lg-r-foot"><button class="btn ghost sm" onclick="lgCopyInvite()">🔗 Copy invite link</button><button class="btn ghost sm" onclick="lgClear('me')" title="Hide the current messages from your own view only">🧹 Clear my view</button>${adm?'<button class="btn ghost sm" onclick="lgClear(\'everyone\')">🧹 Clear for everyone</button><button class="btn ghost sm" onclick="lgRotate()">↻ New link</button>':'<button class="btn ghost sm" onclick="lgLeave()">Leave</button>'}</div>`}
+async function lgClear(scope){
+  const all=scope==='everyone';
+  if(!confirm(all?'Clear The Lounge for EVERYONE? All messages and shared pictures are deleted for good, and every member gets a notice.':'Clear the chat from your own view? Other members still see it.'))return;
+  try{await api('/lounge/clear',{method:'POST',body:{scope}});toast(all?'The Lounge is fresh again':'Your view is cleared');LG.sig='';LG.force=true;await lgPoll()}catch(e){toast(e.message)}}
 async function lgAddMember(e){e.preventDefault();const i=$('#lgAddName'),username=i.value.trim();if(!username)return false;try{const r=await api('/lounge/members',{method:'POST',body:{username}});toast(r.added?'@'+r.username+' added':'@'+r.username+' is already a member');i.value='';await lgLoadMembers();LG.force=true;lgPoll()}catch(x){toast(x.message)}return false}
 async function lgRemove(id,name){if(!confirm('Remove @'+name+' from The Lounge?'))return;try{await api('/lounge/members/'+id,{method:'DELETE'});toast('Removed');lgLoadMembers()}catch(e){toast(e.message)}}
 async function lgReqAct(id,act){try{await api(`/lounge/requests/${id}/${act}`,{method:'POST',body:{}});toast(act==='approve'?'Approved':'Declined');await lgLoadMembers();if(act==='approve'){LG.force=true;lgPoll()}}catch(e){toast(e.message)}}
 async function lgCopyInvite(){try{const d=await api('/lounge/invite'),url=lgLink(d.token);if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);toast('Invite link copied')}else prompt('Copy this invite link:',url)}catch(e){toast(e.message)}}
 async function lgRotate(){if(!confirm('Create a new invite link? The old link will stop working.'))return;try{const d=await api('/lounge/invite/rotate',{method:'POST',body:{}}),url=lgLink(d.token);if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(url).catch(()=>{});toast('New invite link copied')}catch(e){toast(e.message)}}
-async function lgLeave(){if(!confirm('Leave The Lounge? You will need a new approval to come back.'))return;try{await api('/lounge/leave',{method:'POST',body:{}});toast('You left The Lounge');location.hash='#community'}catch(e){toast(e.message)}}
+async function lgLeave(){if(!confirm('Leave The Lounge? You can come back later with an invite link, once an administrator approves.'))return;try{await api('/lounge/leave',{method:'POST',body:{}});toast('You left The Lounge');location.hash='#community'}catch(e){toast(e.message)}}
 
 /* ---------- auth ---------- */
 function openAuth(m='login'){mode=m;const l=m==='login';$('#at').textContent=l?'Log in':'Create account';$('#as').textContent=l?'Log in':'Sign up';
