@@ -360,19 +360,6 @@ nav a{padding:6px 10px}
 .pref{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pref[hidden]{display:none}
 .refbox p{margin:0}
 .refline{margin:.2em 0;font-size:.85rem;color:var(--muted)}
-/* ===== v3.08: breathing room in narrow / zoomed windows (installed app) ===== */
-header .bar{padding-left:20px;padding-right:20px}
-.ver{margin-top:6px;font-size:.78rem;letter-spacing:.08em;opacity:.7}
-@media(max-width:1080px){
-  .bar{flex-wrap:wrap;gap:8px}
-  nav{order:3;flex:1 0 100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin:0 -6px}nav::-webkit-scrollbar{display:none}
-  #q{flex:1;max-width:none;min-width:80px}#who{margin-left:0}
-}
-@media(display-mode:standalone){
-  .wrap{padding-left:clamp(20px,3.2vw,40px);padding-right:clamp(20px,3.2vw,40px)}
-  header .bar{padding-left:clamp(20px,3.2vw,40px);padding-right:clamp(20px,3.2vw,40px);padding-top:8px;padding-bottom:8px}
-  main{padding-top:44px;padding-bottom:56px}
-}
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
@@ -383,7 +370,7 @@ header .bar{padding-left:20px;padding-right:20px}
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026<span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span><div class="ver">Version 3.08</div></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026<span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
