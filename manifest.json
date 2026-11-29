@@ -1,0 +1,15 @@
+{
+  "id": "/Mythologer/",
+  "name": "Mythologer",
+  "short_name": "Mythologer",
+  "description": "Investigations into myths, folklore and ancient mysteries, a free book library, and a community to debate it.",
+  "start_url": "/Mythologer/",
+  "scope": "/Mythologer/",
+  "display": "standalone",
+  "background_color": "#0b0a0d",
+  "theme_color": "#0b0a0d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
