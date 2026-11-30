@@ -857,6 +857,24 @@ header .icon-btn:hover{background:rgba(var(--gold-rgb),.12);border-color:rgba(va
 #who>.btn:hover::after,.hero-cta .btn:not(.ghost):hover::after{transform:translateX(130%)}
 .hero-cta .btn:not(.ghost){position:relative;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.logo,.logo:hover{transform:none}header nav a:hover,header .icon-btn:hover,#lookBtn:hover{transform:none}.notify-wrap:hover,.umenu-pop:not([hidden]){animation:none}}
+
+/* ===== v4.9 tactile header: press squish, springy release, click ring ===== */
+header .bar a,header .bar button,.umenu-pop [role=menuitem]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.logo{border-radius:8px}
+header nav a,header .icon-btn,.umenu-btn,.logo,#who>.btn{transition-property:transform,background,border-color,box-shadow,color,filter;transition-duration:.35s,.2s,.2s,.25s,.2s,.3s;transition-timing-function:cubic-bezier(.34,1.56,.64,1),ease,ease,ease,ease,ease}
+header nav a:active{transform:scale(.9);transition-duration:.07s}
+header .icon-btn:active{transform:scale(.82);transition-duration:.07s}
+#lookBtn:active{transform:rotate(-40deg) scale(.82);transition-duration:.07s}
+.umenu-btn:active{transform:scale(.94);transition-duration:.07s}
+.logo:active{transform:scale(.96);transition-duration:.07s}
+#who>.btn:active{transform:scale(.92);transition-duration:.07s}
+.umenu-pop [role=menuitem]:active{transform:scale(.97);background:rgba(var(--gold-rgb),.22);transition-duration:.07s}
+.btn:active{transform:scale(.96)}
+.clk{animation:clkRing .55s ease-out}
+@keyframes clkRing{0%{box-shadow:0 0 0 0 rgba(var(--gold-rgb),.6)}100%{box-shadow:0 0 0 13px rgba(var(--gold-rgb),0)}}
+#navInk{transition:transform .5s cubic-bezier(.34,1.5,.5,1),width .45s cubic-bezier(.34,1.5,.5,1),opacity .2s}
+.umenu-pop:not([hidden]){animation:popIn .3s cubic-bezier(.34,1.45,.64,1)}
+@media(prefers-reduced-motion:reduce){.clk{animation:none}header nav a:active,header .icon-btn:active,#lookBtn:active,.umenu-btn:active,.logo:active,#who>.btn:active,.btn:active{transform:none}#navInk{transition:none}}
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
@@ -2080,6 +2098,10 @@ async function heroInit(){try{const all=await api('/books'),l=all.filter(x=>!['p
 <script>
 /* v4.8 header gains a soft shadow once the page scrolls */
 (function(){const h=document.querySelector('header');if(!h)return;const f=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f()})();
+</script>
+<script>
+/* v4.9 click ring + tiny haptic tap on header controls */
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.bar a,.bar button,.umenu-pop [role=menuitem]');if(!t||t.disabled)return;if(e.pointerType==='touch'&&navigator.vibrate)try{navigator.vibrate(8)}catch(x){}t.classList.remove('clk');void t.offsetWidth;t.classList.add('clk');setTimeout(()=>t.classList.remove('clk'),600)},{passive:true});
 </script>
 </body>
 </html>
