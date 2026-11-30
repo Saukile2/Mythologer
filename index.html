@@ -8,7 +8,7 @@
 <meta name="description" content="Investigations into myths, folklore and ancient mysteries: what the sources say, where the speculation starts, and a community to debate it.">
 <meta name="theme-color" content="#0b0a0d">
 <script>
-try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9'},k=m[a.app]?a.app:'ink';document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
+try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9','glass-dark':'#0a101b','glass-light':'#eaf0f8'},k=m[a.app]?a.app:'ink';document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -496,7 +496,7 @@ nav a{padding:6px 10px}
 .lg-sw:hover{border-color:var(--gold)}.lg-sw.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .lg-sw .sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(128,128,128,.6);display:inline-block}
 .sw-auto{background:conic-gradient(#141217 0 50%,#f8efdc 0)}.sw-ink{background:linear-gradient(135deg,#141217 55%,#d9a84e 55%)}.sw-slate{background:linear-gradient(135deg,#222b37 55%,#e0b861 55%)}
-.sw-parchment{background:linear-gradient(135deg,#f1e6d0 55%,#8a5a12 55%)}.sw-paper{background:linear-gradient(135deg,#ffffff 55%,#8a5a00 55%)}
+.sw-parchment{background:linear-gradient(135deg,#f1e6d0 55%,#8a5a12 55%)}.sw-paper{background:linear-gradient(135deg,#ffffff 55%,#8a5a00 55%)}.sw-glass-dark{background:linear-gradient(135deg,#18283c 0 52%,#e3b75f 52%)}.sw-glass-light{background:linear-gradient(135deg,#f4f8ff 0 52%,#8a5c14 52%)}
 .lg-set-chk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:var(--text)}.lg-set-chk input{width:auto}
 @media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
 dialog.look-dlg{width:min(760px,94vw)}
@@ -875,6 +875,159 @@ header .icon-btn:active{transform:scale(.82);transition-duration:.07s}
 #navInk{transition:transform .5s cubic-bezier(.34,1.5,.5,1),width .45s cubic-bezier(.34,1.5,.5,1),opacity .2s}
 .umenu-pop:not([hidden]){animation:popIn .3s cubic-bezier(.34,1.45,.64,1)}
 @media(prefers-reduced-motion:reduce){.clk{animation:none}header nav a:active,header .icon-btn:active,#lookBtn:active,.umenu-btn:active,.logo:active,#who>.btn:active,.btn:active{transform:none}#navInk{transition:none}}
+
+
+/* ===== v5.0 Liquid Glass: controls float; reading surfaces remain solid ===== */
+html[data-look="glass-dark"],.lounge[data-look="glass-dark"]{
+ color-scheme:dark;
+ --bg:#0a101b;--panel:#142033;--panel2:#1a2a40;--line:rgba(214,229,249,.24);--line-soft:rgba(214,229,249,.14);
+ --text:#edf4ff;--muted:#bac9dd;--gold:#e3b75f;--gold-rgb:227,183,95;--on-gold:#1a1409;--strong:#ffffff;
+ --input:rgba(9,16,28,.82);--raise:rgba(28,43,63,.9);--hover:rgba(255,255,255,.10);--sunk:rgba(7,13,23,.82);
+ --soft:rgba(255,255,255,.065);--selected:rgba(227,183,95,.18);--bubble:#1b2b42;--tint:rgba(255,255,255,.075);
+ --glow:rgba(77,126,195,.38);--hdr:rgba(9,15,26,.68);--bad:#ff9eaa;--bad-line:#874653;--bad-bg:#421e2a;
+ --ok:#8fd7a8;--note:#d8e4f4;--skel1:#202d40;--skel2:#293a51;--toast:#17263a;--toast-fg:#ffffff;
+ --mention:#f3ca78;--live:#61d98a;--nick-s:70%;--nick-l:76%;--tag-l:82%;--chip-bg-l:18%;--chip-fg-l:88%;--chip-br-l:46%;
+ --teaser:#192a40;--c-theory:#d7b8f7;--c-debate:#f0b88f;--c-question:#9bd7ed;
+ --glass-bg:rgba(19,31,49,.84);--glass-blur:18px;--glass-sat:165%;--glass-edge:rgba(255,255,255,.24);
+ --glass-hi:rgba(255,255,255,.32);--glass-shadow:0 18px 48px rgba(0,0,0,.38),0 4px 14px rgba(0,0,0,.18);
+ --glass-inset:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.05);
+ --glass-rim:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 42%,rgba(227,183,95,.12));
+}
+html[data-look="glass-light"],.lounge[data-look="glass-light"]{
+ color-scheme:light;
+ --bg:#eaf0f8;--panel:#f7faff;--panel2:#eef4fb;--line:rgba(43,68,105,.22);--line-soft:rgba(43,68,105,.13);
+ --text:#1c2a40;--muted:#4e6078;--gold:#80530e;--gold-rgb:128,83,14;--on-gold:#ffffff;--strong:#101e33;
+ --input:rgba(255,255,255,.88);--raise:rgba(248,251,255,.9);--hover:rgba(35,65,105,.08);--sunk:rgba(224,234,247,.78);
+ --soft:rgba(35,65,105,.06);--selected:rgba(128,83,14,.13);--bubble:#e2eaf5;--tint:rgba(255,255,255,.58);
+ --glow:rgba(125,160,210,.38);--hdr:rgba(244,248,255,.70);--bad:#a61f37;--bad-line:#e3a9b3;--bad-bg:#fce8ec;
+ --ok:#216b42;--note:#344962;--skel1:#e1e9f4;--skel2:#edf2f9;--toast:#14233a;--toast-fg:#ffffff;
+ --mention:#704400;--live:#23864b;--nick-s:66%;--nick-l:31%;--tag-l:31%;--chip-bg-l:91%;--chip-fg-l:27%;--chip-br-l:62%;
+ --teaser:#e1eaf5;--c-theory:#67409a;--c-debate:#91470f;--c-question:#145e80;
+ --glass-bg:rgba(247,251,255,.90);--glass-blur:16px;--glass-sat:155%;--glass-edge:rgba(255,255,255,.88);
+ --glass-hi:rgba(255,255,255,.98);--glass-shadow:0 18px 48px rgba(39,65,104,.14),0 4px 14px rgba(39,65,104,.08);
+ --glass-inset:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(50,75,110,.05);
+ --glass-rim:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,255,255,.35) 42%,rgba(128,83,14,.10));
+}
+
+/* Only large control/navigation layers receive backdrop blur. Child controls use tinted fills, not nested blur. */
+html[data-look^="glass-"] body{background:var(--bg)}
+html[data-look^="glass-"] body::before{
+ content:"";position:fixed;inset:-12%;z-index:0;pointer-events:none;opacity:.78;
+ background:radial-gradient(34% 30% at 12% 18%,rgba(94,150,216,.26),transparent 76%),
+ radial-gradient(32% 34% at 82% 22%,rgba(170,125,203,.22),transparent 76%),
+ radial-gradient(38% 36% at 62% 88%,rgba(var(--gold-rgb),.17),transparent 78%);
+ animation:glassDrift 30s ease-in-out infinite alternate;
+}
+@keyframes glassDrift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1.5%,1%,0) scale(1.035)}}
+html[data-look^="glass-"] body>header,html[data-look^="glass-"] body>main,html[data-look^="glass-"] body>footer,html[data-look^="glass-"] #network-status{position:relative;z-index:1}
+html[data-look^="glass-"] header{
+ background:var(--glass-bg);background-image:var(--glass-rim);border-bottom:1px solid var(--glass-edge);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+ -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));box-shadow:var(--glass-shadow),var(--glass-inset);
+}
+html[data-look^="glass-"] header .wrap{position:relative}
+html[data-look^="glass-"] header nav a{position:relative;z-index:1;border:0;border-radius:999px;transition:color .2s,transform .28s cubic-bezier(.2,.8,.2,1),background .2s}
+html[data-look^="glass-"] header nav a:hover{background:rgba(255,255,255,.07);transform:translateY(-1px)}
+html[data-look^="glass-"] #navInk{
+ top:3px;bottom:auto;height:calc(100% - 6px);border-radius:999px;border:1px solid var(--glass-edge);
+ background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.075) 58%,rgba(var(--gold-rgb),.12));
+ box-shadow:inset 0 1px 0 var(--glass-hi),0 6px 18px rgba(0,0,0,.14),0 0 18px rgba(var(--gold-rgb),.12);
+}
+html[data-look^="glass-"] #navInk::after{content:"";position:absolute;left:12%;right:12%;top:1px;height:1px;background:linear-gradient(90deg,transparent,var(--glass-hi),transparent);border-radius:99px}
+html[data-look^="glass-"] .btn:not(.danger){border:1px solid rgba(var(--gold-rgb),.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 7px 18px rgba(var(--gold-rgb),.18);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,filter .2s}
+html[data-look^="glass-"] .btn:not(.ghost):not(.danger){background:linear-gradient(135deg,rgba(var(--gold-rgb),.98),rgba(var(--gold-rgb),.78));color:var(--on-gold)}
+html[data-look="glass-light"] .btn:not(.ghost):not(.danger){background:linear-gradient(135deg,rgba(var(--gold-rgb),1),rgba(var(--gold-rgb),.96))}
+html[data-look^="glass-"] .btn.ghost,html[data-look^="glass-"] .icon-btn,html[data-look^="glass-"] .up,html[data-look^="glass-"] .tab,html[data-look^="glass-"] .category-chip{
+ background:rgba(255,255,255,.075);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);color:var(--text)
+}
+html[data-look="glass-dark"] .btn.ghost,html[data-look="glass-dark"] .icon-btn,html[data-look="glass-dark"] .up,html[data-look="glass-dark"] .tab,html[data-look="glass-dark"] .category-chip{background:rgba(15,27,44,.84)}
+html[data-look="glass-light"] .btn.ghost,html[data-look="glass-light"] .icon-btn,html[data-look="glass-light"] .up,html[data-look="glass-light"] .tab,html[data-look="glass-light"] .category-chip{background:rgba(247,251,255,.90)}
+html[data-look^="glass-"] .btn:hover:not(:disabled),html[data-look^="glass-"] .icon-btn:hover,html[data-look^="glass-"] .category-chip:hover,html[data-look^="glass-"] .tab:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--glass-hi),0 9px 22px rgba(0,0,0,.12),0 0 0 1px rgba(var(--gold-rgb),.12)}
+html[data-look^="glass-"] .btn:active:not(:disabled),html[data-look^="glass-"] .icon-btn:active,html[data-look^="glass-"] header nav a:active,html[data-look^="glass-"] .category-chip:active,html[data-look^="glass-"] .tab:active,html[data-look^="glass-"] .hero-cta .btn:active{transform:translateY(1px) scale(.94);filter:saturate(1.12);transition-duration:.07s}
+html[data-look^="glass-"] .cont-chip,html[data-look^="glass-"] .category-chip,html[data-look^="glass-"] .dtab,html[data-look^="glass-"] .msg-tab{
+ border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.24);background:rgba(255,255,255,.075)
+}
+html[data-look="glass-dark"] .cont-chip,html[data-look="glass-dark"] .category-chip,html[data-look="glass-dark"] .dtab,html[data-look="glass-dark"] .msg-tab{background:rgba(15,27,44,.84)}
+html[data-look="glass-light"] .cont-chip,html[data-look="glass-light"] .category-chip,html[data-look="glass-light"] .dtab,html[data-look="glass-light"] .msg-tab{background:rgba(247,251,255,.90)}
+html[data-look^="glass-"] .tab.on,html[data-look^="glass-"] .dtab.on,html[data-look^="glass-"] .msg-tab.on{background:rgba(var(--gold-rgb),.20);border-color:rgba(var(--gold-rgb),.68);color:var(--text)}
+
+/* A single material per floating surface; avoid putting glass on cards, bubbles or article/chapter prose. */
+html[data-look^="glass-"] dialog,html[data-look^="glass-"] .umenu-pop,html[data-look^="glass-"] #toast,
+html[data-look^="glass-"] .rtool,
+html[data-look^="glass-"] .msg-head,html[data-look^="glass-"] .composer,html[data-look^="glass-"] .comment-compose{
+ background-color:var(--glass-bg);background-image:var(--glass-rim);border-color:var(--glass-edge);box-shadow:var(--glass-shadow),var(--glass-inset);
+ backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+html[data-look^="glass-"] dialog{border-radius:22px}
+html[data-look^="glass-"] #toast{border:1px solid var(--glass-edge);border-radius:16px}
+html[data-look^="glass-"] .umenu-pop{border:1px solid var(--glass-edge);border-radius:18px}
+html[data-look^="glass-"] .rtool{border:1px solid var(--glass-edge);border-radius:16px;padding:8px 12px}
+html[data-look^="glass-"] .rctl button{background:rgba(255,255,255,.08);border-color:var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-look="glass-light"] .rctl button{background:rgba(255,255,255,.58)}
+html[data-look^="glass-"] .comment-tools{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.12);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-look^="glass-"] .composer textarea,html[data-look^="glass-"] .comment-compose textarea{background:rgba(255,255,255,.09);border-color:var(--glass-edge);border-radius:15px}
+html[data-look="glass-light"] .composer textarea,html[data-look="glass-light"] .comment-compose textarea{background:rgba(255,255,255,.82)}
+html[data-look^="glass-"] .hero-cta .btn{border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 10px 26px rgba(var(--gold-rgb),.22)}
+
+/* Independent Lounge look: retain its ambient colour and control materials even when the rest of the app uses another theme. */
+.lounge[data-look^="glass-"]{position:relative;isolation:isolate;background:var(--panel);border-color:var(--glass-edge)}
+.lounge[data-look^="glass-"]::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 8% 2%,rgba(94,150,216,.24),transparent 78%),radial-gradient(55% 42% at 92% 8%,rgba(170,125,203,.18),transparent 78%),radial-gradient(65% 55% at 65% 100%,rgba(var(--gold-rgb),.12),transparent 80%)}
+.lounge[data-look^="glass-"]>.lg-head,.lounge[data-look^="glass-"]>.lg-prompt,.lounge[data-look^="glass-"]>.lg-settings,.lounge[data-look^="glass-"]>.lg-body,.lounge[data-look^="glass-"]>.lg-composer{position:relative;z-index:1}
+.lounge[data-look^="glass-"] .lg-head,.lounge[data-look^="glass-"] .lg-composer,.lounge[data-look^="glass-"] .lg-roster,.lounge[data-look^="glass-"] .lg-picker,.lounge[data-look^="glass-"] .lg-settings{background-color:var(--glass-bg);background-image:var(--glass-rim);border-color:var(--glass-edge);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));box-shadow:var(--glass-shadow),var(--glass-inset)}
+.lounge[data-look^="glass-"] .lg-prompt{background:var(--raise);border-color:var(--glass-edge)}
+.lounge[data-look^="glass-"] .lg-suggest{background:var(--raise);border:1px solid var(--glass-edge);box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:none;-webkit-backdrop-filter:none}
+.lounge[data-look^="glass-"] .btn.ghost,.lounge[data-look^="glass-"] .icon-btn{background:rgba(255,255,255,.10);border:1px solid var(--glass-edge);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.lounge[data-look="glass-dark"] .btn.ghost,.lounge[data-look="glass-dark"] .icon-btn{background:rgba(15,27,44,.84)}
+.lounge[data-look="glass-light"] .btn.ghost,.lounge[data-look="glass-light"] .icon-btn{background:rgba(247,251,255,.90)}
+.lounge[data-look^="glass-"] .btn:active,.lounge[data-look^="glass-"] .icon-btn:active,.lounge[data-look^="glass-"] .lg-sw:active,.lounge[data-look^="glass-"] .lg-tray button:active{transform:translateY(1px) scale(.94);transition-duration:.07s}
+.lounge[data-look^="glass-"] .lg-feed{background:rgba(8,15,26,.14)}
+.lounge[data-look^="glass-"] .lg-sys:not(.lg-clear){background:var(--raise);border:1px solid var(--glass-edge)}
+.lounge[data-look^="glass-"] .lg-line.hl{background:rgba(var(--gold-rgb),.13)}
+.lounge[data-look^="glass-"] .lg-acts{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--raise);border-color:var(--glass-edge)}
+.lounge[data-look^="glass-"] .lg-tray button,.lounge[data-look^="glass-"] .lg-suggest button,.lounge[data-look^="glass-"] .lg-picker button{border-color:var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.lounge[data-look^="glass-dark"] .lg-pill,.lounge[data-look^="glass-dark"] .lg-sw,.lounge[data-look^="glass-dark"] .lg-tray button{background:rgba(15,27,44,.84);border-color:var(--glass-edge)}
+.lounge[data-look^="glass-light"] .lg-pill,.lounge[data-look^="glass-light"] .lg-sw,.lounge[data-look^="glass-light"] .lg-tray button{background:rgba(247,251,255,.90);border-color:var(--glass-edge)}
+html[data-look^="glass-"] .lounge:not([data-look^="glass-"]) .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)}
+html[data-look^="glass-"] .lounge:not([data-look^="glass-"]) .icon-btn{background:none;border:1px solid transparent;box-shadow:none;color:var(--muted)}
+html[data-look^="glass-"] .lounge:not([data-look^="glass-"]) .btn:not(.ghost):not(.danger){background:var(--gold);color:var(--on-gold);border:0;box-shadow:none}
+
+
+
+/* Appearance preview tiles and the device-level effects switch. */
+.look-glass-dark{background:linear-gradient(145deg,#263d5b,#101a2b 62%,#e3b75f);color:#f5f8ff}
+.look-glass-light{background:linear-gradient(145deg,#ffffff,#dce8f7 62%,#80530e);color:#1c2a40}
+.look-glass-dark i{background:linear-gradient(90deg,rgba(255,255,255,.85),#e3b75f)}
+.look-glass-light i{background:linear-gradient(90deg,#ffffff,#80530e)}
+.look-effects{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer}
+.look-effects input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
+.look-effects span{display:block;min-width:0}.look-effects strong{display:block;color:var(--text);font-size:.92rem}.look-effects small{display:block;line-height:1.4;margin-top:2px}
+
+/* WCAG-friendly solid fallbacks and user/device accessibility overrides. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html[data-look^="glass-"] header,html[data-look^="glass-"] dialog,html[data-look^="glass-"] #toast,html[data-look^="glass-"] .umenu-pop,html[data-look^="glass-"] .rtool,html[data-look^="glass-"] .composer,html[data-look^="glass-"] .msg-head,html[data-look^="glass-"] .comment-compose,html[data-look^="glass-"] .comment-tools,
+ .lounge[data-look^="glass-"] .lg-head,.lounge[data-look^="glass-"] .lg-composer,.lounge[data-look^="glass-"] .lg-roster,.lounge[data-look^="glass-"] .lg-picker,.lounge[data-look^="glass-"] .lg-suggest,.lounge[data-look^="glass-"] .lg-settings{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--panel);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+}
+html[data-reduce-effects="true"][data-look^="glass-"] body::before,html[data-reduce-effects="true"] .lounge[data-look^="glass-"]::before{animation:none!important;opacity:.35}
+html[data-reduce-effects="true"][data-look^="glass-"] header,html[data-reduce-effects="true"][data-look^="glass-"] dialog,html[data-reduce-effects="true"][data-look^="glass-"] #toast,html[data-reduce-effects="true"][data-look^="glass-"] .umenu-pop,html[data-reduce-effects="true"][data-look^="glass-"] .rtool,html[data-reduce-effects="true"][data-look^="glass-"] .composer,html[data-reduce-effects="true"][data-look^="glass-"] .msg-head,html[data-reduce-effects="true"][data-look^="glass-"] .comment-compose,html[data-reduce-effects="true"][data-look^="glass-"] .comment-tools,html[data-reduce-effects="true"] .lounge[data-look^="glass-"] .lg-head,html[data-reduce-effects="true"] .lounge[data-look^="glass-"] .lg-composer,html[data-reduce-effects="true"] .lounge[data-look^="glass-"] .lg-roster,html[data-reduce-effects="true"] .lounge[data-look^="glass-"] .lg-picker,html[data-reduce-effects="true"] .lounge[data-look^="glass-"] .lg-suggest,html[data-reduce-effects="true"] .lounge[data-look^="glass-"] .lg-settings{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 10px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.18)
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ html[data-look^="glass-"] header,html[data-look^="glass-"] dialog,html[data-look^="glass-"] #toast,html[data-look^="glass-"] .umenu-pop,html[data-look^="glass-"] .rtool,html[data-look^="glass-"] .composer,html[data-look^="glass-"] .msg-head,html[data-look^="glass-"] .comment-compose,html[data-look^="glass-"] .comment-tools,.lounge[data-look^="glass-"] .lg-head,.lounge[data-look^="glass-"] .lg-composer,.lounge[data-look^="glass-"] .lg-roster,.lounge[data-look^="glass-"] .lg-picker,.lounge[data-look^="glass-"] .lg-suggest,.lounge[data-look^="glass-"] .lg-settings{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--panel);border:1px solid var(--line);box-shadow:none}
+ html[data-look^="glass-"] .btn.ghost,html[data-look^="glass-"] .icon-btn,html[data-look^="glass-"] .tab,html[data-look^="glass-"] .category-chip,.lounge[data-look^="glass-"] .lg-pill,.lounge[data-look^="glass-"] .lg-sw{background:var(--panel);border:1px solid var(--line);box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){html[data-look^="glass-"] body::before,.lounge[data-look^="glass-"]::before{animation:none!important}}
+@media(max-width:700px){
+ html[data-look^="glass-"] .rtool{padding:7px 9px;gap:7px;border-radius:14px}
+ html[data-look^="glass-"] .rctl{gap:4px}
+ html[data-look^="glass-"] .rctl button{min-width:32px;padding:0 7px}
+}
+@media(max-width:390px){
+ html[data-look^="glass-"] header .bar{gap:7px}
+ html[data-look^="glass-"] header nav{gap:0;min-width:0}
+ html[data-look^="glass-"] header nav a{padding:6px 7px;font-size:.82rem}
+ html[data-look^="glass-"] .rtool{gap:5px}
+ html[data-look^="glass-"] .rctl button{min-width:29px;padding:0 5px;font-size:.78rem}
+}
+
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
@@ -885,7 +1038,7 @@ header .icon-btn:active{transform:scale(.82);transition-duration:.07s}
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <span class="app-version" title="Mythologer version">v4.2</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <span class="app-version" title="Mythologer version">v5.0</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
@@ -1715,7 +1868,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.match
 const LG_VIBES=[['Reading myths','📖'],['Debating','⚖️'],['Lurking','👀'],['Caffeinated','☕'],['Brewing a theory','🧪'],['Night owl','🦉'],['Writing','✍️'],['Chilling','🌙']];
 const LG_REACT=['👍','❤️','😂','🔥','🤔','👏','😮','📚'];
 const LG_EMOJI=['😀','😂','🤔','💡','🔥','👏','❤️','👍','🙏','📚','🧠','🏛️','✨','😮','🐉','⚡','🌙','🗿','🪄','🍷'];
-const LG_THEMES=[['auto','Same as app'],['ink','Deep Ink'],['slate','Soft Slate'],['parchment','Warm Parchment'],['paper','Crisp Paper']];
+const LG_THEMES=[['auto','Same as app'],['ink','Deep Ink'],['slate','Soft Slate'],['parchment','Warm Parchment'],['paper','Crisp Paper'],['glass-dark','Glass Dark'],['glass-light','Glass Light']];
 const LG_PROMPT_GROUPS = {"mythology": ["Which myth did you first fall in love with, and why?", "Which god or goddess would make the worst flatmate?", "Which mythological hero made the most questionable choices?", "If you could ask Athena one question, what would it be?", "Which underworld journey tells us the most about its culture?", "Which creation myth has the most striking image?", "Was Prometheus a hero, a thief, or both?", "Which trickster deserves their own modern series?", "Which mythological creature is most misunderstood?", "What does the flood myth motif reveal about human fears?", "Which ancient deity would thrive in the modern world?", "Which myth has the most interesting version across cultures?", "Would you rather meet a sphinx, a phoenix, or a dragon?", "Which divine rivalry feels most human?", "What myth deserves a retelling from the villain's point of view?", "Which legendary object would you most want to study?", "Do myths explain nature, society, or human behaviour best?", "Which mythological family has the most dramatic history?"], "folklore": ["What local legend from your home deserves a wider audience?", "Which folklore creature would you least want to meet at night?", "Why do so many cultures tell stories about hidden people?", "Which fairy tale becomes darker when read closely?", "What is the strangest protective superstition you have heard?", "Which folklore warning might have had a practical purpose?", "Do you prefer stories about clever humans or supernatural beings?", "Which regional ghost story has stayed with you?", "What makes a place feel haunted in folklore?", "Which folk hero would make a brilliant community leader?", "What story did adults tell children to keep them safe?", "Which animal has the richest folklore around it?", "Why do trickster figures appear in so many traditions?", "Which legend changes most between generations?", "What folklore tradition should be documented before it disappears?", "Would you follow a will-o'-the-wisp or turn back?", "Which tale has the best unexpected ending?", "What everyday custom might have an older folkloric origin?"], "history": ["Which ancient city would you visit if time travel were possible?", "What historical misconception should finally disappear?", "Which ancient invention changed daily life the most?", "Which historical figure is harder to judge than people admit?", "What lost library or archive would you most want to recover?", "Which empire is most misunderstood by popular history?", "What ordinary person's story from the past deserves telling?", "Which historical turning point hinged on pure chance?", "What can ruins tell us that written records cannot?", "Which ancient trade route would you most like to travel?", "What historical mystery is actually a question of missing evidence?", "Which forgotten civilisation deserves more attention?", "What ancient technology is most impressive in context?", "Which historical source do you wish had survived?", "Would you rather explore ancient Alexandria or Great Zimbabwe?", "What is the most surprising fact you learned about daily life in antiquity?", "Which ruler had the most unusual path to power?", "How should historians handle legends embedded in chronicles?"], "mysteries": ["What unexplained historical question deserves careful research?", "Which ancient mystery is most likely to have an ordinary explanation?", "What evidence would change your mind about a famous mystery?", "Which archaeological discovery raised more questions than answers?", "What is the difference between an intriguing mystery and a good theory?", "Which vanished settlement would you most like to investigate?", "What lost text would transform our understanding of the past?", "Which mystery gets exaggerated most often online?", "How can we investigate unusual claims without dismissing them?", "What is the most compelling unsolved question about an ancient monument?", "Which map or artefact has the most fascinating disputed story?", "When does a gap in the evidence become an argument from silence?", "What would you ask the builders of an ancient megalith?", "Which mystery has a surprisingly strong paper trail?", "What discovery could rewrite a small but important part of history?", "Which supposed mystery is really a misunderstanding of context?", "What makes an archaeological anomaly worth following up?", "Would you rather solve a vanished language or a vanished city?"], "light fun": ["Which mythological creature would you adopt as a pet?", "If your life had a mythological narrator, who would it be?", "What ancient food would you try first?", "Which god would you ask to fix your internet connection?", "Choose your team: centaurs, mermaids, or griffins.", "What would your personal ancient Greek epithet be?", "Which historical era has the best outfits?", "If you opened a museum, what odd object would be the centrepiece?", "What mythical creature would be best at office work?", "Which ancient city would have the best street food?", "Would you rather own a phoenix or a tiny dragon?", "What would you name a ship sailing to the edge of the world?", "Which folklore character would be funniest in a group chat?", "What ancient invention would you bring to a picnic?", "If a god granted one harmless power, what would you choose?", "Which legendary feast would you most like to attend?", "What would your museum gift shop sell?", "Invent a myth explaining why cats ignore humans."], "debate starters": ["Are myths primarily entertainment, teaching tools, or cultural memory?", "Can a myth remain meaningful when its original context is lost?", "Should modern retellings change troubling parts of old stories?", "Is oral tradition less reliable than written history, or simply different?", "Can archaeology ever prove a story true?", "Do legendary heroes need flaws to remain interesting?", "Is it better to preserve a tradition unchanged or let it evolve?", "When does speculation become misinformation?", "Should museums display sacred objects from other cultures?", "Are monsters more revealing about societies than heroes are?", "Can a historical source be useful even when it is biased?", "Does a mystery lose its value when it is solved?", "Should historical fiction prioritise accuracy or emotional truth?", "Are creation myths explanations, metaphors, or both?", "Can two conflicting traditions both preserve valid memories?", "Is the unknown more powerful than a satisfying answer?", "Who owns a story: its origin community or everyone who retells it?", "Should we judge ancient actions by modern moral standards?"]};
 
 const LG_PROMPT_LABELS={mythology:'Mythology',folklore:'Folklore',history:'History',mysteries:'Mysteries','light fun':'Light fun','debate starters':'Debate starters'};
@@ -1930,14 +2083,16 @@ async function lgRotate(){if(!confirm('Create a new invite link? The old link wi
 async function lgLeave(){if(!confirm('Leave The Lounge? You can come back later with an invite link, once an administrator approves.'))return;try{await api('/lounge/leave',{method:'POST',body:{}});toast('You left The Lounge');location.hash='#community'}catch(e){toast(e.message)}}
 
 /* ---------- appearance: app-wide reading theme + the Lounge's own look (v4.2) ---------- */
-const LOOKS=[['ink','Deep Ink','Dark and high-contrast. The original look.'],['slate','Soft Slate','Dimmed blue-grey, easy on the eyes at night.'],['parchment','Warm Parchment','Sepia paper tones, calm for long reading.'],['paper','Crisp Paper','Bright and clean, best in daylight.']];
-const LOOK_BG={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9'};
+const LOOKS=[['ink','Deep Ink','Dark and high-contrast. The original look.'],['slate','Soft Slate','Dimmed blue-grey, easy on the eyes at night.'],['parchment','Warm Parchment','Sepia paper tones, calm for long reading.'],['paper','Crisp Paper','Bright and clean, best in daylight.'],['glass-dark','Liquid Glass Dark','Luminous dark glass with warm gold accents.'],['glass-light','Liquid Glass Light','Airy glass with a soft daylight tint.']];
+const LOOK_BG={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9','glass-dark':'#0a101b','glass-light':'#eaf0f8'};
 const lookValid=(v,lounge)=>(lounge&&v==='auto')||LOOKS.some(l=>l[0]===v);
 let lookBusy=0;
-let APPEAR=(()=>{let a={};try{a=JSON.parse(localStorage.getItem('mth_look')||'{}')}catch(e){}return{app:lookValid(a.app)?a.app:'ink',lounge:lookValid(a.lounge,true)?a.lounge:'auto'}})();
+function glassLowPowerDefault(){try{const cores=Number(navigator.hardwareConcurrency)||0,mem=Number(navigator.deviceMemory)||0,data=window.matchMedia&&matchMedia('(prefers-reduced-data: reduce)').matches;return (cores>0&&cores<=4)||(mem>0&&mem<=4)||!!data}catch(e){return false}}
+let APPEAR=(()=>{let a={};try{a=JSON.parse(localStorage.getItem('mth_look')||'{}')}catch(e){}return{app:lookValid(a.app)?a.app:'ink',lounge:lookValid(a.lounge,true)?a.lounge:'auto',reduceEffects:typeof a.reduceEffects==='boolean'?a.reduceEffects:glassLowPowerDefault()}})();
 const lookResolve=v=>lookValid(v)?v:APPEAR.app;
 function applyLook(){
   document.documentElement.dataset.look=APPEAR.app;
+  document.documentElement.dataset.reduceEffects=APPEAR.reduceEffects?'true':'false';
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=LOOK_BG[APPEAR.app];
   try{localStorage.setItem('mth_look',JSON.stringify(APPEAR))}catch(e){}
   const el=$('#lounge');if(el)el.dataset.look=lookResolve(APPEAR.lounge);
@@ -1962,7 +2117,9 @@ function renderLook(){
   b.innerHTML=`<p class="muted">${user?'Saved to your account, so it follows you to every device.':'Saved on this device. Log in to keep it on every device.'}</p>
   <h3>Reading theme</h3><div class="look-grid" role="radiogroup" aria-label="Reading theme">${LOOKS.map(l=>lookCard('app',l[0],l[1],l[2],APPEAR.app===l[0])).join('')}</div>
   <h3>The Lounge</h3><p class="muted">Give the chat its own look, or let it follow the rest of the app.</p>
-  <div class="look-grid" role="radiogroup" aria-label="Lounge theme">${lookCard('lounge','auto','Same as the app','Follows your reading theme.',APPEAR.lounge==='auto')}${LOOKS.map(l=>lookCard('lounge',l[0],l[1],l[2],APPEAR.lounge===l[0])).join('')}</div>`}
+  <div class="look-grid" role="radiogroup" aria-label="Lounge theme">${lookCard('lounge','auto','Same as the app','Follows your reading theme.',APPEAR.lounge==='auto')}${LOOKS.map(l=>lookCard('lounge',l[0],l[1],l[2],APPEAR.lounge===l[0])).join('')}</div>
+  <h3>Accessibility and effects</h3><label class="look-effects"><input type="checkbox" id="reduceEffects" ${APPEAR.reduceEffects?'checked':''} onchange="setReduceEffects(this.checked)"><span><strong>Reduce effects</strong><small>Turn off glass blur and ambient movement to save battery and make controls feel calmer.</small></span></label>`}
+function setReduceEffects(on){APPEAR.reduceEffects=!!on;applyLook()}
 function openLook(){closeUserMenu();renderLook();if(!$('#lookd').open)$('#lookd').showModal()}
 
 /* ---------- optional private email password recovery ---------- */
