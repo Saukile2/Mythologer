@@ -3,19 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://raw.githubusercontent.com https://*.githubusercontent.com https:; connect-src 'self' https://mythologer-backend.onrender.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
 <title>Mythologer — Ancient stories, tested against the evidence</title>
 <meta name="description" content="Investigations into myths, folklore and ancient mysteries: what the sources say, where the speculation starts, and a community to debate it.">
 <meta name="theme-color" content="#0b0a0d">
-<script>
-try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9'},k=m[a.app]?a.app:'ink';document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
+<script>(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9'},k=m[a.app]?a.app:'ink';document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-/* ===== Themes (v4.2): every look defines the COMPLETE token set. The same blocks style the whole app (<html data-look>)
+/* ===== Themes (v4.1): every look defines the COMPLETE token set. The same blocks style the whole app (<html data-look>)
    and the Lounge on its own (.lounge[data-look]), so a dark Lounge on a light app (or the reverse) can never inherit the wrong text colour. ===== */
 :root,html[data-look=ink],.lounge[data-look=ink]{color-scheme:dark;--bg:#0b0a0d;--panel:#141217;--panel2:#1a171d;--line:#2b2730;--line-soft:rgba(43,39,48,.55);--text:#ece8ee;--muted:#a8a1b0;--gold:#d9a84e;--gold-rgb:217,168,78;--on-gold:#16110a;--strong:#ffffff;--input:#0f0d12;--raise:#1d1921;--hover:#2a2430;--sunk:#100e13;--soft:#17141b;--selected:#211b27;--bubble:#221d27;--tint:rgba(255,255,255,.05);--glow:#2b1a24;--hdr:rgba(11,10,13,.93);--bad:#e57a8a;--bad-line:#5a2a35;--bad-bg:#3a1820;--ok:#8fd0a2;--note:#d9d3df;--skel1:#1c1820;--skel2:#26212b;--toast:#241f2a;--toast-fg:#ffffff;--mention:#f0c46a;--live:#59d17f;--nick-s:70%;--nick-l:72%;--tag-l:78%;--chip-bg-l:14%;--chip-fg-l:82%;--chip-br-l:35%;--teaser:#1e1620;--c-theory:#c4a8de;--c-debate:#e0a97c;--c-question:#8fc3de}
 html[data-look=slate],.lounge[data-look=slate]{color-scheme:dark;--bg:#1b222c;--panel:#222b37;--panel2:#1e2631;--line:#364253;--line-soft:rgba(54,66,83,.55);--text:#dde3ea;--muted:#9fabba;--gold:#e0b861;--gold-rgb:224,184,97;--on-gold:#16110a;--strong:#ffffff;--input:#19202a;--raise:#2b3644;--hover:#354253;--sunk:#1a212a;--soft:#26303d;--selected:#2c3846;--bubble:#2c3745;--tint:rgba(255,255,255,.06);--glow:rgba(70,92,120,.38);--hdr:rgba(27,34,44,.93);--bad:#f08a99;--bad-line:#6a3340;--bad-bg:#3a2028;--ok:#8fd0a2;--note:#dfe6ee;--skel1:#26303d;--skel2:#2f3a49;--toast:#2b3644;--toast-fg:#ffffff;--mention:#f0cd7a;--live:#59d17f;--nick-s:62%;--nick-l:74%;--tag-l:78%;--chip-bg-l:16%;--chip-fg-l:82%;--chip-br-l:38%;--teaser:#2a3646;--c-theory:#c9b3e6;--c-debate:#e8b88a;--c-question:#9fcbe6}
@@ -371,7 +369,7 @@ nav a{padding:6px 10px}
 .refbox p{margin:0}
 .refline{margin:.2em 0;font-size:.85rem;color:var(--muted)}
 
-/* ===== v4.2: breathing room in the normal (browser) view; the installed-app rules below still win ===== */
+/* ===== v4.1: breathing room in the normal (browser) view; the installed-app rules below still win ===== */
 .bar{padding-left:20px;padding-right:20px}
 @media(max-width:560px){
   .wrap,.bar{padding-left:18px;padding-right:18px}
@@ -532,30 +530,6 @@ dialog.look-dlg{width:min(760px,94vw)}
 .rec-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.rec-ok{color:var(--ok)}
 .rec-card{max-width:520px;margin:0 auto}
 @media(max-width:560px){.lg-head .lbl{display:none}.lg-head .btn.sm{padding:6px 11px}.lg-prompt button.link{display:none}.lg-feed{padding:8px 6px}}
-
-/* v4.2 Lounge compact controls and expiry notes */
-.lg-settings{position:absolute;top:54px;right:12px;z-index:25;max-width:min(520px,calc(100% - 24px));border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px var(--line);background:var(--panel);padding:12px}
-.lg-settings[hidden],.lg-prompt[hidden]{display:none}
-.lg-prompt{flex-wrap:wrap;min-height:42px}
-.lg-prompt select{width:auto;max-width:125px;padding:5px 7px;font-size:.78rem;background:var(--input);color:var(--text)}
-.lg-prompt span{flex:1 1 150px;white-space:normal;max-height:2.8em;overflow:auto}
-.lg-prompt button.link{display:inline-block}
-.lg-picture-note{display:block;padding:2px 10px 6px}
-.lg-expired{display:inline-block;margin:4px 0;padding:3px 9px;border:1px dashed var(--line);border-radius:7px;background:var(--sunk);color:var(--muted);font-size:.78rem}
-.lg-unverified{margin:14px 0;padding:12px 14px;border:1px solid var(--bad-line);border-radius:10px;background:var(--bad-bg);color:var(--text);font-size:.9rem}
-.lg-unverified button{margin-left:8px}
-@media(max-width:560px){
-  .lg-head{gap:5px;padding:8px 7px}
-  .lg-head .btn.sm{padding:6px 8px;min-width:34px}
-  .lg-head .lbl{display:none}
-  .lg-title h1{font-size:.92rem;letter-spacing:.08em}
-  .lg-prompt{gap:6px;padding:6px 8px}
-  .lg-prompt select{max-width:92px}
-  .lg-prompt span{font-size:.92rem}
-  .lg-prompt button.link{font-size:.75rem}
-  .lg-settings{top:48px;right:6px}
-}
-
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
@@ -566,14 +540,22 @@ dialog.look-dlg{width:min(760px,94vw)}
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <span class="app-version" title="Mythologer version">v4.2</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <span class="app-version" title="Mythologer version">v4.1</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
   <label for="au">Username</label><input id="au" required minlength="3" maxlength="24" autocomplete="username">
-  <label for="ap">Password (10+ characters)</label><input id="ap" type="password" required minlength="1" autocomplete="current-password">
-  <div id="registerFields" hidden><label for="aregemail">Private account / recovery email (optional)</label><input id="aregemail" type="email" maxlength="254" placeholder="you@example.com"><small class="muted">If email recovery is enabled, we’ll send a verification link after sign-up.</small><label for="aregdisplay">Display name</label><input id="aregdisplay" maxlength="60" placeholder="How your name appears to readers"><label for="aregbio">Short bio (optional)</label><textarea id="aregbio" rows="3" maxlength="400" placeholder="Tell readers what you write about."></textarea>
-  <p class="form-hint">You can add public contact details and social links later from Edit profile.</p>
+  <label for="ap">Password (8+ characters)</label><input id="ap" type="password" required minlength="8" autocomplete="current-password">
+  <div id="registerFields" hidden><label for="aregemail">Private account email (optional)</label><input id="aregemail" type="email" maxlength="254" placeholder="you@example.com"><label for="aregdisplay">Display name</label><input id="aregdisplay" maxlength="60" placeholder="How your name appears to readers"><label for="aregbio">Short bio (optional)</label><textarea id="aregbio" rows="3" maxlength="400" placeholder="Tell readers what you write about."></textarea>
+  <p class="form-hint">Contact and social links are optional. Add only what you want readers to see.</p>
+  <label for="aregwhatsapp">WhatsApp number (with country code)</label><input id="aregwhatsapp" type="tel" maxlength="24" placeholder="e.g. 265991234567">
+  <label for="areginstagram">Instagram URL</label><input id="areginstagram" type="url" maxlength="300" placeholder="https://instagram.com/yourname">
+  <label for="aregfacebook">Facebook URL</label><input id="aregfacebook" type="url" maxlength="300" placeholder="https://facebook.com/yourname">
+  <label for="aregx">X / Twitter URL</label><input id="aregx" type="url" maxlength="300" placeholder="https://x.com/yourname">
+  <label for="aregtiktok">TikTok URL</label><input id="aregtiktok" type="url" maxlength="300" placeholder="https://tiktok.com/@yourname">
+  <label for="aregyoutube">YouTube URL</label><input id="aregyoutube" type="url" maxlength="300" placeholder="https://youtube.com/@yourname">
+  <label for="areglinkedin">LinkedIn URL</label><input id="areglinkedin" type="url" maxlength="300" placeholder="https://linkedin.com/in/yourname">
+  <label for="aregwebsite">Website / blog URL</label><input id="aregwebsite" type="url" maxlength="300" placeholder="https://example.com">
   </div>
   <p class="err" id="ae" role="alert"></p>
   <p><button class="btn" id="as"></button> <button type="button" class="btn ghost" onclick="authd.close()">Cancel</button></p>
@@ -669,7 +651,7 @@ dialog.look-dlg{width:min(760px,94vw)}
 <dialog id="pwd"><form onsubmit="return doChangePassword(event)">
   <h2 style="margin-top:0">Change password</h2>
   <label for="pwc">Current password</label><input id="pwc" type="password" required autocomplete="current-password">
-  <label for="pwn">New password (10+ characters)</label><input id="pwn" type="password" required minlength="10" maxlength="100" autocomplete="new-password">
+  <label for="pwn">New password (8+ characters)</label><input id="pwn" type="password" required minlength="8" maxlength="100" autocomplete="new-password">
   <p class="err" id="pwe" role="alert"></p>
   <p><button class="btn">Change password</button> <button type="button" class="btn ghost" onclick="$('#pwd').close()">Cancel</button></p>
 </form></dialog>
@@ -677,8 +659,8 @@ dialog.look-dlg{width:min(760px,94vw)}
   <h2 style="margin-top:0">Edit profile</h2>
   <label for="pfdn">Display name</label><input id="pfdn" maxlength="60">
   <label for="pfbio">Short bio</label><textarea id="pfbio" rows="3" maxlength="400"></textarea>
-  <label for="pfem">Private account / recovery email (never shown publicly)</label><input id="pfem" type="email" maxlength="254">
-  <h3 style="margin:1.4em 0 0">Contact me</h3><p class="form-hint">Optional public details shown on your profile. This public contact email is separate from your private account/recovery email, which is never displayed.</p>
+  <label for="pfem">Private account email (never shown publicly)</label><input id="pfem" type="email" maxlength="254">
+  <h3 style="margin:1.4em 0 0">Public contact &amp; links</h3><p class="form-hint">Only fill in what you want readers to see.</p>
   <label for="pfce">Public contact email</label><input id="pfce" type="email" maxlength="254">
   <label for="pfwa">WhatsApp number (with country code)</label><input id="pfwa" type="tel" maxlength="24">
   <label for="pfcu">Website or contact page (https://)</label><input id="pfcu" type="url" maxlength="500">
@@ -696,7 +678,6 @@ dialog.look-dlg{width:min(760px,94vw)}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function formatMentions(text){
@@ -1139,16 +1120,7 @@ async function editContentComment(id){const node=$(`#content-comment-${id} .comm
 async function deleteContentComment(id,type,target){if(!confirm('Delete this comment and its replies?'))return;try{await api('/content-comments/'+id,{method:'DELETE'});loadContentDiscussion(type,target,type==='chapter'?'chapterComments':'articleComments')}catch(e){toast(e.message)}}
 
 function profileContactHtml(u){let links=[];if(u.whatsapp_number){const digits=String(u.whatsapp_number).replace(/\D/g,'');if(digits)links.push(`<a href="https://wa.me/${digits}" target="_blank" rel="noopener"><span>🟢</span> WhatsApp</a>`)}if(u.contact_email)links.push(`<a href="mailto:${esc(u.contact_email)}">✉️ Email</a>`);if(u.contact_url)links.push(`<a href="${esc(u.contact_url)}" target="_blank" rel="noopener">🌐 Website</a>`);let socials={};try{socials=typeof u.social_links==='string'?JSON.parse(u.social_links||'{}'):(u.social_links||{})}catch(e){}const defs=[['instagram','📸','Instagram'],['facebook','📘','Facebook'],['x','𝕏','X'],['tiktok','🎵','TikTok'],['youtube','▶️','YouTube'],['linkedin','💼','LinkedIn'],['website','🌍','Website']];for(const [k,ic,label] of defs){const url=socials[k];if(url&&/^https:\/\//i.test(url))links.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${ic} ${label}</a>`)}return links.length?`<div class="social-links" aria-label="Contact and social links">${links.join('')}</div>`:''}
-async function profile(id){app.innerHTML='<p class="muted">Loading member profile…</p>';try{const d=await api('/users/'+id+'/profile'),u=d.user,own=user&&user.id===u.id;app.innerHTML=`<div class="read"><a href="#community">← Back</a><div class="profile-hero">${avatarHtml(u.avatar_url,u.display_name||u.username)}<div><h1>${esc(u.display_name||u.username)}</h1><p class="muted">@${esc(u.username)} · Member since ${new Date(u.created_at).toLocaleDateString()}</p>${profileContactHtml(u)}${!own?`<button class="btn" onclick="startMessage(${u.id})">Message</button>`:''}${own?`<button class="btn ghost" onclick="editProfile(${u.id})">Edit profile</button> <button class="btn ghost" onclick="$('#avatarUpload').click()">Change avatar</button> <button class="btn ghost" onclick="changePassword()">Change password</button> <button class="btn ghost" onclick="recoveryOpen()">Recovery email</button><input type="file" id="avatarUpload" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadAvatar(this)">`:''}</div></div><p>${esc(u.bio||'')}</p><div class="tabs profile-tabs"><button class="tab on" onclick="profileTab(this,'books')">Books (${d.books.length})</button><button class="tab" onclick="profileTab(this,'articles')">Articles (${(d.articles||[]).length})</button><button class="tab" onclick="profileTab(this,'posts')">Community (${d.posts.length})</button><button class="tab" onclick="profileTab(this,'comments')">Comments (${d.comments.length+d.content_comments.length})</button>${own?"<button class='tab' onclick=\"profileTab(this,'saved')\">Saved</button>":''}</div><div id="profileContent">${profileContent(d,'books')}</div></div>`;window.currentProfile=d;if(own)profileRecoveryNotice()}catch(e){app.innerHTML=nf()}}
-
-async function profileRecoveryNotice(){
-  const anchor=$('.profile-tabs');if(!anchor||!user)return;
-  try{const d=await api('/me/recovery');if(!d.available||d.verified||!d.has_unverified_email)return;
-    anchor.insertAdjacentHTML('beforebegin',`<div class="lg-unverified" role="status"><b>Email not verified yet.</b> Password reset will not work until you verify this address. <button class="link" type="button" onclick="resendRecoveryVerification(this)">Resend verification email</button></div>`)
-  }catch(e){}
-}
-async function resendRecoveryVerification(btn){if(btn)btn.disabled=true;try{const r=await api('/me/recovery/resend',{method:'POST',body:{}});toast(r.message||'Check your inbox for a confirmation link.')}catch(e){toast(e.message)}finally{if(btn)btn.disabled=false}}
-
+async function profile(id){app.innerHTML='<p class="muted">Loading member profile…</p>';try{const d=await api('/users/'+id+'/profile'),u=d.user,own=user&&user.id===u.id;app.innerHTML=`<div class="read"><a href="#community">← Back</a><div class="profile-hero">${avatarHtml(u.avatar_url,u.display_name||u.username)}<div><h1>${esc(u.display_name||u.username)}</h1><p class="muted">@${esc(u.username)} · Member since ${new Date(u.created_at).toLocaleDateString()}</p>${profileContactHtml(u)}${!own?`<button class="btn" onclick="startMessage(${u.id})">Message</button>`:''}${own?`<button class="btn ghost" onclick="editProfile(${u.id})">Edit profile</button> <button class="btn ghost" onclick="$('#avatarUpload').click()">Change avatar</button> <button class="btn ghost" onclick="changePassword()">Change password</button> <button class="btn ghost" onclick="recoveryOpen()">Recovery email</button><input type="file" id="avatarUpload" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadAvatar(this)">`:''}</div></div><p>${esc(u.bio||'')}</p><div class="tabs profile-tabs"><button class="tab on" onclick="profileTab(this,'books')">Books (${d.books.length})</button><button class="tab" onclick="profileTab(this,'articles')">Articles (${(d.articles||[]).length})</button><button class="tab" onclick="profileTab(this,'posts')">Community (${d.posts.length})</button><button class="tab" onclick="profileTab(this,'comments')">Comments (${d.comments.length+d.content_comments.length})</button>${own?"<button class='tab' onclick=\"profileTab(this,'saved')\">Saved</button>":''}</div><div id="profileContent">${profileContent(d,'books')}</div></div>`;window.currentProfile=d}catch(e){app.innerHTML=nf()}}
 function profileContent(d,tab){if(tab==='books')return d.books.length?d.books.map(b=>`<div class="profile-item"><a href="#b/${b.id}"><strong>${esc(b.title)}</strong></a><p class="muted">${esc(b.category_name||b.tag)} · by ${esc(b.author_name)}</p></div>`).join(''):'<p class="muted">No published books yet.</p>';if(tab==='articles')return (d.articles||[]).length?d.articles.map(a=>`<div class="profile-item"><a href="#a/${a.replaces||'db-'+a.id}"><strong>${esc(a.title)}</strong></a><p class="muted">${esc(a.section||'Article')} · ${ago(a.created_at)}</p></div>`).join(''):'<p class="muted">No published articles yet.</p>';if(tab==='posts')return d.posts.length?d.posts.map(p=>`<div class="profile-item"><a href="#p/${p.id}"><strong>${esc(p.title)}</strong></a><small> · ${ago(p.created_at)}</small></div>`).join(''):'<p class="muted">No community posts yet.</p>';if(tab==='comments')return [...d.comments.map(c=>({...c,kind:'post'})),...d.content_comments.map(c=>({...c,kind:c.target_type}))].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(c=>{const href=c.kind==='post'?'#p/'+c.post_id:c.kind==='chapter'?'#c/'+c.target_id:'#a/db-'+c.target_id;const label=c.target_title||`${c.kind} #${c.target_id||c.post_id}`;return `<div class="profile-item"><p>${inlineFormat(c.content||'').slice(0,220)}</p><small>Commented on: <a href="${href}">${esc(label)}</a> · ${ago(c.created_at)}</small></div>`}).join('')||'<p class="muted">No comments yet.</p>';if(tab==='saved')return '<p class="muted">Saved books and articles are available in your reading list.</p>';return ''}
 function profileTab(btn,tab){$$('.profile-tabs .tab').forEach(x=>x.classList.toggle('on',x===btn));$('#profileContent').innerHTML=profileContent(window.currentProfile,tab);if(tab==='saved')loadSavedItems()}
 async function loadSavedItems(){const box=$('#profileContent');try{const rows=await api('/me/bookmarks');
@@ -1166,7 +1138,7 @@ async function saveProfile(e){e.preventDefault();const socials={};SOC.forEach(([
   try{await api('/users/me/profile',{method:'PUT',body:{email:$('#pfem').value.trim(),display_name:$('#pfdn').value.trim(),bio:$('#pfbio').value.trim(),contact_email:$('#pfce').value.trim(),contact_url:$('#pfcu').value.trim(),whatsapp_number:$('#pfwa').value.trim(),social_links:socials,avatar_url:editingProfile.avatar}});
     $('#profd').close();try{user=await api('/auth/me');nav()}catch(x){}toast('Profile updated');profile(editingProfile.id)}catch(x){$('#pfe').textContent=x.message}return false}
 function changePassword(){$('#pwe').textContent='';$('#pwc').value='';$('#pwn').value='';$('#pwd').showModal()}
-async function doChangePassword(e){e.preventDefault();try{await api('/auth/change-password',{method:'POST',body:{current_password:$('#pwc').value,new_password:$('#pwn').value}});$('#pwd').close();logout();toast('Password changed. Please log in again; other sessions have been signed out.')}catch(x){$('#pwe').textContent=x.message}return false}
+async function doChangePassword(e){e.preventDefault();try{await api('/auth/change-password',{method:'POST',body:{current_password:$('#pwc').value,new_password:$('#pwn').value}});$('#pwd').close();toast('Password changed')}catch(x){$('#pwe').textContent=x.message}return false}
 async function uploadAvatar(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const d=await api('/users/'+user.id+'/profile'),image=await compressPhoto(file,110,500),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'avatar'}});await api('/users/me/profile',{method:'PUT',body:{email:d.user.email||'',display_name:d.user.display_name||'',bio:d.user.bio||'',contact_email:d.user.contact_email||'',contact_url:d.user.contact_url||'',whatsapp_number:d.user.whatsapp_number||'',social_links:d.user.social_links||{},avatar_url:r.url}});toast('Profile image updated');profile(user.id)}catch(e){toast(e.message)}}
 async function refreshUnread(){if(!user)return;try{const [n,m]=await Promise.all([api('/me/notifications/unread-count'),api('/me/messages/unread-count')]);const b=$('#notifybadge'),mb=$('#messagebadge'),total=(m.count||0)+(m.requests||0);if(b){b.textContent=n.count>99?'99+':n.count;b.hidden=!n.count}if(mb){mb.textContent=total>99?'99+':total;mb.hidden=!total}const dot=$('#umdot');if(dot)dot.hidden=!total;}catch(e){}}
 const noticeLink=n=>{const go=(h,t)=>` <button class="link" onclick="$('#notifyd').close();location.hash='${h}'">${t}</button>`;if((n.type==='direct_message'||n.type==='message_request_accepted')&&n.target_id)return go('#chat/'+Number(n.target_id),'Open conversation');if(n.type==='message_request')return go('#inbox/requests','Review request');if(n.type==='book_review'&&n.target_id)return go('#b/'+Number(n.target_id),'See review');if(/^lounge_/.test(n.type))return go('#community/lounge','Open the Lounge');return ''};
@@ -1386,16 +1358,6 @@ const LG_VIBES=[['Reading myths','📖'],['Debating','⚖️'],['Lurking','👀'
 const LG_REACT=['👍','❤️','😂','🔥','🤔','👏','😮','📚'];
 const LG_EMOJI=['😀','😂','🤔','💡','🔥','👏','❤️','👍','🙏','📚','🧠','🏛️','✨','😮','🐉','⚡','🌙','🗿','🪄','🍷'];
 const LG_THEMES=[['auto','Same as app'],['ink','Deep Ink'],['slate','Soft Slate'],['parchment','Warm Parchment'],['paper','Crisp Paper']];
-const LG_PROMPT_GROUPS = {"mythology": ["Which myth did you first fall in love with, and why?", "Which god or goddess would make the worst flatmate?", "Which mythological hero made the most questionable choices?", "If you could ask Athena one question, what would it be?", "Which underworld journey tells us the most about its culture?", "Which creation myth has the most striking image?", "Was Prometheus a hero, a thief, or both?", "Which trickster deserves their own modern series?", "Which mythological creature is most misunderstood?", "What does the flood myth motif reveal about human fears?", "Which ancient deity would thrive in the modern world?", "Which myth has the most interesting version across cultures?", "Would you rather meet a sphinx, a phoenix, or a dragon?", "Which divine rivalry feels most human?", "What myth deserves a retelling from the villain's point of view?", "Which legendary object would you most want to study?", "Do myths explain nature, society, or human behaviour best?", "Which mythological family has the most dramatic history?"], "folklore": ["What local legend from your home deserves a wider audience?", "Which folklore creature would you least want to meet at night?", "Why do so many cultures tell stories about hidden people?", "Which fairy tale becomes darker when read closely?", "What is the strangest protective superstition you have heard?", "Which folklore warning might have had a practical purpose?", "Do you prefer stories about clever humans or supernatural beings?", "Which regional ghost story has stayed with you?", "What makes a place feel haunted in folklore?", "Which folk hero would make a brilliant community leader?", "What story did adults tell children to keep them safe?", "Which animal has the richest folklore around it?", "Why do trickster figures appear in so many traditions?", "Which legend changes most between generations?", "What folklore tradition should be documented before it disappears?", "Would you follow a will-o'-the-wisp or turn back?", "Which tale has the best unexpected ending?", "What everyday custom might have an older folkloric origin?"], "history": ["Which ancient city would you visit if time travel were possible?", "What historical misconception should finally disappear?", "Which ancient invention changed daily life the most?", "Which historical figure is harder to judge than people admit?", "What lost library or archive would you most want to recover?", "Which empire is most misunderstood by popular history?", "What ordinary person's story from the past deserves telling?", "Which historical turning point hinged on pure chance?", "What can ruins tell us that written records cannot?", "Which ancient trade route would you most like to travel?", "What historical mystery is actually a question of missing evidence?", "Which forgotten civilisation deserves more attention?", "What ancient technology is most impressive in context?", "Which historical source do you wish had survived?", "Would you rather explore ancient Alexandria or Great Zimbabwe?", "What is the most surprising fact you learned about daily life in antiquity?", "Which ruler had the most unusual path to power?", "How should historians handle legends embedded in chronicles?"], "mysteries": ["What unexplained historical question deserves careful research?", "Which ancient mystery is most likely to have an ordinary explanation?", "What evidence would change your mind about a famous mystery?", "Which archaeological discovery raised more questions than answers?", "What is the difference between an intriguing mystery and a good theory?", "Which vanished settlement would you most like to investigate?", "What lost text would transform our understanding of the past?", "Which mystery gets exaggerated most often online?", "How can we investigate unusual claims without dismissing them?", "What is the most compelling unsolved question about an ancient monument?", "Which map or artefact has the most fascinating disputed story?", "When does a gap in the evidence become an argument from silence?", "What would you ask the builders of an ancient megalith?", "Which mystery has a surprisingly strong paper trail?", "What discovery could rewrite a small but important part of history?", "Which supposed mystery is really a misunderstanding of context?", "What makes an archaeological anomaly worth following up?", "Would you rather solve a vanished language or a vanished city?"], "light fun": ["Which mythological creature would you adopt as a pet?", "If your life had a mythological narrator, who would it be?", "What ancient food would you try first?", "Which god would you ask to fix your internet connection?", "Choose your team: centaurs, mermaids, or griffins.", "What would your personal ancient Greek epithet be?", "Which historical era has the best outfits?", "If you opened a museum, what odd object would be the centrepiece?", "What mythical creature would be best at office work?", "Which ancient city would have the best street food?", "Would you rather own a phoenix or a tiny dragon?", "What would you name a ship sailing to the edge of the world?", "Which folklore character would be funniest in a group chat?", "What ancient invention would you bring to a picnic?", "If a god granted one harmless power, what would you choose?", "Which legendary feast would you most like to attend?", "What would your museum gift shop sell?", "Invent a myth explaining why cats ignore humans."], "debate starters": ["Are myths primarily entertainment, teaching tools, or cultural memory?", "Can a myth remain meaningful when its original context is lost?", "Should modern retellings change troubling parts of old stories?", "Is oral tradition less reliable than written history, or simply different?", "Can archaeology ever prove a story true?", "Do legendary heroes need flaws to remain interesting?", "Is it better to preserve a tradition unchanged or let it evolve?", "When does speculation become misinformation?", "Should museums display sacred objects from other cultures?", "Are monsters more revealing about societies than heroes are?", "Can a historical source be useful even when it is biased?", "Does a mystery lose its value when it is solved?", "Should historical fiction prioritise accuracy or emotional truth?", "Are creation myths explanations, metaphors, or both?", "Can two conflicting traditions both preserve valid memories?", "Is the unknown more powerful than a satisfying answer?", "Who owns a story: its origin community or everyone who retells it?", "Should we judge ancient actions by modern moral standards?"]};
-
-const LG_PROMPT_LABELS={mythology:'Mythology',folklore:'Folklore',history:'History',mysteries:'Mysteries','light fun':'Light fun','debate starters':'Debate starters'};
-const lgPromptBags={};
-function lgShuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function lgNextPrompt(group){const list=LG_PROMPT_GROUPS[group]||LG_PROMPT_GROUPS.mythology;if(!lgPromptBags[group]||!lgPromptBags[group].length)lgPromptBags[group]=lgShuffle(list);return lgPromptBags[group].pop()}
-function lgChoosePromptGroup(group){if(!LG||!LG_PROMPT_GROUPS[group])return;LG.promptGroup=group;LG.prompt=lgNextPrompt(group);LG.promptLocal=true;const p=$('#lgPrompt');if(p)p.textContent='🕯️ '+LG.prompt}
-function lgAnotherPrompt(){if(!LG)return;LG.prompt=lgNextPrompt(LG.promptGroup||'mythology');LG.promptLocal=true;const p=$('#lgPrompt');if(p)p.textContent='🕯️ '+LG.prompt}
-async function lgSharePrompt(){if(!LG||!LG.prompt)return;await lgSend('/prompt '+LG.prompt)}
-
 const LG_CMDS=[['/roll','Roll dice: /roll 2d6'],['/wave','Wave at someone: /wave @name'],['/me','Act it out: /me sips tea'],['/shrug','¯\\_(ツ)_/¯'],['/vibe','Set your status: /vibe Debating'],['/prompt','Share the room icebreaker']];
 let LG=null;
 const lgIcon=v=>{const f=LG_VIBES.find(x=>x[0]===v);return f?f[1]:'💭'};
@@ -1440,11 +1402,11 @@ async function loungePage(){
   if(my!==navSeq||!/^#community\/lounge/.test(location.hash))return;
   if(!st.is_member){app.innerHTML=emptyBox('🔒','The Lounge is invite-only',st.pending?'Your request to join is waiting for an administrator.':'Ask a member for an invite link, or ask an administrator to add you.','<p><a class="btn ghost" href="#community">Back to Community</a></p>');return}
   if(st.theme&&!lookBusy&&lookValid(st.theme,true)&&st.theme!==APPEAR.lounge){APPEAR.lounge=st.theme;applyLook()}
-  LG={msgs:[],members:[],reqs:[],vibe:'',reply:null,img:null,sig:null,open:false,sending:false,force:true,sugg:null,tick:0,showPrompt:st.show_prompt!==false,promptOpen:!!st.prompt_open,settingsOpen:!!st.settings_open,promptGroup:'mythology',prompt:'',prefBusy:0};
+  LG={msgs:[],members:[],reqs:[],vibe:'',reply:null,img:null,sig:null,open:false,sending:false,force:true,sugg:null,tick:0,showPrompt:st.show_prompt!==false,prompt:'',prefBusy:0};
   app.innerHTML=`<div class="lounge" id="lounge" data-look="${lookResolve(APPEAR.lounge)}">
-    <header class="lg-head"><a class="icon-btn" href="#community" aria-label="Back to Community">←</a><div class="lg-title"><h1>The Lounge</h1><small class="muted" id="lgLive"></small></div><button class="btn ghost sm" id="lgPromptBtn" onclick="lgTogglePromptBar()" title="Open icebreaker" aria-label="Open icebreaker" aria-expanded="false">🎲<span class="lbl"> Prompt</span></button><button class="btn ghost sm" id="lgSetBtn" onclick="lgToggleSettings()" title="Reading theme settings" aria-label="Reading theme settings" aria-expanded="false">🎨<span class="lbl"> Theme</span></button><button class="btn ghost sm" onclick="lgCopyInvite()" title="Copy an invite link" aria-label="Copy invite link">🔗<span class="lbl"> Invite</span></button><button class="btn ghost sm" id="lgRosterBtn" onclick="lgToggleRoster()" aria-label="Member roster" aria-expanded="false">👥<span class="lbl"> Roster</span> <span class="badge" id="lgReqBadge" hidden></span></button></header>
-    <div class="lg-prompt" id="lgPromptBar" hidden><label class="sr-only" for="lgPromptGroup">Icebreaker theme</label><select id="lgPromptGroup" aria-label="Icebreaker theme" onchange="lgChoosePromptGroup(this.value)">${Object.keys(LG_PROMPT_GROUPS).map(k=>`<option value="${esc(k)}">${esc(LG_PROMPT_LABELS[k])}</option>`).join('')}</select><span id="lgPrompt"></span><button class="link" type="button" onclick="lgAnotherPrompt()" title="Choose another question">Another</button><button class="link" type="button" onclick="lgSharePrompt()">Share</button><button class="icon-btn lg-x" type="button" onclick="lgTogglePrompt(false)" aria-label="Dismiss icebreaker" title="Hide the icebreaker">✕</button></div>
-     <div class="lg-settings" id="lgSettings" hidden><span class="lg-set-l">Lounge look</span><div class="lg-swatches" role="group" aria-label="Lounge reading theme">${LG_THEMES.map(([k,n])=>`<button type="button" class="lg-sw" data-t="${k}" aria-pressed="false" onclick="lgSetTheme('${k}')"><span class="sw sw-${k}"></span>${n}</button>`).join('')}</div><label class="lg-set-chk"><input type="checkbox" id="lgPromptChk" onchange="lgTogglePrompt(this.checked)"> Show icebreaker</label></div>
+    <header class="lg-head"><a class="icon-btn" href="#community" aria-label="Back to Community">←</a><div class="lg-title"><h1>The Lounge</h1><small class="muted" id="lgLive"></small></div><button class="btn ghost sm" id="lgSetBtn" onclick="lgToggleSettings()" title="Reading theme and icebreaker" aria-label="Reading theme and icebreaker" aria-expanded="false">🎨<span class="lbl"> Theme</span></button><button class="btn ghost sm" onclick="lgCopyInvite()" title="Copy an invite link" aria-label="Copy invite link">🔗<span class="lbl"> Invite</span></button><button class="btn ghost sm" onclick="lgToggleRoster()" aria-label="Member roster">👥<span class="lbl"> Roster</span> <span class="badge" id="lgReqBadge" hidden></span></button></header>
+    <div class="lg-prompt" id="lgPromptBar" hidden><span id="lgPrompt"></span><button class="link" onclick="lgSend('/prompt')">Share it</button><button class="icon-btn lg-x" type="button" onclick="lgTogglePrompt(false)" aria-label="Dismiss icebreaker" title="Hide the icebreaker (turn it back on from 🎨 Theme)">✕</button></div>
+    <div class="lg-settings" id="lgSettings" hidden><span class="lg-set-l">Lounge look</span><div class="lg-swatches" role="group" aria-label="Lounge reading theme">${LG_THEMES.map(([k,n])=>`<button type="button" class="lg-sw" data-t="${k}" aria-pressed="false" onclick="lgSetTheme('${k}')"><span class="sw sw-${k}"></span>${n}</button>`).join('')}</div><label class="lg-set-chk"><input type="checkbox" id="lgPromptChk" onchange="lgTogglePrompt(this.checked)"> Show icebreaker</label></div>
     <div class="lg-body"><div class="lg-feed" id="lgFeed" aria-live="polite">${skel(3)}</div><aside class="lg-roster" id="lgRoster" aria-label="Member roster"></aside></div>
     <div class="lg-composer" id="lgComposer">
       <div class="lg-suggest" id="lgSuggest" hidden></div>
@@ -1452,7 +1414,7 @@ async function loungePage(){
       <div class="lg-tray" id="lgVibes" hidden>${LG_VIBES.map(([v,i])=>`<button type="button" data-v="${esc(v)}" onclick="lgSetVibe('${esc(v)}')">${i} ${esc(v)}</button>`).join('')}<button type="button" onclick="lgSetVibe('')">✕ Clear</button></div>
       <div class="lg-tray emo" id="lgEmoji" hidden>${LG_EMOJI.map(e=>`<button type="button" onclick="addEmoji('lgInput','${e}')">${e}</button>`).join('')}</div>
       <div class="composer-row"><button class="icon-btn" type="button" onclick="lgToggle('lgEmoji')" aria-label="Emoji" title="Emoji">😊</button><button class="icon-btn" type="button" onclick="$('#lgFile').click()" aria-label="Share a picture" title="Share a picture">📎</button><input type="file" id="lgFile" accept="image/jpeg,image/png,image/webp" hidden onchange="lgPickImage(this)"><textarea id="lgInput" rows="1" maxlength="500" placeholder="Message the room…" title="Type @ to mention someone or / for commands" aria-label="Message"></textarea><button class="btn send-btn" onclick="lgSend()" aria-label="Send">➤</button></div>
-      <div class="lg-foot"><button class="link" id="lgVibeBtn" onclick="lgToggle('lgVibes')"></button><small class="muted" id="lgCount"></small></div><small class="muted lg-picture-note" id="lgQuota">10 pictures per 24 hours · pictures disappear after 3 days.</small>
+      <div class="lg-foot"><button class="link" id="lgVibeBtn" onclick="lgToggle('lgVibes')"></button><small class="muted" id="lgCount"></small></div>
     </div>
     <div class="lg-picker" id="lgPicker" hidden>${LG_REACT.map(e=>`<button type="button" onclick="lgReactPick('${e}')">${e}</button>`).join('')}</div></div>`;
   const t=$('#lgInput'),coarse=matchMedia('(pointer:coarse)').matches;
@@ -1466,12 +1428,12 @@ async function loungePage(){
       if(e.key==='Escape'){lgHideSuggest();return}}
     if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!coarse){e.preventDefault();lgSend()}};
   t.onclick=t.onkeyup=e=>{if(e.key&&/^(Arrow(Left|Right)|Home|End)$/.test(e.key))lgSuggest()};
-  const onDoc=e=>{const p=$('#lgPicker');if(p&&!p.hidden&&!e.target.closest('#lgPicker,[data-pick]'))p.hidden=true;if(!e.target.closest('#lgSuggest,#lgInput'))lgHideSuggest();if(LG&&LG.settingsOpen&&!e.target.closest('#lgSettings,#lgSetBtn'))lgToggleSettings(false)};
-  const onVis=()=>{if(!document.hidden)lgPoll()};const onKey=e=>{if(e.key==='Escape'&&LG&&LG.settingsOpen)lgToggleSettings(false)};
-  document.addEventListener('click',onDoc);document.addEventListener('visibilitychange',onVis);document.addEventListener('keydown',onKey);
+  const onDoc=e=>{const p=$('#lgPicker');if(p&&!p.hidden&&!e.target.closest('#lgPicker,[data-pick]'))p.hidden=true;if(!e.target.closest('#lgSuggest,#lgInput'))lgHideSuggest()};
+  const onVis=()=>{if(!document.hidden)lgPoll()};
+  document.addEventListener('click',onDoc);document.addEventListener('visibilitychange',onVis);
   const timer=setInterval(()=>{if(!document.hidden)lgPoll()},5000);
   pageOff=()=>{clearInterval(timer);document.removeEventListener('click',onDoc);document.removeEventListener('visibilitychange',onVis);LG=null};
-  lgRenderVibe();lgRenderRoster();if(!LG.prompt)LG.prompt=lgNextPrompt(LG.promptGroup);lgApplyPrefs();
+  lgRenderVibe();lgRenderRoster();lgApplyPrefs();
   await lgPoll();lgLoadMembers();lgClearNotices();
   if(matchMedia('(pointer:fine)').matches&&$('#lgInput'))$('#lgInput').focus()}
 
@@ -1480,34 +1442,27 @@ async function lgPoll(){
   try{
     const d=await api('/lounge/messages?limit=80');if(LG!==lg)return;
     lg.vibe=d.vibe;
-    if(!lg.prefBusy){if(!lookBusy&&d.theme&&lookValid(d.theme,true)&&d.theme!==APPEAR.lounge){APPEAR.lounge=d.theme;applyLook()}lg.showPrompt=d.show_prompt!==false;lg.promptOpen=!!d.prompt_open;lg.settingsOpen=!!d.settings_open}
-    const sig=d.messages.map(m=>m.id+(m.deleted?'d':'')+(m.image_expired?'x':'')+(m.image_url?'i':'')+m.reactions.map(r=>r.emoji+r.n+(r.mine?'m':'')).join('')).join('|');
+    if(!lg.prefBusy){if(!lookBusy&&d.theme&&lookValid(d.theme,true)&&d.theme!==APPEAR.lounge){APPEAR.lounge=d.theme;applyLook()}lg.showPrompt=d.show_prompt!==false}
+    const sig=d.messages.map(m=>m.id+(m.deleted?'d':'')+m.reactions.map(r=>r.emoji+r.n+(r.mine?'m':'')).join('')).join('|');
     if(sig!==lg.sig){lg.sig=sig;lg.msgs=d.messages;lgRenderFeed()}
     const live=$('#lgLive');if(live)live.innerHTML=`<span class="live-dot${d.active_count?'':' off'}"></span>${d.active_count} here now · ${d.member_count} member${d.member_count===1?'':'s'}`;
-    if(!lg.promptLocal)lg.prompt=d.prompt||'';const pr=$('#lgPrompt');if(pr)pr.textContent='🕯️ '+lg.prompt;
+    lg.prompt=d.prompt||'';const pr=$('#lgPrompt');if(pr)pr.textContent='🕯️ '+lg.prompt;
     lgApplyPrefs();lgRenderVibe();
-     const quota=$('#lgQuota');if(quota)quota.textContent=`${d.pictures_left_today} of 10 pictures left in the last 24 hours · pictures disappear after 3 days.`;
-     if(d.storage&&user.is_admin&&quota)quota.textContent+=` Lounge storage: ${d.storage.images} images · ${(Number(d.storage.bytes||0)/1024/1024).toFixed(1)} MB.`;
     lg.tick++;if(lg.open&&lg.tick%3===0)lgLoadMembers();else if(user.is_admin&&lg.tick%6===0)lgLoadMembers()
   }catch(e){if(LG===lg&&/approved members/i.test(e.message)){toast('You are no longer on the Lounge roster.');route()}}}
 function lgApplyPrefs(){
   if(!LG)return;const el=$('#lounge');if(el)el.dataset.look=lookResolve(APPEAR.lounge);
   $$('.lg-sw').forEach(b=>{const on=b.dataset.t===APPEAR.lounge;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
   const c=$('#lgPromptChk');if(c)c.checked=!!LG.showPrompt;
-  const pb=$('#lgPromptBar');if(pb)pb.hidden=!(LG.showPrompt&&LG.promptOpen&&LG.prompt);
-  const sb=$('#lgSettings'),sbtn=$('#lgSetBtn');if(sb)sb.hidden=!LG.settingsOpen;if(sbtn)sbtn.setAttribute('aria-expanded',LG.settingsOpen?'true':'false');
-  const pbtn=$('#lgPromptBtn');if(pbtn)pbtn.setAttribute('aria-expanded',LG.promptOpen?'true':'false');
-  const group=$('#lgPromptGroup');if(group&&group.value!==(LG.promptGroup||'mythology'))group.value=LG.promptGroup||'mythology';
-}
-function lgToggleSettings(force){if(!LG)return;LG.settingsOpen=force===undefined?!LG.settingsOpen:!!force;lgApplyPrefs();lgSavePrefs({settings_open:LG.settingsOpen},()=>{LG.settingsOpen=!LG.settingsOpen;lgApplyPrefs()})}
-function lgTogglePromptBar(){if(!LG)return;LG.promptOpen=!LG.promptOpen;if(LG.promptOpen&&!LG.prompt)LG.prompt=lgNextPrompt(LG.promptGroup||'mythology');lgApplyPrefs();lgSavePrefs({prompt_open:LG.promptOpen},()=>{LG.promptOpen=!LG.promptOpen;lgApplyPrefs()})}
+  const pb=$('#lgPromptBar');if(pb)pb.hidden=!(LG.showPrompt&&LG.prompt)}
+function lgToggleSettings(){const p=$('#lgSettings'),b=$('#lgSetBtn');if(!p)return;p.hidden=!p.hidden;if(b)b.setAttribute('aria-expanded',p.hidden?'false':'true')}
 async function lgSavePrefs(body,revert){
   if(!LG)return;const lg=LG;lg.prefBusy++;
   try{const r=await api('/lounge/prefs',{method:'PUT',body});if(LG===lg)lg.showPrompt=r.show_prompt}
   catch(e){if(LG===lg)revert();toast(e.message)}
   finally{if(LG===lg)lg.prefBusy--;lgApplyPrefs()}}
-function lgSetTheme(t){setLook('lounge',t);if(LG&&LG.settingsOpen)lgToggleSettings(false)}
-function lgTogglePrompt(on){if(!LG)return;const old=LG.showPrompt;LG.showPrompt=!!on;lgApplyPrefs();if(!on){LG.promptOpen=false;toast('Icebreaker hidden. Turn it back on from 🎨 Theme.');}lgSavePrefs({show_prompt:!!on,prompt_open:on?LG.promptOpen:false},()=>{LG.showPrompt=old})}
+function lgSetTheme(t){setLook('lounge',t)}
+function lgTogglePrompt(on){if(!LG)return;const old=LG.showPrompt;LG.showPrompt=!!on;lgApplyPrefs();if(!on)toast('Icebreaker hidden. Turn it back on from 🎨 Theme.');lgSavePrefs({show_prompt:!!on},()=>{LG.showPrompt=old})}
 async function lgLoadMembers(){
   if(!LG)return;const lg=LG;
   try{const m=await api('/lounge/members');if(LG!==lg)return;lg.members=m;
@@ -1528,7 +1483,7 @@ function lgLine(m,prev){
   if(m.deleted)return `<div class="lg-line del"><span></span><div class="lg-text">This message was removed.</div></div>`;
   const cont=!!prev&&prev.kind==='msg'&&!prev.deleted&&prev.user_id===m.user_id&&(tsParse(m.created_at)-tsParse(prev.created_at))<3*60e3&&!m.reply_to_id;
   const mine=user&&m.user_id===user.id,rx=m.reactions||[];
-  return `<div class="lg-line${cont?' cont':''}${lgMentionsMe(m.body)&&!mine?' hl':''}" id="lgm-${m.id}" title="${cont?time:''}">${cont?'<span></span>':avatarHtml(m.avatar_url,nm)}<div style="min-width:0">${cont?'':`<div class="lg-meta">${lgNick(m)}<small class="muted">${time}</small></div>`}${m.reply_to_id&&m.reply_username?`<div class="lg-quote">↩ ${esc(m.reply_username)}: ${esc((m.reply_body||'(picture)').slice(0,120))}</div>`:''}${m.body?`<div class="lg-text">${lgText(m.body)}</div>`:''}${m.image_url?`<img class="lg-img" src="${esc(m.image_url)}" alt="Shared picture" loading="lazy" onclick="window.open(this.src,'_blank','noopener')">`:m.image_expired?'<div class="lg-expired">🖼️ Picture expired</div>':''}${rx.length?`<div class="lg-react">${rx.map(r=>`<button class="lg-pill${r.mine?' mine':''}" onclick="lgReact(${m.id},'${r.emoji}')">${r.emoji} ${r.n}</button>`).join('')}</div>`:''}</div><div class="lg-acts"><button onclick="lgReply(${m.id})" title="Reply" aria-label="Reply">↩</button><button data-pick="1" onclick="lgPick(${m.id},this)" title="React" aria-label="React">☺＋</button>${mine||user.is_admin?`<button onclick="lgDel(${m.id})" title="Delete" aria-label="Delete">🗑</button>`:''}</div></div>`}
+  return `<div class="lg-line${cont?' cont':''}${lgMentionsMe(m.body)&&!mine?' hl':''}" id="lgm-${m.id}" title="${cont?time:''}">${cont?'<span></span>':avatarHtml(m.avatar_url,nm)}<div style="min-width:0">${cont?'':`<div class="lg-meta">${lgNick(m)}<small class="muted">${time}</small></div>`}${m.reply_to_id&&m.reply_username?`<div class="lg-quote">↩ ${esc(m.reply_username)}: ${esc((m.reply_body||'(picture)').slice(0,120))}</div>`:''}${m.body?`<div class="lg-text">${lgText(m.body)}</div>`:''}${m.image_url?`<img class="lg-img" src="${esc(m.image_url)}" alt="Shared picture" loading="lazy" onclick="window.open(this.src,'_blank','noopener')">`:''}${rx.length?`<div class="lg-react">${rx.map(r=>`<button class="lg-pill${r.mine?' mine':''}" onclick="lgReact(${m.id},'${r.emoji}')">${r.emoji} ${r.n}</button>`).join('')}</div>`:''}</div><div class="lg-acts"><button onclick="lgReply(${m.id})" title="Reply" aria-label="Reply">↩</button><button data-pick="1" onclick="lgPick(${m.id},this)" title="React" aria-label="React">☺＋</button>${mine||user.is_admin?`<button onclick="lgDel(${m.id})" title="Delete" aria-label="Delete">🗑</button>`:''}</div></div>`}
 function lgRenderFeed(){
   const box=$('#lgFeed');if(!box||!LG)return;
   const near=LG.force||box.scrollHeight-box.scrollTop-box.clientHeight<140;
@@ -1560,7 +1515,7 @@ function lgToggle(id){const ids=['lgVibes','lgEmoji'];ids.forEach(x=>{const el=$
 function lgRenderVibe(){if(!LG)return;const b=$('#lgVibeBtn');if(b)b.textContent=LG.vibe?`Vibe: ${lgIcon(LG.vibe)} ${LG.vibe} ▾`:'Set your vibe ▾';$$('#lgVibes button[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===LG.vibe))}
 async function lgSetVibe(v){try{const r=await api('/lounge/vibe',{method:'PUT',body:{vibe:v}});LG.vibe=r.vibe;lgRenderVibe();lgToggle('');lgLoadMembers()}catch(e){toast(e.message)}}
 async function lgPickImage(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f||!LG)return;
-  try{toast('Preparing picture…');const image=await compressPhoto(f,190,1200),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'lounge'}});LG.img=r.url;lgRenderAttach()}catch(e){toast(e.message)}}
+  try{toast('Preparing picture…');const image=await compressPhoto(f,150,1200),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'lounge'}});LG.img=r.url;lgRenderAttach()}catch(e){toast(e.message)}}
 function lgRenderAttach(){const b=$('#lgAttach');if(!b||!LG)return;b.innerHTML=LG.img?`<div class="lg-attach"><img class="inline-image-preview" src="${esc(LG.img)}" alt="Picture to send"> Picture ready <button class="link" onclick="LG.img=null;lgRenderAttach()">remove</button></div>`:''}
 
 /* ---- @mention and /command quick-picks ---- */
@@ -1579,7 +1534,7 @@ function lgHideSuggest(){const box=$('#lgSuggest');if(box)box.hidden=true;if(LG)
 function lgPickSuggest(i){const t=$('#lgInput'),sg=LG&&LG.sugg;if(!t||!sg||!sg.items[i])return;const it=sg.items[i];t.setRangeText(it.text,it.start,it.end,'end');t.focus();autoGrow(t);lgSuggest()}
 
 /* ---- roster drawer ---- */
-function lgToggleRoster(){if(!LG)return;LG.open=!LG.open;$('#lgRoster').classList.toggle('open',LG.open);const b=$('#lgRosterBtn');if(b)b.setAttribute('aria-expanded',LG.open?'true':'false');if(LG.open)lgLoadMembers()}
+function lgToggleRoster(){if(!LG)return;LG.open=!LG.open;$('#lgRoster').classList.toggle('open',LG.open);if(LG.open)lgLoadMembers()}
 function lgRenderRoster(){
   const r=$('#lgRoster');if(!r||!LG)return;const adm=!!user.is_admin;
   r.innerHTML=`<div class="lg-r-head"><b>Members · ${LG.members.length}</b><button class="icon-btn" onclick="lgToggleRoster()" aria-label="Close roster">✕</button></div><div class="lg-r-body">
@@ -1599,7 +1554,7 @@ async function lgCopyInvite(){try{const d=await api('/lounge/invite'),url=lgLink
 async function lgRotate(){if(!confirm('Create a new invite link? The old link will stop working.'))return;try{const d=await api('/lounge/invite/rotate',{method:'POST',body:{}}),url=lgLink(d.token);if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(url).catch(()=>{});toast('New invite link copied')}catch(e){toast(e.message)}}
 async function lgLeave(){if(!confirm('Leave The Lounge? You can come back later with an invite link, once an administrator approves.'))return;try{await api('/lounge/leave',{method:'POST',body:{}});toast('You left The Lounge');location.hash='#community'}catch(e){toast(e.message)}}
 
-/* ---------- appearance: app-wide reading theme + the Lounge's own look (v4.2) ---------- */
+/* ---------- appearance: app-wide reading theme + the Lounge's own look (v4.1) ---------- */
 const LOOKS=[['ink','Deep Ink','Dark and high-contrast. The original look.'],['slate','Soft Slate','Dimmed blue-grey, easy on the eyes at night.'],['parchment','Warm Parchment','Sepia paper tones, calm for long reading.'],['paper','Crisp Paper','Bright and clean, best in daylight.']];
 const LOOK_BG={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9'};
 const lookValid=(v,lounge)=>(lounge&&v==='auto')||LOOKS.some(l=>l[0]===v);
@@ -1676,7 +1631,7 @@ function resetPage(token){
   if(token){RESET_TOKEN=/^[a-f0-9]{64}$/.test(token)?token:'';cleanTokenUrl('reset')}
   const wrap=h=>`<div class="read"><div class="card rec-card">${h}</div></div>`;
   if(!RESET_TOKEN){app.innerHTML=wrap('<h1>Reset link</h1><p>This reset link is missing or has already been used. Request a new one with “Forgot your password?” on the log-in form.</p><p><button class="btn" onclick="openAuth()">Log in</button></p>');return}
-  app.innerHTML=wrap(`<h1>Choose a new password</h1><form onsubmit="return doReset(event)"><label for="rsp">New password (10+ characters)</label><input id="rsp" type="password" required minlength="10" maxlength="100" autocomplete="new-password"><label for="rsp2">Repeat it</label><input id="rsp2" type="password" required minlength="10" maxlength="100" autocomplete="new-password"><p class="err" id="rse" role="alert"></p><p><button class="btn" id="rsb">Save new password</button></p></form>`)}
+  app.innerHTML=wrap(`<h1>Choose a new password</h1><form onsubmit="return doReset(event)"><label for="rsp">New password (8+ characters)</label><input id="rsp" type="password" required minlength="8" maxlength="100" autocomplete="new-password"><label for="rsp2">Repeat it</label><input id="rsp2" type="password" required minlength="8" maxlength="100" autocomplete="new-password"><p class="err" id="rse" role="alert"></p><p><button class="btn" id="rsb">Save new password</button></p></form>`)}
 async function doReset(e){e.preventDefault();const a=$('#rsp').value,b=$('#rsp2').value,err=$('#rse');err.textContent='';
   if(a!==b){err.textContent='The two passwords do not match.';return false}
   $('#rsb').disabled=true;
@@ -1686,10 +1641,10 @@ async function doReset(e){e.preventDefault();const a=$('#rsp').value,b=$('#rsp2'
 /* ---------- auth ---------- */
 function openAuth(m='login'){mode=m;const l=m==='login';$('#at').textContent=l?'Log in':'Create account';$('#as').textContent=l?'Log in':'Sign up';
   $('#aw').textContent=l?'No account? Sign up':'Already registered? Log in';$('#aw').onclick=e=>{e.preventDefault();openAuth(l?'register':'login')};$('#ae').textContent='';
-  $('#ap').autocomplete=l?'current-password':'new-password';$('#ap').minLength=l?1:10;$('#registerFields').hidden=l;if(!$('#authd').open)$('#authd').showModal();checkRecovery()}
+  $('#ap').autocomplete=l?'current-password':'new-password';$('#registerFields').hidden=l;if(!$('#authd').open)$('#authd').showModal();checkRecovery()}
 async function doAuth(e){e.preventDefault();
-  try{const r=await api('/auth/'+mode,{method:'POST',body:{username:$('#au').value.trim(),password:$('#ap').value,email:$('#aregemail')?.value.trim()||'',display_name:$('#aregdisplay').value.trim(),bio:$('#aregbio').value.trim()}});token=r.token;user=r.user;
-    try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();toast(r.verification_sent?'Welcome, '+user.username+' — check your inbox to verify your email.':'Welcome, '+user.username)}catch(x){$('#ae').textContent=x.message}return false}
+  try{const r=await api('/auth/'+mode,{method:'POST',body:{username:$('#au').value.trim(),password:$('#ap').value,email:$('#aregemail')?.value.trim()||'',display_name:$('#aregdisplay').value.trim(),bio:$('#aregbio').value.trim(),whatsapp_number:$('#aregwhatsapp').value.trim(),social_links:{instagram:$('#areginstagram').value.trim(),facebook:$('#aregfacebook').value.trim(),x:$('#aregx').value.trim(),tiktok:$('#aregtiktok').value.trim(),youtube:$('#aregyoutube').value.trim(),linkedin:$('#areglinkedin').value.trim(),website:$('#aregwebsite').value.trim()}}});token=r.token;user=r.user;
+    try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();toast('Welcome, '+user.username)}catch(x){$('#ae').textContent=x.message}return false}
 function logout(silent){token=null;user=null;try{localStorage.removeItem('t')}catch(e){}nav();if(!silent){route();toast('Logged out')}}
 function nav(){
   const nm=user?(user.display_name||user.username):'';
