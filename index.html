@@ -635,6 +635,83 @@ header nav a:hover,header nav a.on{border-color:transparent}
 .empty-card .empty-ico{font-size:2.6rem}.empty-card h3{margin:.3em 0}.empty-card p{margin:.2em auto 1em;max-width:36ch;color:var(--muted)}
 .empty-ico{display:inline-block;animation:bob 3.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.hero2 .aurora,.hero2 .embers i,.cont-chip,.empty-ico,.pg{animation:none}.hero2 .embers{display:none}.rv{opacity:1;transform:none;transition:none}#navInk{transition:none}.hero-book .bcov{transition:none}}
+
+/* ===== v4.4 Lounge, chat, comments and discussions refinement (theme tokens only) ===== */
+.msg-side-head h1,.lg-title h1{font-family:Cinzel,serif;font-weight:700}
+.msg-panel h2,.lg-invite h1{font-size:1.8rem}
+.lg-feed,.msg-scroll,.msg-list,.lg-r-body{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+/* day dividers */
+.msg-day,.lg-day{display:flex;align-items:center;gap:14px;align-self:stretch;background:none;border:0;padding:0;margin:18px 0 8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.msg-day::before,.msg-day::after,.lg-day::before,.lg-day::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}.msg-day::after,.lg-day::after{transform:scaleX(-1)}
+/* ---- Lounge ---- */
+.lounge{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.lg-head{background:linear-gradient(180deg,var(--sunk),var(--panel))}
+.lg-feed{background:radial-gradient(520px 260px at 50% -40px,var(--glow),transparent),radial-gradient(420px 320px at 100% 100%,rgba(var(--gold-rgb),.05),transparent),var(--bg)}
+.lg-prompt{background:linear-gradient(90deg,rgba(var(--gold-rgb),.15),rgba(var(--gold-rgb),.03))}
+.lg-prompt span::before{content:"✦ ";color:var(--gold);font-style:normal}
+.lg-settings{box-shadow:0 18px 40px -12px rgba(0,0,0,.55)}
+.lg-line{padding:6px 10px;border-radius:12px;transition:background .15s}
+.lg-line:not(.cont):not(.del){margin-top:8px}
+.lg-line .avatar{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line)}
+.lg-nick{letter-spacing:.01em}
+.lg-text{font-size:1rem;line-height:1.55;color:var(--text)}
+.lg-sys:not(.lg-clear){display:table;max-width:92%;margin:8px auto;padding:3px 14px;border-radius:99px;background:var(--tint);font-size:.84rem}
+.lg-quote{border-radius:4px 10px 10px 4px;background:linear-gradient(90deg,rgba(var(--gold-rgb),.12),var(--tint))}
+.lg-img{border-radius:14px;box-shadow:0 10px 22px -12px rgba(0,0,0,.65);transition:filter .2s,transform .2s}.lg-img:hover{filter:brightness(1.08);transform:scale(1.015)}
+.lg-expired{border-radius:99px;padding:3px 12px}
+.lg-pill{transition:transform .12s,border-color .15s,background .15s}.lg-pill:hover{transform:translateY(-1px) scale(1.06)}.lg-pill.mine{box-shadow:0 0 0 2px rgba(var(--gold-rgb),.16)}
+.lg-acts{backdrop-filter:blur(6px);box-shadow:0 8px 18px -8px rgba(0,0,0,.55);border-radius:10px}
+.lg-mem{transition:background .15s}.lg-mem:hover{background:var(--tint)}
+.lg-mem .pres:not(.off){animation:presPulse 2.6s ease-out infinite}
+@keyframes presPulse{0%{box-shadow:0 0 0 0 rgba(89,209,127,.55)}70%,100%{box-shadow:0 0 0 7px rgba(89,209,127,0)}}
+.lg-composer{background:linear-gradient(180deg,var(--panel),var(--sunk))}
+.lg-composer .composer-row{align-items:center}
+.lg-roster{box-shadow:-20px 0 34px -20px rgba(0,0,0,.6)}
+.lounge-teaser{position:relative;overflow:hidden;transition:border-color .25s,transform .25s}.lounge-teaser:hover{border-color:rgba(var(--gold-rgb),.6);transform:translateY(-2px)}
+.lounge-teaser::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(var(--gold-rgb),.3),transparent 70%);pointer-events:none;animation:flick 4.5s ease-in-out infinite}
+.lounge-teaser>*{position:relative;z-index:1}
+@keyframes flick{0%,100%{opacity:.7;transform:scale(1)}30%{opacity:1;transform:scale(1.08)}60%{opacity:.8;transform:scale(.97)}}
+/* ---- direct messages ---- */
+.msg-shell{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.msg-main{background:radial-gradient(600px 240px at 50% 0,var(--glow),transparent),var(--bg)}
+.msg-head{background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.msg-item{margin:2px 8px;border-radius:12px;border-bottom:0;transition:background .15s}
+.msg-item.unread .avatar{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.16)}
+.msg-item .badge{box-shadow:0 0 0 3px rgba(var(--gold-rgb),.2)}
+.msg-tab{transition:background .2s,color .2s,border-color .2s}
+.bub{box-shadow:0 1px 2px rgba(0,0,0,.2);font-size:.98rem;line-height:1.5}
+.bub-row.them .bub{border:1px solid var(--line-soft)}
+.bub-row.me .bub{box-shadow:0 6px 14px -8px rgba(var(--gold-rgb),.8)}
+.bub-row.first{margin-top:12px}
+.composer{background:linear-gradient(180deg,var(--panel),var(--sunk))}
+.composer textarea{border-radius:22px;padding:10px 16px;resize:none}
+.composer textarea:focus,.lg-composer textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.18)}
+.send-btn{box-shadow:0 8px 18px -8px rgba(var(--gold-rgb),.9);transition:transform .18s,box-shadow .2s,filter .15s}.send-btn:hover:not(:disabled){transform:scale(1.08) rotate(-8deg)}
+.req-card{border-radius:14px;transition:border-color .2s,transform .2s}.req-card:hover{border-color:rgba(var(--gold-rgb),.5)}
+/* ---- discussions ---- */
+.post{border-radius:14px;transition:box-shadow .25s,border-color .25s,transform .2s}.post:hover{transform:translateY(-2px)}
+.post h3{font-size:1.5rem}.post h3 a{transition:color .15s}.post h3 a:hover{color:var(--gold)}
+.post .vote{align-self:start;background:var(--soft);border-radius:12px;padding:6px 0;border:1px solid var(--line-soft)}
+.post .vote .up{border:0;background:none;font-size:.9rem;transition:color .15s,transform .15s,background .15s;border-radius:8px}.post .vote .up:hover{color:var(--gold);transform:translateY(-2px)}.post .vote .up.on{background:rgba(var(--gold-rgb),.16)}
+.post-detail{padding:34px 36px}.post-detail h1{font-size:clamp(2.3rem,5vw,3.3rem);line-height:1.04;margin:.25em 0 .3em}
+.post-detail .pre{font:1.28rem/1.8 'EB Garamond',Georgia,serif;color:var(--text);margin:1.1em 0 1.3em}
+.post-detail .vote{align-self:auto;background:none;border:0;padding:0;border-top:1px solid var(--line-soft);padding-top:16px;align-items:center}
+.post-detail .vote .up{border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:.92rem}
+.refbox{border-left:3px solid var(--gold);background:rgba(var(--gold-rgb),.07);border-radius:4px 12px 12px 4px;padding:2px 14px;margin:12px 0}
+@media(max-width:560px){.post-detail{padding:22px 18px}}
+/* ---- comments ---- */
+.comment-heading{font:600 1.9rem 'Cormorant Garamond',Georgia,serif;display:flex;align-items:baseline;gap:10px}
+.comment-compose{border-radius:14px;transition:border-color .2s,box-shadow .2s}.comment-compose:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.15)}
+.comment-item{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 10px;border-bottom:0;border-radius:12px;transition:background .2s}
+.comment-item:hover:not(:has(.comment-item:hover)){background:var(--tint)}
+.comment-item .avatar{width:34px;height:34px;font-size:.85rem;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line)}
+.comment-meta{font-size:.8rem}.comment-meta a{font-weight:600;color:var(--strong);text-decoration:none}.comment-meta a:hover{color:var(--gold)}
+.comment-body{font-size:1rem;line-height:1.62;color:var(--text)}
+.comment-actions{gap:4px}.comment-actions button{border-radius:99px;padding:3px 11px;transition:background .15s,color .15s}.comment-actions button:hover{background:rgba(var(--gold-rgb),.12)}
+.comment-children{margin-left:8px;padding-left:16px;border-left:2px solid var(--line-soft);transition:border-color .2s}.comment-children:hover{border-left-color:rgba(var(--gold-rgb),.55)}
+.comment-item:target{animation:cmFlash 2.6s ease-out}@keyframes cmFlash{from{background:rgba(var(--gold-rgb),.25)}}
+.comment-body img{border-radius:12px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+@media(prefers-reduced-motion:reduce){.lg-mem .pres,.lounge-teaser::after,.comment-item:target{animation:none}.post:hover,.lounge-teaser:hover,.lg-pill:hover,.lg-img:hover,.send-btn:hover{transform:none}}
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
