@@ -556,6 +556,85 @@ dialog.look-dlg{width:min(760px,94vw)}
   .lg-settings{top:48px;right:6px}
 }
 
+
+/* ===== v4.3 Writer's Desk redesign (theme-token only, works in all four looks) ===== */
+.desk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.desk-head h1{font:600 clamp(2.3rem,6vw,3.4rem)/1.05 'Cormorant Garamond',Georgia,serif;margin:.1em 0 .15em}
+.desk-head .lede{font:1.2rem/1.55 'EB Garamond',Georgia,serif;color:var(--muted);margin:0;max-width:36em}
+.desk-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.desk-bar input{max-width:320px;border-radius:99px;padding:9px 16px}
+.desk-count{color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-left:auto}
+.desk-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.desk-note{--acc:var(--gold);position:relative;display:flex;flex-direction:column;min-height:200px;padding:20px 20px 14px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:6px 6px 14px 14px;box-shadow:0 12px 26px -18px rgba(0,0,0,.65);transition:transform .22s,box-shadow .22s,border-color .22s;animation:deskIn .45s ease both;animation-delay:calc(var(--i,0)*45ms)}
+.desk-note:hover,.desk-note:focus-within{transform:translateY(-4px) rotate(-.4deg);border-color:var(--acc);box-shadow:0 20px 34px -16px rgba(0,0,0,.7),0 0 0 1px rgba(var(--gold-rgb),.12)}
+.desk-note:nth-child(4n+1){--acc:var(--gold)}.desk-note:nth-child(4n+2){--acc:var(--c-theory)}.desk-note:nth-child(4n+3){--acc:var(--c-question)}.desk-note:nth-child(4n+4){--acc:var(--c-debate)}
+.desk-title{background:none;border:0;padding:0;margin:0 0 .45em;text-align:left;cursor:pointer;color:var(--strong);font:600 1.5rem/1.15 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}
+.desk-title::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.desk-title:focus-visible{outline:none}.desk-note:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.desk-excerpt{margin:0;color:var(--note);font:1.08rem/1.6 'EB Garamond',Georgia,serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.desk-excerpt.none{font-style:italic;color:var(--muted)}
+.desk-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:.8rem}
+.desk-foot span{border-top:1px dashed var(--line);padding-top:10px;flex:1}
+.desk-del{position:relative;z-index:2;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;font-size:1rem;margin-top:8px}
+.desk-del:hover,.desk-del:focus-visible{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-line)}
+@media(hover:hover){.desk-del{opacity:0}.desk-note:hover .desk-del,.desk-del:focus-visible{opacity:1}}
+.desk-empty{max-width:520px;margin:30px auto;padding:48px 24px;border-style:dashed}
+.desk-empty .empty-ico{font-size:3rem}.desk-empty h3{font:600 1.7rem 'Cormorant Garamond',Georgia,serif}
+@keyframes deskIn{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.desk-note{animation:none;transition:none}.desk-note:hover,.desk-note:focus-within{transform:none}}
+/* note editor */
+#deskd{padding:26px 28px}
+#deskd .desk-t{font:600 1.7rem/1.2 'Cormorant Garamond',Georgia,serif;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:6px 0;margin-bottom:6px}
+#deskd .desk-t:focus{outline:none;border-color:var(--gold)}
+#deskd .desk-b{font:1.2rem/1.75 'EB Garamond',Georgia,serif;min-height:46vh;resize:vertical;background:var(--input);border-radius:10px;padding:16px 18px}
+#deskd .desk-meta{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:.8rem;color:var(--muted)}
+
+/* ===== v4.3 visual refresh: typography, hero, nav ink, reveals, progress, tabs, empty states ===== */
+main h1,main h2,dialog h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.005em}
+main h1{font-size:clamp(2.4rem,6vw,3.7rem);line-height:1.05}main h2{font-size:2rem;line-height:1.15}
+main h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.4rem;line-height:1.2}
+dialog h2{font-size:1.7rem}
+.home-h{display:flex;align-items:center;gap:16px}.home-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+/* hero */
+.hero2{position:relative;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:60px 48px;margin-bottom:8px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--panel),var(--panel2))}
+.hero2 .aurora{position:absolute;inset:-40%;filter:blur(24px);background:radial-gradient(40% 40% at 30% 40%,rgba(var(--gold-rgb),.24),transparent 70%),radial-gradient(35% 35% at 78% 28%,hsla(275,60%,58%,.2),transparent 70%),radial-gradient(40% 40% at 60% 82%,hsla(200,60%,50%,.15),transparent 70%);animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(6%,4%) rotate(14deg) scale(1.08)}}
+.hero2 .embers{position:absolute;inset:0;pointer-events:none}
+.hero2 .embers i{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(var(--gold-rgb),.85);box-shadow:0 0 12px 2px rgba(var(--gold-rgb),.5);opacity:0;animation:ember var(--d) linear var(--w) infinite}
+@keyframes ember{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(calc(var(--s)*3),-460px);opacity:0}}
+.hero2-copy{position:relative;z-index:1;max-width:620px}
+.hero2 h1{font-size:clamp(2.7rem,6.4vw,4.4rem);line-height:1.02;margin:.15em 0 .3em}.hero2 h1 em{color:var(--gold);font-style:italic}
+.hero2 .lead{font:1.3rem/1.6 'EB Garamond',Georgia,serif;color:var(--note)}
+.hero-cta{margin:1.4em 0 0}.hero-cta .btn{padding:12px 22px}
+.cont-chip{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 16px;border:1px solid rgba(var(--gold-rgb),.55);border-radius:99px;background:rgba(var(--gold-rgb),.08);color:var(--text);text-decoration:none;font-size:.92rem;animation:chip 3s ease-in-out infinite}
+.cont-chip:hover{background:rgba(var(--gold-rgb),.16)}.cont-chip span{color:var(--muted)}
+@keyframes chip{50%{box-shadow:0 0 0 5px rgba(var(--gold-rgb),.1)}}
+.hero-book{position:relative;z-index:1;display:block;width:190px;text-align:center;text-decoration:none;color:inherit}
+.hero-book .bcov{transform:perspective(800px) rotateY(var(--ry,-9deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out}
+.hero-book .hb-label{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.hero-book .hb-t{display:block;margin-top:14px;font:600 1.3rem/1.15 'Cormorant Garamond',Georgia,serif;color:var(--strong)}
+.hero-book .hb-a{display:block;font:italic 1rem 'EB Garamond',Georgia,serif;color:var(--gold)}
+@media(max-width:760px){.hero2{grid-template-columns:1fr;padding:36px 22px}.hero-book{display:none}}
+/* nav ink */
+header nav{position:relative}
+header nav a:hover,header nav a.on{border-color:transparent}
+#navInk{position:absolute;left:0;bottom:0;height:2px;width:0;opacity:0;border-radius:2px;background:var(--gold);box-shadow:0 0 10px rgba(var(--gold-rgb),.7);transition:transform .32s cubic-bezier(.3,.8,.3,1),width .32s,opacity .2s;pointer-events:none}
+/* tabs and chips */
+.tab{transition:background .2s,color .2s,box-shadow .25s,border-color .2s}
+.tab:hover{border-color:var(--gold);color:var(--text)}
+.tab.on{box-shadow:0 0 0 3px rgba(var(--gold-rgb),.18),0 8px 20px -8px rgba(var(--gold-rgb),.75)}
+.category-chip.on{box-shadow:0 8px 20px -10px hsl(var(--cat-hue,38) 70% 55%)}
+.post:hover{box-shadow:-6px 0 22px -12px hsl(var(--cat-hue,38) 70% 52%)}
+/* page transition, reveals, progress bar */
+.pg{animation:pgIn .24s ease-out}@keyframes pgIn{from{opacity:0;transform:translateY(8px)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease var(--rvd,0ms),transform .6s cubic-bezier(.2,.7,.2,1) var(--rvd,0ms)}
+.rv.in{opacity:1;transform:none}
+#rprog{position:fixed;top:0;left:0;width:100%;height:3px;z-index:80;opacity:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--c-theory));box-shadow:0 0 10px rgba(var(--gold-rgb),.6);pointer-events:none;transition:opacity .2s}
+/* empty states */
+.empty-card{text-align:center;padding:44px 22px;border-style:dashed;background:transparent}
+.empty-card .empty-ico{font-size:2.6rem}.empty-card h3{margin:.3em 0}.empty-card p{margin:.2em auto 1em;max-width:36ch;color:var(--muted)}
+.empty-ico{display:inline-block;animation:bob 3.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.hero2 .aurora,.hero2 .embers i,.cont-chip,.empty-ico,.pg{animation:none}.hero2 .embers{display:none}.rv{opacity:1;transform:none;transition:none}#navInk{transition:none}.hero-book .bcov{transition:none}}
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
@@ -686,10 +765,11 @@ dialog.look-dlg{width:min(760px,94vw)}
   <p class="err" id="pfe" role="alert"></p>
   <p><button class="btn">Save profile</button> <button type="button" class="btn ghost" onclick="$('#profd').close()">Cancel</button></p>
 </form></dialog>
-<dialog id="deskd" style="width:min(640px,94vw)"><form onsubmit="return saveDeskNote(event)">
-  <h2 style="margin-top:0">Desk note</h2>
-  <label for="dkt">Title</label><input id="dkt" maxlength="120" placeholder="Untitled thought">
-  <label for="dkb">Note (private, up to 20,000 characters)</label><textarea id="dkb" rows="12" maxlength="20000"></textarea>
+<dialog id="deskd" style="width:min(720px,95vw)"><form onsubmit="return saveDeskNote(event)">
+  <p class="eyebrow" style="margin-bottom:6px">Private · only you can see this</p>
+  <label class="sr" for="dkt">Title</label><input id="dkt" class="desk-t" maxlength="120" placeholder="Untitled thought">
+  <label class="sr" for="dkb">Note</label><textarea id="dkb" class="desk-b" rows="12" maxlength="20000" placeholder="Start anywhere. Fragments are welcome." oninput="deskCount()" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();this.form.requestSubmit()}"></textarea>
+  <div class="desk-meta"><span id="dkc">0 words</span><span>Ctrl/⌘ + Enter to save</span></div>
   <p class="err" id="dke" role="alert"></p>
   <p><button class="btn">Save note</button> <button type="button" class="btn ghost" onclick="$('#deskd').close()">Cancel</button></p>
 </form></dialog>
@@ -759,14 +839,24 @@ const postRow=p=>{const c=catFor(COMMUNITY_CATEGORIES,p.category),h=c?c.hue:38;r
 async function loadCategories(){try{const d=await api('/categories');BOOK_CATEGORIES=d.books||[];COMMUNITY_CATEGORIES=d.community||[];return d}catch(e){return{books:[],community:[]}}}
 function categoryOptions(list,selected){return list.map(c=>`<option value="${c.id}" ${String(selected||'')===String(c.id)?'selected':''}>${esc(c.icon)} ${esc(c.name)}</option>`).join('')}
 
-function home(){return `<section class="hero"><p class="eyebrow">Myth · History · Mystery</p><h1>Ancient stories, tested against the evidence.</h1><p class="lead">Mythologer investigates the legends, symbols and mysteries people argue about: what the sources say, and where the speculation begins.</p><p><a class="btn" href="#archive">Read the archive</a> <a class="btn ghost" href="#community">Join the debate</a></p></section>
-<h2>Featured investigations</h2><div class="grid">${ARTICLES.slice(0,3).map(card).join('')}</div>
+function home(){return `<section class="hero2"><div class="aurora" aria-hidden="true"></div><div class="embers" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--s:${5+i%5*2}px;--d:${9+i%6*2}s;--w:${-i*1.3}s"></i>`).join('')}</div><div class="hero2-copy"><p class="eyebrow">Myth · History · Mystery</p><h1>Ancient stories, <em>tested</em> against the evidence.</h1><p class="lead">Mythologer investigates the legends, symbols and mysteries people argue about: what the sources say, and where the speculation begins.</p><p class="hero-cta"><a class="btn" href="#archive">Read the archive</a> <a class="btn ghost" href="#community">Join the debate</a></p>${contChip()}</div><a class="hero-book" id="heroBook" hidden></a></section>
+<h2 class="home-h">Featured investigations</h2><div class="grid">${ARTICLES.slice(0,3).map(card).join('')}</div>
 <section class="card" style="margin-top:2.2em"><h2 style="margin-top:0">The Writer’s Desk</h2><p class="muted">A private space for fragments, arguments, rough drafts and ideas that are not ready for the world.</p><p><a class="btn" href="#desk">Open your Writer’s Desk</a></p><small>Only you can see what you keep here.</small></section>
-<h2>Fresh from the community</h2><div id="recent" class="list"></div>`}
-async function recent(){try{const l=(await api('/posts')).slice(0,3);$('#recent').innerHTML=l.length?l.map(postRow).join(''):'<div class="card">No posts yet. <a href="#community">Start the first debate.</a></div>'}catch(e){}}
-async function writerDesk(){if(!user){openAuth();return}app.innerHTML=`<div class="head"><div><p class="eyebrow">Private workspace</p><h1>The Writer’s Desk</h1><p class="muted">A private notebook for unfinished thoughts. Nothing here is published.</p></div><button class="btn" onclick="newDeskNote()">+ New note</button></div><div id="deskNotes">Loading your notes…</div>`;try{const rows=await api('/me/desk');$('#deskNotes').innerHTML=rows.length?rows.map(n=>`<article class="card profile-item"><h3>${esc(n.title||'Untitled note')}</h3><p class="pre">${esc((n.body||'').slice(0,500))}${(n.body||'').length>500?'…':''}</p><small class="muted">Updated ${ago(n.updated_at||n.created_at)}</small><p><button class="btn ghost" onclick="editDeskNote(${n.id})">Open / edit</button> <button class="btn danger" onclick="deleteDeskNote(${n.id})">Delete</button></p></article>`).join(''):'<div class="card">Your desk is empty. Save the first fragment before it escapes.</div>'}catch(e){$('#deskNotes').textContent=e.message}}
+<h2 class="home-h">Fresh from the community</h2><div id="recent" class="list"></div>`}
+async function recent(){try{const l=(await api('/posts')).slice(0,3);$('#recent').innerHTML=l.length?l.map(postRow).join(''):emptyCard('🔥','The fire is waiting','No posts yet. Be the one to start the first debate.','<p><a class="btn" href="#community">Start a debate</a></p>')}catch(e){}}
+let deskRows=[];
+const deskWords=t=>(String(t||'').trim().match(/\S+/g)||[]).length;
+function deskCount(){const n=deskWords($('#dkb').value);$('#dkc').textContent=n+(n===1?' word':' words')+' · '+$('#dkb').value.length.toLocaleString()+' / 20,000'}
+function deskCards(list,anim){
+  if(!deskRows.length)return `<div class="card empty desk-empty"><div class="empty-ico" aria-hidden="true">🪶</div><h3>Your desk is clear</h3><p>Fragments, arguments, half-formed theories. Put the first one down before it escapes.</p><button class="btn" onclick="newDeskNote()">Write the first note</button></div>`;
+  if(!list.length)return '<div class="empty small">No notes match that search.</div>';
+  return `<div class="desk-grid">${list.map((n,i)=>{const body=(n.body||'').trim(),w=deskWords(body);return `<article class="desk-note" style="${anim?`--i:${Math.min(i,12)}`:'animation:none'}"><button class="desk-title" onclick="editDeskNote(${n.id})">${esc(n.title||'Untitled note')}</button>${body?`<p class="desk-excerpt">${esc(body.slice(0,420))}</p>`:'<p class="desk-excerpt none">Empty note</p>'}<div class="desk-foot"><span>${ago(n.updated_at||n.created_at)} · ${w} ${w===1?'word':'words'}</span><button class="desk-del" onclick="deleteDeskNote(${n.id})" aria-label="Delete note" title="Delete note">🗑</button></div></article>`}).join('')}</div>`}
+function deskFilter(q){q=q.trim().toLowerCase();const l=q?deskRows.filter(n=>((n.title||'')+' '+(n.body||'')).toLowerCase().includes(q)):deskRows;$('#deskNotes').innerHTML=deskCards(l,false);$('#deskCount').textContent=q?l.length+' of '+deskRows.length:deskRows.length+(deskRows.length===1?' note':' notes')}
+async function writerDesk(){if(!user){openAuth();return}
+  app.innerHTML=`<div class="desk-head"><div><p class="eyebrow">Private workspace</p><h1>The Writer’s Desk</h1><p class="lede">A private notebook for unfinished thoughts. Nothing here is published.</p></div><button class="btn" onclick="newDeskNote()">+ New note</button></div><div class="desk-bar"><label class="sr" for="deskQ">Search your notes</label><input id="deskQ" type="search" placeholder="Search your notes…" oninput="deskFilter(this.value)" autocomplete="off"><span class="desk-count" id="deskCount"></span></div><div id="deskNotes"><div class="desk-grid">${'<div class="desk-note" style="animation:none"><span class="skel" style="width:60%;height:20px"></span><span class="skel short"></span><span class="skel short" style="width:80%"></span></div>'.repeat(3)}</div></div>`;
+  try{deskRows=await api('/me/desk');$('#deskNotes').innerHTML=deskCards(deskRows,true);$('#deskCount').textContent=deskRows.length+(deskRows.length===1?' note':' notes')}catch(e){$('#deskNotes').innerHTML=`<div class="card empty small">${esc(e.message)}</div>`}}
 let deskId=null;
-function openDesk(id,t,b){deskId=id;$('#dkt').value=t||'';$('#dkb').value=b||'';$('#dke').textContent='';$('#deskd').showModal()}
+function openDesk(id,t,b){deskId=id;$('#dkt').value=t||'';$('#dkb').value=b||'';$('#dke').textContent='';deskCount();$('#deskd').showModal();if(matchMedia('(pointer:fine)').matches)(id?$('#dkb'):$('#dkt')).focus()}
 function newDeskNote(){openDesk(null,'','')}
 async function saveDeskNote(e){e.preventDefault();const body={title:$('#dkt').value.trim(),body:$('#dkb').value.trim()};try{await api(deskId?'/me/desk/'+deskId:'/me/desk',{method:deskId?'PUT':'POST',body});$('#deskd').close();toast('Note saved');writerDesk()}catch(x){$('#dke').textContent=x.message}return false}
 async function editDeskNote(id){try{const n=await api('/me/desk/'+id);openDesk(id,n.title,n.body)}catch(e){toast(e.message)}}
@@ -794,7 +884,7 @@ async function community(){
   await loadCategories();
   $('#communityCats').innerHTML=`<button class="category-chip${communityFilter==='all'?' on':''}" style="--cat-hue:38" onclick="setCommunityFilter('all')">All topics</button>`+COMMUNITY_CATEGORIES.map(c=>`<button class="category-chip${communityFilter===c.slug?' on':''}" style="--cat-hue:${c.hue}" onclick="setCommunityFilter('${esc(c.slug)}')">${esc(c.icon)} ${esc(c.name)}</button>`).join('');
   const p=$('#pc');if(p)p.innerHTML=COMMUNITY_CATEGORIES.map(c=>`<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
-  try{posts=await api('/posts?sort='+sort+(communityFilter!=='all'?'&category='+encodeURIComponent(communityFilter):''));const q=$('#q').value.toLowerCase();if(q)posts=posts.filter(x=>(x.title+' '+x.content+' '+x.author).toLowerCase().includes(q));$('#list').innerHTML=posts.length?posts.map(postRow).join(''):'<div class="card">No discussions here yet. Be the first to start one.</div>'}catch(e){$('#list').textContent=e.message}}
+  try{posts=await api('/posts?sort='+sort+(communityFilter!=='all'?'&category='+encodeURIComponent(communityFilter):''));const q=$('#q').value.toLowerCase();if(q)posts=posts.filter(x=>(x.title+' '+x.content+' '+x.author).toLowerCase().includes(q));$('#list').innerHTML=posts.length?posts.map(postRow).join(''):emptyCard('💬','No discussions here yet','Be the first to start one.','<p><button class="btn" onclick="newPost()">Start a discussion</button></p>')}catch(e){$('#list').textContent=e.message}}
 function setSort(k){sort=k;community()}
 function setCommunityFilter(k){communityFilter=k;community()}
 function renderComment(c,children,admin){return `<div class="comment-item" id="comment-${c.id}">${avatarHtml(c.avatar_url,c.author)}<div><div class="comment-meta">${authorLink(c.author_id,c.author)} <span>· ${ago(c.timestamp)}</span>${c.updated_at?'<span>· edited</span>':''}</div><div class="comment-body">${inlineFormat(c.content||'')}${c.image_url?`<img src="${esc(c.image_url)}" alt="Comment attachment" loading="lazy" onclick="window.open('${esc(c.image_url)}','_blank','noopener')">`:''}</div><div class="comment-actions"><button onclick="replyToComment(${c.id})">Reply</button><button onclick="vote('comments',${c.id},this)">▲ ${c.upvotes||0}</button>${user&&user.id===c.author_id?`<button onclick="editComment(${c.id},${c.post_id||0})">Edit</button><button onclick="deleteComment(${c.id},${c.post_id||0})">Delete</button>`:''}${admin?`<button onclick="deleteComment(${c.id},${c.post_id||0})">Moderate</button>`:''}</div>${children?`<div class="comment-children">${children}</div>`:''}</div></div>`}
@@ -831,11 +921,11 @@ const bookCard=b=>`<a class="bshelf" href="#b/${b.id}">${bookCover(b)}<span clas
 const mbGet=id=>{try{return JSON.parse(localStorage.getItem('mb:'+id)||'null')}catch(e){return null}};
 
 async function books(){
-  app.innerHTML=`<div class="head bpad" style="align-items:flex-end"><div class="bk-hero"><p class="eyebrow">The Library</p><h1>Books</h1><p class="lead muted">Free books shared by our members. Open one and read it like a real book.</p></div><button class="btn" onclick="bookForm()">+ Share a free book</button></div><div id="bookCats" class="category-strip"></div><div id="blist">Loading…</div>`;
+  app.innerHTML=`<div class="head bpad" style="align-items:flex-end"><div class="bk-hero"><p class="eyebrow">The Library</p><h1>Books</h1><p class="lead muted">Free books shared by our members. Open one and read it like a real book.</p></div><button class="btn" onclick="bookForm()">+ Share a free book</button></div>${contChip()}<div id="bookCats" class="category-strip"></div><div id="blist">Loading…</div>`;
   await loadCategories();
   $('#bookCats').innerHTML=`<button class="category-chip${bookFilter==='all'?' on':''}" onclick="setBookFilter('all')">All books</button>`+BOOK_CATEGORIES.map(c=>`<button class="category-chip${String(bookFilter)===String(c.id)?' on':''}" style="--cat-hue:${c.hue}" onclick="setBookFilter('${c.id}')">${esc(c.icon)} ${esc(c.name)}</button>`).join('');
   try{const q=$('#q').value.toLowerCase();let l=(await api('/books')).filter(b=>(b.title+' '+b.author_name+' '+(b.description||'')).toLowerCase().includes(q));if(bookFilter!=='all')l=l.filter(b=>String(b.category_id)===String(bookFilter));
-    $('#blist').innerHTML=l.length?`<div class="shelf">${l.map(bookCard).join('')}</div>`:'<p class="muted">No books in this category yet. Be the first to share one.</p>'}catch(e){$('#blist').textContent=e.message}}
+    $('#blist').innerHTML=l.length?`<div class="shelf">${l.map(bookCard).join('')}</div>`:emptyCard('📚','This shelf is empty','No books in this category yet. Be the first to share one.','<p><button class="btn" onclick="bookForm()">Share a free book</button></p>')}catch(e){$('#blist').textContent=e.message}}
 function setBookFilter(id){bookFilter=id;books()}
 
 async function bookPage(id){
@@ -921,7 +1011,7 @@ function rdHtml(c){
 async function chapterPage(id){
   app.innerHTML='<p class="muted">Opening the book…</p>';
   let c;try{c=await api('/chapters/'+id)}catch(e){app.innerHTML=nf();return}
-  curChapter=c;const P=rdPrefs(),ed=canEditBook(c.book);
+  curChapter=c;contSave(c);const P=rdPrefs(),ed=canEditBook(c.book);
   const sw=(t,col)=>`<button class="sw${P.theme===t?' on':''}" data-t="${t}" style="background:${col}" onclick="rdTheme('${t}')" aria-label="${t} theme" title="${t}"></button>`;
   app.innerHTML=`<div class="rd ${P.theme}${P.mode==='scroll'?' scroll':''}" id="rd" style="--fs:${P.fs}px">
     <div class="rtool"><a class="back" href="#b/${c.book.id}">← ${esc(c.book.title)}</a><span class="rpos">Chapter ${c.chapter_number} of ${c.total}</span>
@@ -1154,7 +1244,7 @@ function profileTab(btn,tab){$$('.profile-tabs .tab').forEach(x=>x.classList.tog
 async function loadSavedItems(){const box=$('#profileContent');try{const rows=await api('/me/bookmarks');
   box.innerHTML=rows.map(x=>{const art=x.target_type==='article'?ARTICLES.find(a=>a.id===x.target_id):null,title=x.title||(art&&art.title)||(x.target_type==='book'?'Book (no longer available)':'Article (no longer available)'),gone=!x.title&&!art,
     href=(x.target_type==='book'?'#b/':'#a/')+encodeURIComponent(x.target_id),sub=x.target_type==='book'?'Book'+(x.author_name?' · by '+x.author_name:''):'Article'+(art&&art.section?' · '+art.section:'');
-    return `<div class="profile-item saved-item"><div>${gone?`<strong>${esc(title)}</strong>`:`<a href="${href}"><strong>${esc(title)}</strong></a>`}<p class="muted" style="margin:.1em 0 0">${esc(sub)}</p></div><button class="btn ghost" onclick="removeSaved('${x.target_type}','${esc(x.target_id)}')">Remove</button></div>`}).join('')||'<p class="muted">Your reading list is empty.</p>'}catch(e){toast(e.message)}}
+    return `<div class="profile-item saved-item"><div>${gone?`<strong>${esc(title)}</strong>`:`<a href="${href}"><strong>${esc(title)}</strong></a>`}<p class="muted" style="margin:.1em 0 0">${esc(sub)}</p></div><button class="btn ghost" onclick="removeSaved('${x.target_type}','${esc(x.target_id)}')">Remove</button></div>`}).join('')||emptyCard('🔖','Your reading list is empty','Tap the bookmark on any article or book to keep it here.','<p><a class="btn ghost" href="#archive">Browse the archive</a></p>')}catch(e){toast(e.message)}}
 async function removeSaved(type,id){try{await api(`/me/bookmarks/${type}/${encodeURIComponent(id)}`,{method:'DELETE'});toast('Removed from your reading list');loadSavedItems()}catch(e){toast(e.message)}}
 const SOC=[['instagram','Instagram URL'],['facebook','Facebook URL'],['x','X / Twitter URL'],['tiktok','TikTok URL'],['youtube','YouTube URL'],['linkedin','LinkedIn URL'],['website','Website / blog URL']];
 let editingProfile=null;
@@ -1705,7 +1795,7 @@ addEventListener('hashchange',closeUserMenu);
 /* ---------- router ---------- */
 function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOff){pageOff();pageOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k==='lounge-invite'?'community':k)));
-  if(k==='home'){app.innerHTML=home();recent()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a)initArticleTabs(a)}
+  if(k==='home'){app.innerHTML=home();recent();heroInit()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a)initArticleTabs(a)}
   else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='verify-email')verifyEmailPage(id);else if(k==='reset')resetPage(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else if(k==='desk')writerDesk();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
@@ -1723,6 +1813,31 @@ addEventListener('online',updateNetworkStatus);addEventListener('offline',update
   if(token){try{user=await api('/auth/me')}catch(e){token=null}}
   nav();route();if(user)refreshUnread();setInterval(()=>{if(user)refreshUnread()},30000);
   loadDbArticles().then(n=>{if(n&&/^(#(home|archive|a\/.*))?$/.test(location.hash))route()});
+})();
+</script>
+<script>
+/* v4.3 visual refresh (front end only) */
+function contGet(){try{return JSON.parse(localStorage.getItem('mth_cont')||'null')}catch(e){return null}}
+function contSave(c){try{localStorage.setItem('mth_cont',JSON.stringify({cid:c.id,bt:c.book.title,n:c.chapter_number}))}catch(e){}}
+function contChip(){const c=contGet();return c?`<a class="cont-chip" href="#c/${c.cid}">📖 Continue reading · <b>${esc(c.bt)}</b> <span>Chapter ${c.n}</span></a>`:''}
+function emptyCard(icon,title,text,extra=''){return `<div class="card empty-card"><div class="empty-ico" aria-hidden="true">${icon}</div><h3>${title}</h3><p>${text}</p>${extra}</div>`}
+async function heroInit(){try{const all=await api('/books'),l=all.filter(x=>!['pending','draft','hidden'].includes(x.status));if(!l.length)return;const b=l[new Date().getDate()%l.length],h=$('#heroBook');if(!h)return;h.href='#b/'+b.id;h.innerHTML=`<span class="hb-label">Book of the day</span>${bookCover(b,'lg')}<span class="hb-t">${esc(b.title)}</span><span class="hb-a">by ${esc(b.author_name)}</span>`;h.hidden=false}catch(e){}}
+(function(){
+  const rp=document.createElement('div');rp.id='rprog';document.body.appendChild(rp);
+  function tick(){const el=$('#archiveReader')||document.querySelector('#rd.scroll #rbook');if(!el){rp.style.opacity=0;return}const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.2-r.top)/Math.max(r.height-innerHeight*.6,1)));rp.style.opacity=1;rp.style.transform='scaleX('+p+')'}
+  addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});
+  const n=$('header nav');
+  if(n){const k=document.createElement('span');k.id='navInk';n.appendChild(k);
+    const go=el=>{if(!el){k.style.opacity=0;return}k.style.opacity=1;k.style.width=el.offsetWidth+'px';k.style.transform='translateX('+el.offsetLeft+'px)'},cur=()=>go(n.querySelector('a.on'));
+    n.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)go(a)});n.addEventListener('pointerleave',cur);
+    addEventListener('resize',cur);addEventListener('hashchange',()=>setTimeout(cur,0));setTimeout(cur,80);setTimeout(cur,700);if(document.fonts)document.fonts.ready.then(cur)}
+  addEventListener('hashchange',()=>{app.classList.remove('pg');void app.offsetWidth;app.classList.add('pg');setTimeout(tick,300)});app.classList.add('pg');
+  document.addEventListener('pointermove',e=>{const h=e.target.closest&&e.target.closest('.hero-book');if(!h)return;const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.setProperty('--ry',(x*22)+'deg');h.style.setProperty('--rx',(-y*16)+'deg')});
+  document.addEventListener('pointerout',e=>{const h=e.target.closest&&e.target.closest('.hero-book');if(h){h.style.removeProperty('--ry');h.style.removeProperty('--rx')}});
+  if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('in');setTimeout(()=>t.classList.remove('rv','in'),1300)}),{threshold:.06,rootMargin:'0px 0px -5% 0px'});
+    const SEL=['.grid>*','.shelf>*','.list>*','.stats>*','.bk-top'].map(s=>'#app '+s).join(','),sweep=()=>{q=0;document.querySelectorAll(SEL).forEach(el=>{if(el.dataset.rv||el.closest('.rd,.lounge,dialog'))return;el.dataset.rv=1;const i=[...el.parentNode.children].indexOf(el);el.style.setProperty('--rvd',Math.min(i,7)*70+'ms');el.classList.add('rv');io.observe(el)})};let q=0;
+    new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(sweep)}}).observe(app,{childList:true,subtree:true});sweep()}
 })();
 </script>
 </body>
