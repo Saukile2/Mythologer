@@ -919,7 +919,7 @@ html[data-look^="glass-"] body::before{
  animation:glassDrift 30s ease-in-out infinite alternate;
 }
 @keyframes glassDrift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1.5%,1%,0) scale(1.035)}}
-html[data-look^="glass-"] body>header,html[data-look^="glass-"] body>main,html[data-look^="glass-"] body>footer,html[data-look^="glass-"] #network-status{position:relative;z-index:1}
+html[data-look^="glass-"] body>main,html[data-look^="glass-"] body>footer,html[data-look^="glass-"] #network-status{position:relative;z-index:1}
 html[data-look^="glass-"] header{
  background:var(--glass-bg);background-image:var(--glass-rim);border-bottom:1px solid var(--glass-edge);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));box-shadow:var(--glass-shadow),var(--glass-inset);
@@ -971,7 +971,7 @@ html[data-look^="glass-"] .hero-cta .btn{border-radius:16px;box-shadow:inset 0 1
 /* Independent Lounge look: retain its ambient colour and control materials even when the rest of the app uses another theme. */
 .lounge[data-look^="glass-"]{position:relative;isolation:isolate;background:var(--panel);border-color:var(--glass-edge)}
 .lounge[data-look^="glass-"]::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 8% 2%,rgba(94,150,216,.24),transparent 78%),radial-gradient(55% 42% at 92% 8%,rgba(170,125,203,.18),transparent 78%),radial-gradient(65% 55% at 65% 100%,rgba(var(--gold-rgb),.12),transparent 80%)}
-.lounge[data-look^="glass-"]>.lg-head,.lounge[data-look^="glass-"]>.lg-prompt,.lounge[data-look^="glass-"]>.lg-settings,.lounge[data-look^="glass-"]>.lg-body,.lounge[data-look^="glass-"]>.lg-composer{position:relative;z-index:1}
+.lounge[data-look^="glass-"]>.lg-head,.lounge[data-look^="glass-"]>.lg-prompt,.lounge[data-look^="glass-"]>.lg-body,.lounge[data-look^="glass-"]>.lg-composer{position:relative;z-index:1}
 .lounge[data-look^="glass-"] .lg-head,.lounge[data-look^="glass-"] .lg-composer,.lounge[data-look^="glass-"] .lg-roster,.lounge[data-look^="glass-"] .lg-picker,.lounge[data-look^="glass-"] .lg-settings{background-color:var(--glass-bg);background-image:var(--glass-rim);border-color:var(--glass-edge);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));box-shadow:var(--glass-shadow),var(--glass-inset)}
 .lounge[data-look^="glass-"] .lg-prompt{background:var(--raise);border-color:var(--glass-edge)}
 .lounge[data-look^="glass-"] .lg-suggest{background:var(--raise);border:1px solid var(--glass-edge);box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1028,6 +1028,34 @@ html[data-reduce-effects="true"][data-look^="glass-"] header,html[data-reduce-ef
  html[data-look^="glass-"] .rctl button{min-width:29px;padding:0 5px;font-size:.78rem}
 }
 
+
+/* ===== v5.1 bug fixes: stacking, menus, Lounge panels, mobile header ===== */
+/* Lounge bars never shrink, so nothing inside them can spill onto the chat */
+.lounge>.lg-head,.lounge>.lg-prompt,.lounge>.lg-composer{flex:none}
+.lounge>.lg-body{flex:1 1 0;min-height:0;position:relative;z-index:1}
+/* The Lounge look panel is a true overlay: above the feed, scrolls itself if the screen is short */
+.lounge>.lg-settings,.lounge[data-look^="glass-"]>.lg-settings{position:absolute;z-index:30;top:56px;right:12px;left:auto;flex:none;
+  width:min(520px,calc(100% - 24px));max-height:calc(100% - 68px);overflow:auto;overscroll-behavior:contain;background-color:var(--panel)}
+.lounge>.lg-settings[hidden]{display:none}
+/* Account menu: always fully on-screen and opaque (JS sets left); never see-through to the nav behind it */
+.umenu-pop{position:absolute;right:auto;left:0;z-index:300;width:max-content;min-width:220px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 90px);overflow:auto;background-color:var(--panel)}
+html[data-look^="glass-"] .umenu-pop{background-color:var(--panel);background-image:var(--glass-rim);backdrop-filter:none;-webkit-backdrop-filter:none}
+.umenu-pop:not([hidden]){transform-origin:top center}
+.umenu-pop a,.umenu-pop button{gap:12px;white-space:nowrap}
+/* Only the real site header is sticky/glass; Lounge and chat bars are plain bars */
+.lg-head,.msg-head{position:relative;z-index:2}
+/* Phone header: logo + account on one row, search on its own row, then the nav */
+@media(max-width:560px){
+  header .bar{gap:8px 10px;padding-top:8px;padding-bottom:6px}
+  .logo{order:1}
+  #who{order:2;margin-left:auto}
+  #q{order:3;flex:1 0 100%;max-width:none;min-width:0;width:100%}
+  header nav{order:4}
+}
+/* Keep the pill-shaped nav indicator inside the scrolling nav */
+header nav{position:relative}
+/* header must outrank page content so its menus are never covered, and must stay sticky */
+html[data-look^="glass-"] body>header{position:sticky;top:0;z-index:60}
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
@@ -1751,7 +1779,7 @@ function startPoll(id){
 /* ---- a conversation ---- */
 function renderThread(){
   const o=TH.other;
-  setMain(`<header class="msg-head"><a class="icon-btn msg-back" href="#inbox" aria-label="Back to chats">←</a><a href="#u/${o.id}" aria-label="View profile">${avatarHtml(o.avatar_url,nameOf(o))}</a><div class="msg-title"><a class="userlink" href="#u/${o.id}">${esc(nameOf(o))}</a><small>@${esc(o.username)}</small></div><details class="menu"><summary class="icon-btn" aria-label="Conversation options">⋯</summary><div class="pop right"><a href="#u/${o.id}">View profile</a><button onclick="threadReport()">Report…</button>${TH.blocked_by_me?`<button onclick="unblockUser(${o.id})">Unblock</button>`:`<button onclick="blockUser(${o.id})">Block</button>`}<button class="danger-t" onclick="removeConversation(${TH.id})">Delete conversation</button></div></details></header><div class="msg-scroll" id="msgScroll"></div><div class="composer" id="composer"></div>`);
+  setMain(`<div class="msg-head"><a class="icon-btn msg-back" href="#inbox" aria-label="Back to chats">←</a><a href="#u/${o.id}" aria-label="View profile">${avatarHtml(o.avatar_url,nameOf(o))}</a><div class="msg-title"><a class="userlink" href="#u/${o.id}">${esc(nameOf(o))}</a><small>@${esc(o.username)}</small></div><details class="menu"><summary class="icon-btn" aria-label="Conversation options">⋯</summary><div class="pop right"><a href="#u/${o.id}">View profile</a><button onclick="threadReport()">Report…</button>${TH.blocked_by_me?`<button onclick="unblockUser(${o.id})">Unblock</button>`:`<button onclick="blockUser(${o.id})">Block</button>`}<button class="danger-t" onclick="removeConversation(${TH.id})">Delete conversation</button></div></details></div><div class="msg-scroll" id="msgScroll"></div><div class="composer" id="composer"></div>`);
   renderMessages();renderComposer()}
 
 function bubbleHtml(m,mine,cont){
@@ -1804,7 +1832,7 @@ async function deleteMsg(id,mode){
 async function removeConversation(id){if(!confirm('Remove this conversation from your inbox? Messages stay with the other member, and it returns if either of you writes again.'))return;try{await api('/me/messages/conversations/'+id,{method:'DELETE'});location.hash='#inbox'}catch(e){toast(e.message)}}
 
 /* ---- first contact: request / pending / respond ---- */
-const panelHtml=(u,inner,title='New conversation')=>`<header class="msg-head"><a class="icon-btn msg-back" href="#inbox" aria-label="Back">←</a><strong>${title}</strong></header><div class="msg-scroll"><div class="msg-panel">${avatarHtml(u.avatar_url,nameOf(u))}<h2>${esc(nameOf(u))}</h2><p class="muted" style="margin-top:0">@${esc(u.username)} · <a href="#u/${u.id}">View profile</a></p>${inner}</div></div>`;
+const panelHtml=(u,inner,title='New conversation')=>`<div class="msg-head"><a class="icon-btn msg-back" href="#inbox" aria-label="Back">←</a><strong>${title}</strong></div><div class="msg-scroll"><div class="msg-panel">${avatarHtml(u.avatar_url,nameOf(u))}<h2>${esc(nameOf(u))}</h2><p class="muted" style="margin-top:0">@${esc(u.username)} · <a href="#u/${u.id}">View profile</a></p>${inner}</div></div>`;
 async function renderUserPanel(uid,my){
   $('#msgShell').classList.add('has-main');
   let s;try{s=await api('/me/messaging/status/'+uid)}catch(e){return setMain(emptyBox('⚠️','Couldn’t check this member',esc(e.message)))}
@@ -1839,7 +1867,7 @@ async function unblockUser(uid){try{await api('/me/blocks/'+uid,{method:'DELETE'
 /* ---- privacy & blocked members ---- */
 const PRIV=[['everyone','Everyone','Any member can send you a message request.'],['members','Members only','Only members who have taken part (posted, commented or shared a book) can send you a request.'],['nobody','Nobody','No new requests. People you already chat with can still message you.']];
 async function renderSettings(my){
-  setMain(`<header class="msg-head"><a class="icon-btn msg-back" href="#inbox" aria-label="Back">←</a><strong>Messaging privacy</strong></header><div class="msg-scroll"><div class="set-wrap">${skel(3)}</div></div>`);
+  setMain(`<div class="msg-head"><a class="icon-btn msg-back" href="#inbox" aria-label="Back">←</a><strong>Messaging privacy</strong></div><div class="msg-scroll"><div class="set-wrap">${skel(3)}</div></div>`);
   try{
     const [s,b]=await Promise.all([api('/me/message-settings'),api('/me/blocks')]);if(my!==navSeq)return;
     $('#msgMain .set-wrap').innerHTML=`<h3 style="margin-top:.4em">Who can send you message requests?</h3><div role="radiogroup" aria-label="Who can send you message requests">${PRIV.map(([k,t,d])=>`<label class="opt-card${s.privacy===k?' on':''}"><input type="radio" name="priv" value="${k}"${s.privacy===k?' checked':''} onchange="setPrivacy('${k}')"><span><b>${t}</b><small class="muted">${d}</small></span></label>`).join('')}</div><p class="form-hint">This only affects new requests. Conversations you already have keep working.</p><h3>Blocked members</h3>${b.length?b.map(x=>`<div class="blk-row">${avatarHtml(x.avatar_url,nameOf(x))}<span class="nm"><b>${esc(nameOf(x))}</b><br><small class="muted">@${esc(x.username)}</small></span><button class="btn ghost sm" onclick="unblockUser(${x.id})">Unblock</button></div>`).join(''):'<p class="muted">You haven’t blocked anyone.</p>'}`;
@@ -1925,7 +1953,7 @@ async function loungePage(){
   if(st.theme&&!lookBusy&&lookValid(st.theme,true)&&st.theme!==APPEAR.lounge){APPEAR.lounge=st.theme;applyLook()}
   LG={msgs:[],members:[],reqs:[],vibe:'',reply:null,img:null,sig:null,open:false,sending:false,force:true,sugg:null,tick:0,showPrompt:st.show_prompt!==false,promptOpen:!!st.prompt_open,settingsOpen:!!st.settings_open,promptGroup:'mythology',prompt:'',prefBusy:0};
   app.innerHTML=`<div class="lounge" id="lounge" data-look="${lookResolve(APPEAR.lounge)}">
-    <header class="lg-head"><a class="icon-btn" href="#community" aria-label="Back to Community">←</a><div class="lg-title"><h1>The Lounge</h1><small class="muted" id="lgLive"></small></div><button class="btn ghost sm" id="lgPromptBtn" onclick="lgTogglePromptBar()" title="Open icebreaker" aria-label="Open icebreaker" aria-expanded="false">🎲<span class="lbl"> Prompt</span></button><button class="btn ghost sm" id="lgSetBtn" onclick="lgToggleSettings()" title="Reading theme settings" aria-label="Reading theme settings" aria-expanded="false">🎨<span class="lbl"> Theme</span></button><button class="btn ghost sm" onclick="lgCopyInvite()" title="Copy an invite link" aria-label="Copy invite link">🔗<span class="lbl"> Invite</span></button><button class="btn ghost sm" id="lgRosterBtn" onclick="lgToggleRoster()" aria-label="Member roster" aria-expanded="false">👥<span class="lbl"> Roster</span> <span class="badge" id="lgReqBadge" hidden></span></button></header>
+    <div class="lg-head"><a class="icon-btn" href="#community" aria-label="Back to Community">←</a><div class="lg-title"><h1>The Lounge</h1><small class="muted" id="lgLive"></small></div><button class="btn ghost sm" id="lgPromptBtn" onclick="lgTogglePromptBar()" title="Open icebreaker" aria-label="Open icebreaker" aria-expanded="false">🎲<span class="lbl"> Prompt</span></button><button class="btn ghost sm" id="lgSetBtn" onclick="lgToggleSettings()" title="Reading theme settings" aria-label="Reading theme settings" aria-expanded="false">🎨<span class="lbl"> Theme</span></button><button class="btn ghost sm" onclick="lgCopyInvite()" title="Copy an invite link" aria-label="Copy invite link">🔗<span class="lbl"> Invite</span></button><button class="btn ghost sm" id="lgRosterBtn" onclick="lgToggleRoster()" aria-label="Member roster" aria-expanded="false">👥<span class="lbl"> Roster</span> <span class="badge" id="lgReqBadge" hidden></span></button></div>
     <div class="lg-prompt" id="lgPromptBar" hidden><label class="sr-only" for="lgPromptGroup">Icebreaker theme</label><select id="lgPromptGroup" aria-label="Icebreaker theme" onchange="lgChoosePromptGroup(this.value)">${Object.keys(LG_PROMPT_GROUPS).map(k=>`<option value="${esc(k)}">${esc(LG_PROMPT_LABELS[k])}</option>`).join('')}</select><span id="lgPrompt"></span><button class="link" type="button" onclick="lgAnotherPrompt()" title="Choose another question">Another</button><button class="link" type="button" onclick="lgSharePrompt()">Share</button><button class="icon-btn lg-x" type="button" onclick="lgTogglePrompt(false)" aria-label="Dismiss icebreaker" title="Hide the icebreaker">✕</button></div>
      <div class="lg-settings" id="lgSettings" hidden><span class="lg-set-l">Lounge look</span><div class="lg-swatches" role="group" aria-label="Lounge reading theme">${LG_THEMES.map(([k,n])=>`<button type="button" class="lg-sw" data-t="${k}" aria-pressed="false" onclick="lgSetTheme('${k}')"><span class="sw sw-${k}"></span>${n}</button>`).join('')}</div><label class="lg-set-chk"><input type="checkbox" id="lgPromptChk" onchange="lgTogglePrompt(this.checked)"> Show icebreaker</label></div>
     <div class="lg-body"><div class="lg-feed" id="lgFeed" aria-live="polite">${skel(3)}</div><aside class="lg-roster" id="lgRoster" aria-label="Member roster"></aside></div>
@@ -2175,15 +2203,23 @@ function openAuth(m='login'){mode=m;const l=m==='login';$('#at').textContent=l?'
   $('#aw').textContent=l?'No account? Sign up':'Already registered? Log in';$('#aw').onclick=e=>{e.preventDefault();openAuth(l?'register':'login')};$('#ae').textContent='';
   $('#ap').autocomplete=l?'current-password':'new-password';$('#ap').minLength=l?1:10;$('#registerFields').hidden=l;if(!$('#authd').open)$('#authd').showModal();checkRecovery()}
 async function doAuth(e){e.preventDefault();
+  const btn=$('#as'),err=$('#ae'),label=btn.textContent;err.textContent='';btn.disabled=true;btn.textContent=mode==='login'?'Logging in…':'Creating account…';
+  const slow=setTimeout(()=>{err.textContent='Still working. The server may be waking up, which can take up to a minute.'},6000);
   try{const r=await api('/auth/'+mode,{method:'POST',body:{username:$('#au').value.trim(),password:$('#ap').value,email:$('#aregemail')?.value.trim()||'',display_name:$('#aregdisplay').value.trim(),bio:$('#aregbio').value.trim()}});token=r.token;user=r.user;
-    try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();toast(r.verification_sent?'Welcome, '+user.username+' — check your inbox to verify your email.':'Welcome, '+user.username)}catch(x){$('#ae').textContent=x.message}return false}
+    try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();toast(r.verification_sent?'Welcome, '+user.username+' — check your inbox to verify your email.':'Welcome, '+user.username)}
+  catch(x){err.textContent=/failed to fetch|networkerror|load failed/i.test(x.message)?'Could not reach the server. Check your connection and try again.':x.message}
+  finally{clearTimeout(slow);btn.disabled=false;btn.textContent=label}
+  return false}
 function logout(silent){token=null;user=null;try{localStorage.removeItem('t')}catch(e){}nav();if(!silent){route();toast('Logged out')}}
 function nav(){
   const nm=user?(user.display_name||user.username):'';
   adoptLook(user);
   $('#who').innerHTML=user?`<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="icon-btn notify-wrap" onclick="showNotifications()" title="Notifications" aria-label="Notifications">🔔<span id="notifybadge" class="notify-badge" hidden></span></button><div class="umenu"><button class="umenu-btn" id="umbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" onclick="toggleUserMenu(event)">${avatarHtml(user.avatar_url,nm)}<span class="uname">${esc(nm)}</span><span class="caret" aria-hidden="true">▾</span><span id="umdot" class="umdot" hidden></span></button><div class="umenu-pop" id="umpop" role="menu" hidden><div class="umenu-head"><strong>${esc(nm)}</strong><small>@${esc(user.username)}</small></div><a role="menuitem" href="#u/${user.id}">Profile</a><a role="menuitem" href="#inbox">Messages<span id="messagebadge" class="umbadge" hidden></span></a><a role="menuitem" href="#desk">Writer’s Desk</a>${user.is_admin?'<a role="menuitem" href="#admin">Admin</a>':''}<button role="menuitem" onclick="closeUserMenu();openLook()">Appearance</button><button role="menuitem" onclick="closeUserMenu();changePassword()">Change password</button><button role="menuitem" class="install-trigger" onclick="closeUserMenu();installApp()" ${deferredInstall?'':'hidden'}>Install app</button><hr><button role="menuitem" onclick="closeUserMenu();logout()">Log out</button></div></div>`:'<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="btn" onclick="openAuth()">Log in</button>';
   if(user)refreshUnread()}
-function toggleUserMenu(e){if(e)e.stopPropagation();const p=$('#umpop'),b=$('#umbtn');if(!p)return;const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false')}
+function placeUserMenu(){const p=$('#umpop'),b=$('#umbtn');if(!p||p.hidden||!b)return;const host=p.offsetParent||b.parentNode,hr=host.getBoundingClientRect(),br=b.getBoundingClientRect(),w=p.offsetWidth,vw=document.documentElement.clientWidth,m=8;
+  let L=br.right-w;L=Math.max(m,Math.min(L,vw-w-m));p.style.left=(L-hr.left)+'px';p.style.right='auto';p.style.top=(br.bottom-hr.top+8)+'px'}
+function toggleUserMenu(e){if(e)e.stopPropagation();const p=$('#umpop'),b=$('#umbtn');if(!p)return;const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');if(open)placeUserMenu()}
+addEventListener('resize',placeUserMenu);
 function closeUserMenu(){const p=$('#umpop'),b=$('#umbtn');if(p&&!p.hidden){p.hidden=true;if(b)b.setAttribute('aria-expanded','false')}}
 document.addEventListener('click',e=>{if(!e.target.closest('.umenu'))closeUserMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeUserMenu()});
@@ -2203,14 +2239,14 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 addEventListener('appinstalled',()=>{deferredInstall=null;$$('.install-trigger').forEach(x=>x.hidden=true);toast('Mythologer installed')});
 async function installApp(){if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$$('.install-trigger').forEach(x=>x.hidden=true)}
 
-(async()=>{
+addEventListener('DOMContentLoaded',async()=>{
 function updateNetworkStatus(){const b=$('#network-status');if(!b)return;b.textContent=navigator.onLine?'Connection restored — Mythologer is online.':'Offline — reading cached content may still work; actions requiring the server are paused.';b.className=navigator.onLine?'online':'offline';b.style.display='block';if(navigator.onLine)setTimeout(()=>{if(b.className==='online')b.style.display='none'},3500)}
-addEventListener('online',updateNetworkStatus);addEventListener('offline',updateNetworkStatus);updateNetworkStatus();
+addEventListener('online',updateNetworkStatus);addEventListener('offline',updateNetworkStatus);if(!navigator.onLine)updateNetworkStatus();
   try{const d=await (await fetch('articles.json')).json();BASE=d.articles||[];ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
   if(token){try{user=await api('/auth/me')}catch(e){token=null}}
   nav();route();if(user)refreshUnread();setInterval(()=>{if(user)refreshUnread()},30000);
   loadDbArticles().then(n=>{if(n&&/^(#(home|archive|a\/.*))?$/.test(location.hash))route()});
-})();
+});
 </script>
 <script>
 /* v4.3 visual refresh (front end only) */

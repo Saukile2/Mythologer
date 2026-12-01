@@ -1,5 +1,5 @@
 /* Mythologer service worker: caches the static shell, never touches the backend. */
-const CACHE = 'mythologer-static-v5-0'; // v5.0: Liquid Glass theme and updated appearance shell
+const CACHE = 'mythologer-static-v5-1'; // v5.1: stacking, menu and Lounge fixes
 const BASE = '/Mythologer/';
 const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.json', BASE + 'favicon.png', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'articles.json'];
 const BACKEND_HOST = 'mythologer-backend.onrender.com';
