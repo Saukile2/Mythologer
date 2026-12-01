@@ -8,7 +8,7 @@
 <meta name="description" content="Investigations into myths, folklore and ancient mysteries: what the sources say, where the speculation starts, and a community to debate it.">
 <meta name="theme-color" content="#0b0a0d">
 <script>
-try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9','glass-dark':'#0a101b','glass-light':'#eaf0f8'},pk=a.picked||{},k=(m[a.app]&&(pk.app||a.app!=='ink'))?a.app:'glass-dark';document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
+try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9','glass-dark':'#0a101b','glass-light':'#eaf0f8'},pk=a.picked||{},low=(function(){try{var c=navigator.connection||{};return window.__lowEnd=!!(screen.width<=320||c.saveData||/(^|-)2g$/.test(c.effectiveType||''))}catch(e){return false}})(),k=(m[a.app]&&(pk.app||a.app!=='ink'))?a.app:(low?'ink':'glass-dark');document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -1074,7 +1074,8 @@ header nav a{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.btn:hover,.icon-btn:hover,.category-chip:hover,.tab:hover,.btn:active,.icon-btn:active,.category-chip:active,.tab:active,header nav a:active{transform:none!important}}
 </style>
 </head>
-<body><div id="network-status" role="status" aria-live="polite"></div>
+<body>
+<noscript><p style="padding:12px;font:16px sans-serif"><b>Mythologer</b> needs JavaScript for the full site. <a href="https://mythologer-backend.onrender.com/lite">Open the text-only Lite version</a> instead.</p></noscript><div id="network-status" role="status" aria-live="polite"></div>
 <header><div class="wrap bar">
   <a class="logo" href="#home">MYTHOLOGER</a>
   <nav aria-label="Main"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#books">Books</a><a href="#community">Community</a><a href="#members">Members</a><a href="#about">About</a></nav>
@@ -1082,7 +1083,7 @@ header nav a{position:relative;z-index:1}
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <span class="app-version" title="Mythologer version">v5.0</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a href="https://mythologer-backend.onrender.com/lite" title="Text-only version for slow connections and small phones">Lite version</a> · <span class="app-version" title="Mythologer version">v5.0</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
@@ -2131,8 +2132,8 @@ const LOOKS=[['ink','Deep Ink','Dark and high-contrast. The original look.'],['s
 const LOOK_BG={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9','glass-dark':'#0a101b','glass-light':'#eaf0f8'};
 const lookValid=(v,lounge)=>(lounge&&v==='auto')||LOOKS.some(l=>l[0]===v);
 let lookBusy=0;
-function glassLowPowerDefault(){try{const cores=Number(navigator.hardwareConcurrency)||0,mem=Number(navigator.deviceMemory)||0,data=window.matchMedia&&matchMedia('(prefers-reduced-data: reduce)').matches;return (cores>0&&cores<=4)||(mem>0&&mem<=4)||!!data}catch(e){return false}}
-let APPEAR=(()=>{let a={};try{a=JSON.parse(localStorage.getItem('mth_look')||'{}')}catch(e){}const pk=(a.picked&&typeof a.picked==='object')?a.picked:{};return{picked:{app:!!pk.app,lounge:!!pk.lounge},app:(lookValid(a.app)&&(pk.app||a.app!=='ink'))?a.app:'glass-dark',lounge:(lookValid(a.lounge,true)&&(pk.lounge||a.lounge!=='auto'))?a.lounge:'glass-light',reduceEffects:typeof a.reduceEffects==='boolean'?a.reduceEffects:glassLowPowerDefault()}})();
+function glassLowPowerDefault(){try{const cores=Number(navigator.hardwareConcurrency)||0,mem=Number(navigator.deviceMemory)||0,data=window.matchMedia&&matchMedia('(prefers-reduced-data: reduce)').matches;return (cores>0&&cores<=4)||(mem>0&&mem<=4)||!!data||!!window.__lowEnd}catch(e){return false}}
+let APPEAR=(()=>{let a={};try{a=JSON.parse(localStorage.getItem('mth_look')||'{}')}catch(e){}const pk=(a.picked&&typeof a.picked==='object')?a.picked:{};return{picked:{app:!!pk.app,lounge:!!pk.lounge},app:(lookValid(a.app)&&(pk.app||a.app!=='ink'))?a.app:(window.__lowEnd?'ink':'glass-dark'),lounge:(lookValid(a.lounge,true)&&(pk.lounge||a.lounge!=='auto'))?a.lounge:(window.__lowEnd?'auto':'glass-light'),reduceEffects:typeof a.reduceEffects==='boolean'?a.reduceEffects:glassLowPowerDefault()}})();
 const lookResolve=v=>lookValid(v)?v:APPEAR.app;
 function applyLook(){
   document.documentElement.dataset.look=APPEAR.app;
@@ -2311,6 +2312,24 @@ async function heroInit(){try{const all=await api('/books'),l=all.filter(x=>!['p
 <script>
 /* v4.9 click ring + tiny haptic tap on header controls */
 document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.bar a,.bar button,.umenu-pop [role=menuitem]');if(!t||t.disabled)return;if(e.pointerType==='touch'&&navigator.vibrate)try{navigator.vibrate(8)}catch(x){}t.classList.remove('clk');void t.offsetWidth;t.classList.add('clk');setTimeout(()=>t.classList.remove('clk'),600)},{passive:true});
+</script>
+
+<script>
+/* v5.3 offer the Lite version on tiny screens, slow connections, or when the page fails to draw */
+(function(){
+  var LITE='https://mythologer-backend.onrender.com/lite',shown=false;
+  function offer(why){
+    if(shown)return;try{if(sessionStorage.getItem('mth_lite_no'))return}catch(e){}
+    shown=true;var d=document.createElement('div');
+    d.setAttribute('role','region');d.setAttribute('aria-label','Lite version');
+    d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;background:#fff;color:#111;border:2px solid #444;border-radius:10px;padding:10px 12px;font:15px/1.35 sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)';
+    d.innerHTML=(why==='fail'?'Taking a long time to load? ':'Small screen or slow connection? ')+'<a href="'+LITE+'" style="color:#0645ad;font-weight:bold">Use the Lite version</a> <button type="button" style="margin-left:8px;font:inherit;padding:2px 8px">Dismiss</button>';
+    d.querySelector('button').onclick=function(){try{sessionStorage.setItem('mth_lite_no','1')}catch(e){}d.remove()};
+    document.body.appendChild(d)}
+  addEventListener('load',function(){if(window.__lowEnd)setTimeout(function(){offer('low')},1200)});
+  setTimeout(function(){var a=document.getElementById('app');if(!a||(a.textContent||'').replace(/\s+/g,'').length<40)offer('fail')},10000);
+  addEventListener('error',function(){setTimeout(function(){var a=document.getElementById('app');if(!a||(a.textContent||'').replace(/\s+/g,'').length<40)offer('fail')},3000)});
+})();
 </script>
 </body>
 </html>
