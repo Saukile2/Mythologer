@@ -8,7 +8,7 @@
 <meta name="description" content="Investigations into myths, folklore and ancient mysteries: what the sources say, where the speculation starts, and a community to debate it.">
 <meta name="theme-color" content="#0b0a0d">
 <script>
-try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9','glass-dark':'#0a101b','glass-light':'#eaf0f8'},k=m[a.app]?a.app:'ink';document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
+try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9','glass-dark':'#0a101b','glass-light':'#eaf0f8'},pk=a.picked||{},k=(m[a.app]&&(pk.app||a.app!=='ink'))?a.app:'glass-dark';document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -1056,6 +1056,22 @@ html[data-look^="glass-"] .umenu-pop{background-color:var(--panel);background-im
 header nav{position:relative}
 /* header must outrank page content so its menus are never covered, and must stay sticky */
 html[data-look^="glass-"] body>header{position:sticky;top:0;z-index:60}
+
+/* ===== v5.2 the satisfying pill feel, now in every theme ===== */
+.btn:not(:disabled),.icon-btn,.category-chip,.tab,.dtab,.msg-tab,.cont-chip,.lg-sw,.lg-pill,.lg-tray button,header nav a{
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s,box-shadow .25s,color .2s,filter .2s}
+@media(hover:hover){
+  .btn:hover:not(:disabled),.icon-btn:hover,.category-chip:hover,.tab:hover,.dtab:hover,.msg-tab:hover,.cont-chip:hover,.lg-sw:hover{
+    transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 9px 22px rgba(0,0,0,.16),0 0 0 1px rgba(var(--gold-rgb),.18)}
+}
+.btn:active:not(:disabled),.icon-btn:active,.category-chip:active,.tab:active,.dtab:active,.msg-tab:active,.cont-chip:active,.lg-sw:active,.lg-pill:active,.lg-tray button:active,header nav a:active,.hero-cta .btn:active{
+  transform:translateY(1px) scale(.94);filter:saturate(1.12);transition-duration:.07s}
+/* the sliding nav indicator becomes a soft pill instead of a thin underline */
+#navInk{top:3px;bottom:auto;height:calc(100% - 6px);border-radius:999px;border:1px solid rgba(var(--gold-rgb),.45);
+  background:linear-gradient(145deg,rgba(var(--gold-rgb),.22),rgba(var(--gold-rgb),.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.14),0 0 18px rgba(var(--gold-rgb),.14)}
+header nav a{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.btn:hover,.icon-btn:hover,.category-chip:hover,.tab:hover,.btn:active,.icon-btn:active,.category-chip:active,.tab:active,header nav a:active{transform:none!important}}
 </style>
 </head>
 <body><div id="network-status" role="status" aria-live="polite"></div>
@@ -2116,7 +2132,7 @@ const LOOK_BG={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9'
 const lookValid=(v,lounge)=>(lounge&&v==='auto')||LOOKS.some(l=>l[0]===v);
 let lookBusy=0;
 function glassLowPowerDefault(){try{const cores=Number(navigator.hardwareConcurrency)||0,mem=Number(navigator.deviceMemory)||0,data=window.matchMedia&&matchMedia('(prefers-reduced-data: reduce)').matches;return (cores>0&&cores<=4)||(mem>0&&mem<=4)||!!data}catch(e){return false}}
-let APPEAR=(()=>{let a={};try{a=JSON.parse(localStorage.getItem('mth_look')||'{}')}catch(e){}return{app:lookValid(a.app)?a.app:'ink',lounge:lookValid(a.lounge,true)?a.lounge:'auto',reduceEffects:typeof a.reduceEffects==='boolean'?a.reduceEffects:glassLowPowerDefault()}})();
+let APPEAR=(()=>{let a={};try{a=JSON.parse(localStorage.getItem('mth_look')||'{}')}catch(e){}const pk=(a.picked&&typeof a.picked==='object')?a.picked:{};return{picked:{app:!!pk.app,lounge:!!pk.lounge},app:(lookValid(a.app)&&(pk.app||a.app!=='ink'))?a.app:'glass-dark',lounge:(lookValid(a.lounge,true)&&(pk.lounge||a.lounge!=='auto'))?a.lounge:'glass-light',reduceEffects:typeof a.reduceEffects==='boolean'?a.reduceEffects:glassLowPowerDefault()}})();
 const lookResolve=v=>lookValid(v)?v:APPEAR.app;
 function applyLook(){
   document.documentElement.dataset.look=APPEAR.app;
@@ -2127,7 +2143,7 @@ function applyLook(){
   if(LG)lgApplyPrefs();
   renderLook()}
 async function setLook(kind,val){
-  if(kind==='app'){if(!lookValid(val))return;APPEAR.app=val}else{if(!lookValid(val,true))return;APPEAR.lounge=val}
+  if(kind==='app'){if(!lookValid(val))return;APPEAR.app=val;APPEAR.picked.app=true}else{if(!lookValid(val,true))return;APPEAR.lounge=val;APPEAR.picked.lounge=true}
   applyLook();
   if(!user)return;
   lookBusy++;
@@ -2136,8 +2152,8 @@ async function setLook(kind,val){
   finally{lookBusy--}}
 function adoptLook(u){ // a saved choice on the account wins; if the account has none yet, keep (and upload) this device's choice
   if(!u||lookBusy)return;let ch=false;
-  if(lookValid(u.app_theme)){if(u.app_theme!==APPEAR.app){APPEAR.app=u.app_theme;ch=true}}else if(APPEAR.app!=='ink')setLook('app',APPEAR.app);
-  if(lookValid(u.lounge_theme,true)){if(u.lounge_theme!==APPEAR.lounge){APPEAR.lounge=u.lounge_theme;ch=true}}else if(APPEAR.lounge!=='auto')setLook('lounge',APPEAR.lounge);
+  if(lookValid(u.app_theme)){APPEAR.picked.app=true;if(u.app_theme!==APPEAR.app){APPEAR.app=u.app_theme;ch=true}}else if(APPEAR.picked.app)setLook('app',APPEAR.app);
+  if(lookValid(u.lounge_theme,true)){APPEAR.picked.lounge=true;if(u.lounge_theme!==APPEAR.lounge){APPEAR.lounge=u.lounge_theme;ch=true}}else if(APPEAR.picked.lounge)setLook('lounge',APPEAR.lounge);
   if(ch)applyLook()}
 function lookCard(kind,id,name,desc,on){return `<button type="button" class="look-card${on?' on':''}" role="radio" aria-checked="${on}" onclick="setLook('${kind}','${id}')"><span class="look-prev look-${id}" aria-hidden="true">${id==='auto'?'↺':'<b>Aa</b><i></i>'}</span><span class="look-txt"><strong>${name}</strong><small>${desc}</small></span></button>`}
 function renderLook(){
