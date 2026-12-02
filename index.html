@@ -1110,6 +1110,14 @@ header nav a{position:relative;z-index:1}
 #deskd .desk-ed ul,#deskd .desk-ed ol,#deskd .desk-read ul,#deskd .desk-read ol{margin:.4em 0 .4em 1.5em}
 #deskd .desk-ed h2,#deskd .desk-ed h3,#deskd .desk-read h2,#deskd .desk-read h3{font-size:1.3em;margin:.5em 0 .2em}
 #deskd .desk-ed blockquote,#deskd .desk-read blockquote{margin:.5em 0;padding-left:1em;border-left:3px solid var(--line)}
+
+/* ===== v5.6 fonts in articles and chapters ===== */
+.rich-toolbar select.rt-sel{width:auto;max-width:170px;background:var(--hover);border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:var(--text);font-size:.82rem;margin:0}
+.rich-toolbar select.rt-sel:hover,.rich-toolbar select.rt-sel:focus{border-color:var(--gold)}
+.rt-prev{margin:6px 0 4px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--input);max-height:55vh;overflow:auto;font:1.1rem/1.75 'EB Garamond',Georgia,serif}
+.rt-prev[hidden]{display:none!important}
+.rt-prev p{margin:0 0 1em}.rt-prev blockquote{margin:1em 0;padding-left:1em;border-left:3px solid var(--line);font-style:italic}.rt-prev h3{margin:1.1em 0 .4em}.rt-prev img{max-width:100%;height:auto}
+.rf{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1279,15 +1287,46 @@ function formatMentions(text){
   (m,prefix,name)=>`${prefix}<a class="mention" href="#members" title="Find @${name}">@${name}</a>`);
 }
 
-function inlineFormat(value){
+/* v5.6 article + chapter fonts: {{font=georgia;size=large|text}} (only the names below are honoured) */
+const RICH_FONTS={cormorant:"'Cormorant Garamond',Georgia,serif",garamond:"'EB Garamond',Georgia,serif",inter:"'Inter',system-ui,sans-serif",georgia:"Georgia,serif",times:"'Times New Roman',Times,serif",arial:"Arial,Helvetica,sans-serif",verdana:"Verdana,Geneva,sans-serif",trebuchet:"'Trebuchet MS',sans-serif",typewriter:"'Courier New',Courier,monospace",casual:"'Comic Sans MS','Comic Neue',cursive"};
+const RICH_SIZES={small:'.85em',large:'1.25em',xlarge:'1.6em',huge:'2.1em'};
+const RICH_RE=/\{\{((?:font|size)=[a-z]+(?:;(?:font|size)=[a-z]+)?)\|((?:(?!\}\}).)*?)\}\}/gs;
+const stripRich=t=>String(t||'').replace(RICH_RE,'$2');
+function richSpans(html){return html.replace(RICH_RE,(m,props,inner)=>{let st='';props.split(';').forEach(p=>{const [k,v]=p.split('=');if(k==='font'&&RICH_FONTS[v])st+='font-family:'+RICH_FONTS[v]+';';else if(k==='size'&&RICH_SIZES[v])st+='font-size:'+RICH_SIZES[v]+';line-height:1.3;'});return st?'<span class="rf" style="'+st+'">'+inner+'</span>':inner})}
+function inlineFormat(value,rich){
   let out=esc(String(value||''));
   out=out.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   out=out.replace(/\*\*(.+?)\*\*/gs,'<strong>$1</strong>').replace(/\*(.+?)\*/gs,'<em>$1</em>');
+  if(rich)out=richSpans(out);
   out=formatMentions(out);
   return out.replace(/\n/g,'<br>');
 }
 function formatSelection(id,before,after){const el=$('#'+id);if(!el)return;const a=el.selectionStart,b=el.selectionEnd,sel=el.value.slice(a,b),replacement=before+(sel||'text')+after;el.setRangeText(replacement,a,b,'select');el.focus()}
 function insertAtCursor(id,text){const el=$('#'+id);if(!el)return;const a=el.selectionStart,b=el.selectionEnd;el.setRangeText(text,a,b,'end');el.focus();el.dispatchEvent(new Event('input'))}
+
+/* ---- font + size tools for the article and chapter editors ---- */
+function richToolsHtml(id){
+  const fonts=[['cormorant','Cormorant (elegant)'],['garamond','Garamond (book)'],['inter','Inter (clean)'],['georgia','Georgia'],['times','Times'],['arial','Arial'],['verdana','Verdana (wide)'],['trebuchet','Trebuchet'],['typewriter','Typewriter'],['casual','Casual']];
+  return `<select class="rt-sel" aria-label="Font style" onchange="richPick('${id}','font',this)"><option value="">Font</option><option value="none">Default font</option>${fonts.map(f=>`<option value="${f[0]}" style="font-family:${RICH_FONTS[f[0]].replace(/"/g,'')}">${f[1]}</option>`).join('')}</select>`+
+  `<select class="rt-sel" aria-label="Text size" onchange="richPick('${id}','size',this)"><option value="">Size</option><option value="none">Normal</option><option value="small">Small</option><option value="large">Large</option><option value="xlarge">Extra large</option><option value="huge">Huge</option></select>`+
+  `<button type="button" onclick="richPreview('${id}')" id="${id}PrevBtn">👁 Preview</button>`}
+function richSeg(seg,key,val){ /* style one line: wrap plain parts, update styled runs in place, so styles merge and never nest */
+  const m=/^(\s*(?:#{2}\s+|>\s?|[-*]\s+|\d+\.\s+)?)([\s\S]*)$/.exec(seg),pre=m[1],rest=m[2],re=new RegExp(RICH_RE.source,'gs');let out='',last=0,x;
+  const plain=t=>{if(!t.trim()||val==='none')return t;return /^\s*/.exec(t)[0]+'{{'+key+'='+val+'|'+t.trim()+'}}'+/\s*$/.exec(t)[0]};
+  while((x=re.exec(rest))){out+=plain(rest.slice(last,x.index));const props={};x[1].split(';').forEach(q=>{const [k,v]=q.split('=');props[k]=v});if(val==='none')delete props[key];else props[key]=val;const ks=['font','size'].filter(k=>props[k]);out+=ks.length?'{{'+ks.map(k=>k+'='+props[k]).join(';')+'|'+x[2]+'}}':x[2];last=x.index+x[0].length}
+  return pre+out+plain(rest.slice(last))}
+function richPick(id,key,sel){const val=sel.value;sel.value='';if(!val)return;richApply(id,key,val)}
+function richApply(id,key,val){const el=$('#'+id);if(!el)return;const v=el.value;let a=el.selectionStart,b=el.selectionEnd;
+  if(a===b){if(val==='none')return;const open='{{'+key+'='+val+'|',txt='text';el.setRangeText(open+txt+'}}',a,b,'end');el.setSelectionRange(a+open.length,a+open.length+txt.length);el.focus();el.dispatchEvent(new Event('input'));return}
+  /* if the selection starts or ends inside an existing styled run, grow it to the whole run */
+  const grow=(pos,isEnd)=>{const o=v.lastIndexOf('{{',pos),c=o<0?-1:v.indexOf('}}',o);return(o>=0&&c>=0&&v.lastIndexOf('}}',pos-2)<o&&(isEnd?c+2>pos:c>=pos)&&/^\{\{(?:font|size)=/.test(v.slice(o)))?(isEnd?c+2:o):pos};
+  a=grow(a,false);b=grow(b,true);
+  const out=v.slice(a,b).split('\n').map(seg=>seg.trim()?richSeg(seg,key,val):seg).join('\n');
+  el.setRangeText(out,a,b,'select');el.focus();el.dispatchEvent(new Event('input'))}
+function textToBlocks(text){return String(text).split(/\r?\n\s*\r?\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const im=/^\[\[image:(https:\/\/[^|\]]+)(?:\|([^\]]*))?\]\]$/.exec(b);if(im)return['img',im[1],im[2]||''];const yt=/^\[\[youtube:([A-Za-z0-9_-]{11})\]\]$/.exec(b);if(yt)return['yt',yt[1]];const ls=b.split('\n');if(ls.every(l=>/^>\s?/.test(l)))return['quote',ls.map(l=>l.replace(/^>\s?/,'')).join('\n')];if(ls.every(l=>/^[-*]\s+/.test(l)))return['ul',b];if(ls.every(l=>/^\d+\.\s+/.test(l)))return['ol',b];return b.startsWith('## ')?['h',b.slice(3).trim()]:['p',b]})}
+function richPreview(id){const box=$('#'+id+'Prev'),btn=$('#'+id+'PrevBtn'),ta=$('#'+id);if(!box||!ta)return;const show=box.hidden;box.hidden=!show;ta.hidden=show;if(btn)btn.textContent=show?'✏️ Back to writing':'👁 Preview';
+  if(show){const bl=textToBlocks(ta.value);box.innerHTML=bl.length?bl.map(renderBodyBlock).join(''):'<p class="muted">Nothing to preview yet.</p>'}}
+['fbody','cbody'].forEach(id=>{const ta=$('#'+id);if(!ta)return;const tb=ta.closest('form').querySelector('.rich-toolbar');if(tb)tb.insertAdjacentHTML('beforeend',richToolsHtml(id));ta.insertAdjacentHTML('afterend',`<div class="rt-prev" id="${id}Prev" hidden></div>`)});
 function formatList(id,ordered=false){const el=$('#'+id);if(!el)return;const a=el.selectionStart,b=el.selectionEnd,source=el.value.slice(a,b)||'List item',lines=source.split('\n');const text=lines.map((line,i)=>`${ordered?i+1+'. ':'- '}${line.replace(/^(?:[-*]\s+|\d+\.\s+)/,'')}`).join('\n');el.setRangeText(text,a,b,'select');el.focus();el.dispatchEvent(new Event('input'))}
 function insertYouTube(id){const raw=prompt('Paste a YouTube video URL:');if(!raw)return;let video='';try{const u=new URL(raw);if(['youtu.be','www.youtu.be'].includes(u.hostname))video=u.pathname.slice(1);else if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname))video=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop();}catch(e){}if(!/^[A-Za-z0-9_-]{11}$/.test(video))return toast('That does not look like a valid YouTube video link.');insertAtCursor(id,`\n\n[[youtube:${video}]]\n\n`)}
 function insertLink(id){const url=prompt('Paste an HTTPS link:');if(!url)return;if(!/^https:\/\//i.test(url))return toast('Only HTTPS links are supported.');const label=prompt('Link text:',url)||url;insertAtCursor(id,`[${label.replace(/[\]]/g,'')} ](${url})`)}
@@ -1311,7 +1350,7 @@ async function api(p,o={}){
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 function ago(s){const d=new Date(s.includes('T')?s:s.replace(' ','T')+'Z'),m=Math.floor((Date.now()-d)/6e4);
   return m<1?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':m<43200?Math.floor(m/1440)+'d ago':d.toLocaleDateString()}
-const words=a=>a.body.map(b=>b[1]).join(' ');
+const words=a=>stripRich(a.body.map(b=>b[1]).join(' '));
 const mins=a=>Math.max(1,Math.round(words(a).split(/\s+/).length/200));
 const nf=()=>'<h1>Not found</h1><p><a href="#home">Back to the home page</a></p>';
 
@@ -1440,7 +1479,7 @@ function archive(){const q=$('#q').value.toLowerCase(),secs=secList();if(!secs.i
   ${secs.length>2?`<div class="tabs">${secs.map((x,i)=>`<button class="tab${x===archiveSec?' on':''}" onclick="setSec(${i})">${esc(x)}</button>`).join('')}</div>`:''}
   ${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="muted">Nothing here yet.</p>'}`}
 function setSec(i){archiveSec=secList()[i]||'All';route()}
-function renderBodyBlock(block){const [t,x,caption]=block;if(t==='h')return `<h3>${esc(x)}</h3>`;if(t==='quote')return `<blockquote>${inlineFormat(x)}</blockquote>`;if(t==='ul'||t==='ol'){const items=String(x).split('\n').map(line=>line.replace(/^(?:[-*]\s+|\d+\.\s+)/,'')).filter(Boolean);return `<${t}>${items.map(item=>`<li>${inlineFormat(item)}</li>`).join('')}</${t}>`}if(t==='img')return `<figure class="media-figure"><img src="${esc(x)}" alt="${esc(caption||'Illustration')}" loading="lazy">${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`;if(t==='yt')return `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x)}" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;return `<p>${inlineFormat(x)}</p>`}
+function renderBodyBlock(block){const [t,x,caption]=block;if(t==='h')return `<h3>${richSpans(esc(x))}</h3>`;if(t==='quote')return `<blockquote>${inlineFormat(x,true)}</blockquote>`;if(t==='ul'||t==='ol'){const items=String(x).split('\n').map(line=>line.replace(/^(?:[-*]\s+|\d+\.\s+)/,'')).filter(Boolean);return `<${t}>${items.map(item=>`<li>${inlineFormat(item,true)}</li>`).join('')}</${t}>`}if(t==='img')return `<figure class="media-figure"><img src="${esc(x)}" alt="${esc(caption||'Illustration')}" loading="lazy">${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`;if(t==='yt')return `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x)}" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;return `<p>${inlineFormat(x,true)}</p>`}
 function archivePrefs(){let p={};try{p=JSON.parse(localStorage.getItem('archive-reading')||'{}')}catch(e){}return{theme:['ar-sepia','ar-day','ar-night'].includes(p.theme)?p.theme:'ar-sepia',size:Math.min(30,Math.max(16,+p.size||20))}}
 function setArchivePref(key,value){const p=archivePrefs();p[key]=value;localStorage.setItem('archive-reading',JSON.stringify(p));const el=$('#archiveReader');if(el){el.classList.remove('ar-sepia','ar-day','ar-night');el.classList.add(p.theme);el.style.setProperty('--ar-size',p.size+'px');const f=$('#archiveFontSize');if(f)f.textContent=p.size+'px';$$('#artTool .sw').forEach(b=>b.classList.toggle('on',b.dataset.t===p.theme))}}
 function changeArchiveFont(delta){const p=archivePrefs();setArchivePref('size',Math.min(30,Math.max(16,p.size+delta)))}
@@ -1569,14 +1608,14 @@ const isVerse=x=>{const l=x.split('\n');return l.length>=2&&l.every(t=>t.length<
 function rdHtml(c){
   let first=true;
   const body=c.body.map(([t,x,caption])=>{
-    if(t==='h'){first=true;return `<h3>${esc(smart(x))}</h3>`}
-    if(t==='quote'){first=false;return `<blockquote>${inlineFormat(smart(x))}</blockquote>`}
-    if(t==='ul'||t==='ol'){first=false;const items=String(x).split('\n').map(line=>line.replace(/^(?:[-*]\s+|\d+\.\s+)/,'')).filter(Boolean);return `<${t}>${items.map(item=>`<li>${inlineFormat(smart(item))}</li>`).join('')}</${t}>`}
+    if(t==='h'){first=true;return `<h3>${richSpans(esc(smart(x)))}</h3>`}
+    if(t==='quote'){first=false;return `<blockquote>${inlineFormat(smart(x),true)}</blockquote>`}
+    if(t==='ul'||t==='ol'){first=false;const items=String(x).split('\n').map(line=>line.replace(/^(?:[-*]\s+|\d+\.\s+)/,'')).filter(Boolean);return `<${t}>${items.map(item=>`<li>${inlineFormat(smart(item),true)}</li>`).join('')}</${t}>`}
     if(t==='img'){first=false;return `<figure class="media-figure"><img src="${esc(x)}" alt="${esc(caption||'Chapter illustration')}" loading="lazy">${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`}
     if(t==='yt'){first=false;return `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x)}" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`}
     if(/^(?:[*\u2042\u2217]\s*){3,}$|^[-_=]{3,}$|^#$/.test(String(x).trim())){first=true;return '<div class="orn">❦</div>'}
-    if(isVerse(x)){first=false;return `<p class="verse">${inlineFormat(smart(x))}</p>`}
-    const h=`<p${first?' class="first"':''}>${inlineFormat(smart(x))}</p>`;first=false;return h}).join('');
+    if(isVerse(x)){first=false;return `<p class="verse">${inlineFormat(smart(x),true)}</p>`}
+    const h=`<p${first?' class="first"':''}>${inlineFormat(smart(x),true)}</p>`;first=false;return h}).join('');
   return `<div class="chop"><div class="chn">Chapter ${numWord(c.chapter_number)}</div><h1>${esc(smart(c.title))}</h1><div class="orn">❦</div></div>${body}<div class="endc"><div class="orn">❦</div><p>End of Chapter ${numWord(c.chapter_number)}</p>${c.next?`<a class="btn" href="#c/${c.next.id}">Next: ${esc(c.next.title)} →</a>`:`<a class="btn ghost" href="#b/${c.book.id}">Back to contents</a>`}</div>`}
 
 
