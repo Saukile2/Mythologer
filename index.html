@@ -1083,6 +1083,33 @@ html[data-look^="glass-"] body>header{position:sticky;top:0;z-index:60}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.14),0 0 18px rgba(var(--gold-rgb),.14)}
 header nav a{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.btn:hover,.icon-btn:hover,.category-chip:hover,.tab:hover,.btn:active,.icon-btn:active,.category-chip:active,.tab:active,header nav a:active{transform:none!important}}
+
+/* ===== v5.5 Writer's Desk: read-only view, formatting toolbar, Trash ===== */
+.desk-tabs{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}
+.desk-tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:8px 16px;cursor:pointer;font:inherit}
+.desk-tab.on{color:var(--strong);border-color:var(--gold)}
+.desk-trash-info[hidden],#deskEmpty[hidden],#deskView[hidden],#deskEdit[hidden]{display:none!important}
+#deskd{background-color:var(--panel)}
+.desk-trash-info{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.desk-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.desk-row-acts{position:relative;z-index:2;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.desk-row-acts button{border:1px solid var(--line);background:transparent;color:var(--strong);border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.desk-row-acts button:hover,.desk-row-acts button:focus-visible{border-color:var(--gold)}
+.desk-row-acts button.danger:hover{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg)}
+#deskd .desk-vt{font:600 1.9rem/1.2 'Cormorant Garamond',Georgia,serif;margin:.15em 0 .1em;overflow-wrap:anywhere}
+#deskd .desk-vm{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+#deskd .desk-read{font:1.2rem/1.75 'EB Garamond',Georgia,serif;overflow-wrap:anywhere;max-height:58vh;overflow:auto;padding:4px 2px}
+#deskd .desk-read.empty{color:var(--muted);font-style:italic}
+#deskd .desk-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--input)}
+#deskd .desk-tools button{min-width:34px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--strong);cursor:pointer;font:inherit;font-size:.9rem}
+#deskd .desk-tools button:hover,#deskd .desk-tools button:focus-visible{border-color:var(--gold)}
+#deskd .desk-tools select{width:auto;max-width:150px;height:34px;padding:0 8px;margin:0;font-size:.9rem}
+#deskd .desk-ed{font:1.2rem/1.75 'EB Garamond',Georgia,serif;min-height:40vh;max-height:56vh;overflow:auto;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:16px 18px;outline:none;overflow-wrap:anywhere}
+#deskd .desk-ed:focus{border-color:var(--gold)}
+#deskd .desk-ed:empty::before{content:attr(data-ph);color:var(--muted)}
+#deskd .desk-ed ul,#deskd .desk-ed ol,#deskd .desk-read ul,#deskd .desk-read ol{margin:.4em 0 .4em 1.5em}
+#deskd .desk-ed h2,#deskd .desk-ed h3,#deskd .desk-read h2,#deskd .desk-read h3{font-size:1.3em;margin:.5em 0 .2em}
+#deskd .desk-ed blockquote,#deskd .desk-read blockquote{margin:.5em 0;padding-left:1em;border-left:3px solid var(--line)}
 </style>
 </head>
 <body>
@@ -1214,14 +1241,33 @@ header nav a{position:relative;z-index:1}
   <p class="err" id="pfe" role="alert"></p>
   <p><button class="btn">Save profile</button> <button type="button" class="btn ghost" onclick="$('#profd').close()">Cancel</button></p>
 </form></dialog>
-<dialog id="deskd" style="width:min(720px,95vw)"><form onsubmit="return saveDeskNote(event)">
-  <p class="eyebrow" style="margin-bottom:6px">Private · only you can see this</p>
-  <label class="sr" for="dkt">Title</label><input id="dkt" class="desk-t" maxlength="120" placeholder="Untitled thought">
-  <label class="sr" for="dkb">Note</label><textarea id="dkb" class="desk-b" rows="12" maxlength="20000" placeholder="Start anywhere. Fragments are welcome." oninput="deskCount()" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();this.form.requestSubmit()}"></textarea>
-  <div class="desk-meta"><span id="dkc">0 words</span><span>Ctrl/⌘ + Enter to save</span></div>
-  <p class="err" id="dke" role="alert"></p>
-  <p><button class="btn">Save note</button> <button type="button" class="btn ghost" onclick="$('#deskd').close()">Cancel</button></p>
-</form></dialog>
+<dialog id="deskd" style="width:min(760px,95vw)">
+  <div id="deskView" hidden>
+    <p class="eyebrow" style="margin-bottom:6px">Private · only you can see this</p>
+    <h2 id="dvt" class="desk-vt"></h2><p class="desk-vm" id="dvm"></p>
+    <div id="dvb" class="desk-read"></div>
+    <p id="dvAct" class="desk-acts"></p>
+  </div>
+  <form id="deskEdit" hidden onsubmit="return saveDeskNote(event)">
+    <p class="eyebrow" style="margin-bottom:6px">Private · only you can see this</p>
+    <label class="sr" for="dkt">Title</label><input id="dkt" class="desk-t" maxlength="120" placeholder="Untitled thought">
+    <div class="desk-tools" role="toolbar" aria-label="Text formatting">
+      <button type="button" onmousedown="event.preventDefault()" onclick="deskCmd('bold')" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="deskCmd('italic')" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="deskCmd('underline')" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="deskCmd('strikeThrough')" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+      <select id="dkSize" onchange="deskSize(this)" aria-label="Font size"><option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="4">Large</option><option value="5">Extra large</option><option value="6">Huge</option></select>
+      <select id="dkFont" onchange="deskFont(this)" aria-label="Font style"><option value="">Font</option><option value="Georgia">Classic serif</option><option value="Times New Roman">Times</option><option value="Arial">Clean sans</option><option value="Verdana">Wide sans</option><option value="Trebuchet MS">Friendly</option><option value="Courier New">Typewriter</option><option value="Comic Sans MS">Casual</option></select>
+      <button type="button" onmousedown="event.preventDefault()" onclick="deskCmd('insertUnorderedList')" title="Bulleted list" aria-label="Bulleted list">• List</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="deskCmd('insertOrderedList')" title="Numbered list" aria-label="Numbered list">1. List</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="deskCmd('removeFormat')" title="Clear formatting" aria-label="Clear formatting">Clear</button>
+    </div>
+    <div id="dkb" class="desk-ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Start anywhere. Fragments are welcome." oninput="deskCount()" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();this.closest('form').requestSubmit()}"></div>
+    <div class="desk-meta"><span id="dkc">0 words</span><span>Ctrl/⌘ + Enter to save</span></div>
+    <p class="err" id="dke" role="alert"></p>
+    <p><button class="btn">Save note</button> <button type="button" class="btn ghost" onclick="deskCancelEdit()">Cancel</button></p>
+  </form>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1293,23 +1339,100 @@ function home(){return `<section class="hero2 spot"><div class="aurora" aria-hid
 <a class="desk-teaser spot" href="#desk"><div class="dt-ico" aria-hidden="true">✒️</div><div><p class="eyebrow">Private workspace</p><h2>The Writer’s Desk</h2><p>A private space for fragments, arguments, rough drafts and ideas that are not ready for the world.</p><small>Only you can see what you keep here.</small></div><span class="dt-go">Open your desk →</span></a>
 <h2 class="home-h">Fresh from the community</h2><div id="recent" class="list"></div>`}
 async function recent(){try{const l=(await api('/posts')).slice(0,3);$('#recent').innerHTML=l.length?l.map(postRow).join(''):emptyCard('🔥','The fire is waiting','No posts yet. Be the one to start the first debate.','<p><a class="btn" href="#community">Start a debate</a></p>')}catch(e){}}
-let deskRows=[];
+let deskRows=[],deskTrash=[],deskTab='notes',deskId=null,deskCur=null,deskMode='view',deskSnap='',deskRange=null;
+const DESK_RT='<!--rt-->',deskIsRich=b=>String(b||'').startsWith(DESK_RT);
+const DESK_OK={B:1,STRONG:1,I:1,EM:1,U:1,S:1,STRIKE:1,BR:1,P:1,DIV:1,UL:1,OL:1,LI:1,H2:1,H3:1,BLOCKQUOTE:1,SPAN:1,FONT:1};
+const DESK_FONTS={'georgia':"Georgia,serif",'times new roman':"'Times New Roman',serif",'arial':'Arial,sans-serif','verdana':'Verdana,sans-serif','courier new':"'Courier New',monospace",'trebuchet ms':"'Trebuchet MS',sans-serif",'comic sans ms':"'Comic Sans MS',cursive",'serif':'Georgia,serif','sans-serif':'Arial,sans-serif','monospace':"'Courier New',monospace",'cursive':"'Comic Sans MS',cursive"};
+const DESK_SIZES=['x-small','small','medium','large','x-large','xx-large'];
+/* keep only a short list of harmless formatting properties (the server applies the same rules again) */
+function deskStyle(st){const o=[];String(st||'').split(';').forEach(d=>{const i=d.indexOf(':');if(i<1)return;const k=d.slice(0,i).trim().toLowerCase(),v=d.slice(i+1).trim().toLowerCase();
+  if(k==='font-size'){const px=/^(\d{1,2})px$/.exec(v);if(DESK_SIZES.includes(v)||(px&&+px[1]>=10&&+px[1]<=72))o.push('font-size:'+v)}
+  else if(k==='font-family'){const f=v.split(',')[0].replace(/["']/g,'').trim();if(DESK_FONTS[f])o.push('font-family:'+DESK_FONTS[f])}
+  else if(k==='font-weight'&&/^(bold|[789]00)$/.test(v))o.push('font-weight:bold');
+  else if(k==='font-style'&&v==='italic')o.push('font-style:italic');
+  else if((k==='text-decoration'||k==='text-decoration-line')&&/underline|line-through/.test(v))o.push('text-decoration:'+(/underline/.test(v)?'underline':'line-through'));
+  else if(k==='text-align'&&/^(left|center|right)$/.test(v))o.push('text-align:'+v)});return o.join(';')}
+function deskClean(html){const doc=new DOMParser().parseFromString('<body>'+html,'text/html'),SZ={1:'x-small',2:'small',3:'medium',4:'large',5:'x-large',6:'xx-large',7:'xx-large'};
+  const walk=n=>{let o='';n.childNodes.forEach(c=>{
+    if(c.nodeType===3){o+=esc(c.nodeValue);return}
+    if(c.nodeType!==1)return;
+    const t=c.tagName;if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'||t==='TEMPLATE')return;
+    if(!DESK_OK[t]){o+=walk(c);return}
+    if(t==='BR'){o+='<br>';return}
+    if(t==='FONT'){let st='';const f=(c.getAttribute('face')||'').toLowerCase().split(',')[0].replace(/["']/g,'').trim();if(DESK_FONTS[f])st+='font-family:'+DESK_FONTS[f]+';';const z=SZ[c.getAttribute('size')];if(z)st+='font-size:'+z;o+='<span'+(st?' style="'+st+'"':'')+'>'+walk(c)+'</span>';return}
+    const tn=t.toLowerCase(),st=deskStyle(c.getAttribute('style')); /* style is allowed on every kept tag; deskStyle only lets harmless properties through */
+    o+='<'+tn+(st?' style="'+st+'"':'')+'>'+walk(c)+'</'+tn+'>'});return o};
+  return walk(doc.body)}
+const deskHtml=b=>{b=String(b||'');return deskIsRich(b)?deskClean(b.slice(DESK_RT.length)):esc(b).replace(/\r?\n/g,'<br>')};
+function deskPlain(b){b=String(b||'');if(!deskIsRich(b))return b.trim();const h=b.slice(DESK_RT.length).replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|h2|h3|blockquote)>/gi,'\n');const d=new DOMParser().parseFromString('<body>'+h,'text/html');d.querySelectorAll('script,style,template,noscript').forEach(x=>x.remove());return(d.body.textContent||'').replace(/\n{3,}/g,'\n\n').trim()}
 const deskWords=t=>(String(t||'').trim().match(/\S+/g)||[]).length;
-function deskCount(){const n=deskWords($('#dkb').value);$('#dkc').textContent=n+(n===1?' word':' words')+' · '+$('#dkb').value.length.toLocaleString()+' / 20,000'}
-function deskCards(list,anim){
-  if(!deskRows.length)return `<div class="card empty desk-empty"><div class="empty-ico" aria-hidden="true">✒️</div><h3>Your desk is clear</h3><p>Fragments, arguments, half-formed theories. Put the first one down before it escapes.</p><button class="btn" onclick="newDeskNote()">Write the first note</button></div>`;
+const deskTs=x=>{x=String(x||'');return new Date(x.includes('T')?x:x.replace(' ','T')+'Z')};
+function deskLeft(x){const ms=deskTs(x).getTime()+864e5-Date.now();if(!(ms>0))return 'any moment now';const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h?h+'h '+m+'m':(m||1)+' min'}
+
+/* ---- the editor ---- */
+const deskEd=()=>$('#dkb');
+function deskEdBody(){const t=(deskEd().innerText||'').replace(/\u00a0/g,' ').trim();return t?DESK_RT+deskClean(deskEd().innerHTML):''}
+const deskSerial=()=>JSON.stringify([$('#dkt').value.trim(),deskEdBody()]);
+function deskCount(){const t=(deskEd().innerText||'').trim(),n=deskWords(t);$('#dkc').textContent=n+(n===1?' word':' words')+' · '+t.length.toLocaleString()+' / 20,000'}
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s&&s.rangeCount&&deskEd()&&deskEd().contains(s.anchorNode))deskRange=s.getRangeAt(0).cloneRange()});
+function deskFocus(){const s=getSelection(),live=s.rangeCount&&deskEd().contains(s.anchorNode);deskEd().focus();if(!live&&deskRange){s.removeAllRanges();s.addRange(deskRange)}} /* keep the live selection; the saved one can go stale after an edit */
+function deskCmd(c){deskFocus();document.execCommand('styleWithCSS',false,false);document.execCommand(c,false,null);deskCount()}
+function deskSize(sel){if(!sel.value)return;deskFocus();document.execCommand('styleWithCSS',false,true);document.execCommand('fontSize',false,sel.value);sel.value='';deskCount()}
+function deskFont(sel){if(!sel.value)return;deskFocus();document.execCommand('styleWithCSS',false,true);document.execCommand('fontName',false,sel.value);sel.value='';deskCount()}
+deskEd().addEventListener('paste',e=>{e.preventDefault();const cd=e.clipboardData,h=cd.getData('text/html'),t=cd.getData('text/plain');document.execCommand('insertHTML',false,h?deskClean(h):esc(t).replace(/\r?\n/g,'<br>'));deskCount()});
+$('#deskd').addEventListener('cancel',e=>{if(deskMode==='edit'&&deskSerial()!==deskSnap&&!confirm('Discard your unsaved changes?'))e.preventDefault()});
+$('#deskd').addEventListener('close',()=>{deskMode='view'});
+
+/* ---- view (read-only) and edit modes ---- */
+function deskShow(mode){deskMode=mode;$('#deskView').hidden=mode!=='view';$('#deskEdit').hidden=mode!=='edit';if(!$('#deskd').open)$('#deskd').showModal()}
+function deskOpen(n){deskCur=n;deskId=n.id;const trashed=!!n.deleted_at,plain=deskPlain(n.body),w=deskWords(plain);
+  $('#dvt').textContent=n.title||'Untitled note';
+  $('#dvm').textContent=(trashed?'In Trash · removed for good in '+deskLeft(n.deleted_at)+' · ':'Last edited '+ago(n.updated_at||n.created_at)+' · ')+w+(w===1?' word':' words');
+  const body=$('#dvb');body.classList.toggle('empty',!plain);body.innerHTML=plain?deskHtml(n.body):'This note is empty.';
+  $('#dvAct').innerHTML=trashed
+    ?`<button class="btn" onclick="restoreDeskNote(${n.id},true)">↩ Restore</button><button class="btn ghost" onclick="deskForever(${n.id},true)">Delete forever</button><button class="btn ghost" onclick="$('#deskd').close()">Close</button>`
+    :`<button class="btn" onclick="deskEditMode()">✏️ Edit</button><button class="btn ghost" onclick="deskTrashCurrent()">🗑 Move to Trash</button><button class="btn ghost" onclick="$('#deskd').close()">Close</button>`;
+  deskShow('view');const vb=$('#dvb');vb.tabIndex=-1;vb.focus({preventScroll:true})}
+async function deskOpenId(id){try{deskOpen(await api('/me/desk/'+id))}catch(e){toast(e.message)}}
+function deskEditMode(){const n=deskCur||{title:'',body:''};$('#dkt').value=n.title||'';deskEd().innerHTML=deskHtml(n.body);$('#dke').textContent='';deskRange=null;deskCount();deskSnap=deskSerial();deskShow('edit');
+  if(matchMedia('(pointer:fine)').matches){deskEd().focus();const r=document.createRange();r.selectNodeContents(deskEd());r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}}
+function newDeskNote(){deskCur=null;deskId=null;deskEditMode();if(matchMedia('(pointer:fine)').matches)$('#dkt').focus()}
+function deskCancelEdit(){if(deskSerial()!==deskSnap&&!confirm('Discard your unsaved changes?'))return;if(deskId&&deskCur)deskShow('view');else $('#deskd').close()}
+async function saveDeskNote(e){e.preventDefault();
+  if((deskEd().innerText||'').trim().length>20000){$('#dke').textContent='A note can contain up to 20,000 characters.';return false}
+  const body={title:$('#dkt').value.trim(),body:deskEdBody()};
+  try{const r=await api(deskId?'/me/desk/'+deskId:'/me/desk',{method:deskId?'PUT':'POST',body});const id=deskId||r.id;toast('Note saved');await deskLoad();await deskOpenId(id)}catch(x){$('#dke').textContent=x.message}return false}
+
+/* ---- the Desk page: Notes and Trash ---- */
+function deskCards(list,src,anim){
+  if(!src.length)return `<div class="card empty desk-empty"><div class="empty-ico" aria-hidden="true">✒️</div><h3>Your desk is clear</h3><p>Fragments, arguments, half-formed theories. Put the first one down before it escapes.</p><button class="btn" onclick="newDeskNote()">Write the first note</button></div>`;
   if(!list.length)return '<div class="empty small">No notes match that search.</div>';
-  return `<div class="desk-grid">${list.map((n,i)=>{const body=(n.body||'').trim(),w=deskWords(body);return `<article class="desk-note" style="${anim?`--i:${Math.min(i,12)}`:'animation:none'}"><button class="desk-title" onclick="editDeskNote(${n.id})">${esc(n.title||'Untitled note')}</button>${body?`<p class="desk-excerpt">${esc(body.slice(0,420))}</p>`:'<p class="desk-excerpt none">Empty note</p>'}<div class="desk-foot"><span>${ago(n.updated_at||n.created_at)} · ${w} ${w===1?'word':'words'}</span><button class="desk-del" onclick="deleteDeskNote(${n.id})" aria-label="Delete note" title="Delete note">🗑</button></div></article>`}).join('')}</div>`}
-function deskFilter(q){q=q.trim().toLowerCase();const l=q?deskRows.filter(n=>((n.title||'')+' '+(n.body||'')).toLowerCase().includes(q)):deskRows;$('#deskNotes').innerHTML=deskCards(l,false);$('#deskCount').textContent=q?l.length+' of '+deskRows.length:deskRows.length+(deskRows.length===1?' note':' notes')}
+  return `<div class="desk-grid">${list.map((n,i)=>{const t=deskPlain(n.body),w=deskWords(t);return `<article class="desk-note" style="${anim?`--i:${Math.min(i,12)}`:'animation:none'}"><button class="desk-title" onclick="deskOpenId(${n.id})">${esc(n.title||'Untitled note')}</button>${t?`<p class="desk-excerpt">${esc(t.slice(0,420))}</p>`:'<p class="desk-excerpt none">Empty note</p>'}<div class="desk-foot"><span>${ago(n.updated_at||n.created_at)} · ${w} ${w===1?'word':'words'}</span><button class="desk-del" onclick="deleteDeskNote(${n.id})" aria-label="Move note to Trash" title="Move to Trash">🗑</button></div></article>`}).join('')}</div>`}
+function trashCards(list,src){
+  if(!src.length)return `<div class="card empty desk-empty"><div class="empty-ico" aria-hidden="true">🗑</div><h3>Trash is empty</h3><p>Notes you delete wait here for 24 hours, so you can change your mind.</p></div>`;
+  if(!list.length)return '<div class="empty small">No notes in Trash match that search.</div>';
+  return `<div class="desk-grid">${list.map(n=>{const t=deskPlain(n.body);return `<article class="desk-note" style="animation:none"><button class="desk-title" onclick="deskOpenId(${n.id})">${esc(n.title||'Untitled note')}</button>${t?`<p class="desk-excerpt">${esc(t.slice(0,240))}</p>`:'<p class="desk-excerpt none">Empty note</p>'}<div class="desk-foot"><span>Deleted ${ago(n.deleted_at)} · gone in ${deskLeft(n.deleted_at)}</span></div><div class="desk-row-acts"><button onclick="restoreDeskNote(${n.id})">↩ Restore</button><button class="danger" onclick="deskForever(${n.id})">Delete forever</button></div></article>`}).join('')}</div>`}
+function deskRender(anim){if(!$('#deskNotes'))return;const q=($('#deskQ')?$('#deskQ').value:'').trim().toLowerCase(),trash=deskTab==='trash',src=trash?deskTrash:deskRows;
+  const l=q?src.filter(n=>((n.title||'')+' '+deskPlain(n.body)).toLowerCase().includes(q)):src;
+  $('#deskNotes').innerHTML=trash?trashCards(l,src):deskCards(l,src,anim);
+  $('#deskCount').textContent=q?l.length+' of '+src.length:src.length+(src.length===1?' note':' notes');
+  $('#dtN').textContent=deskRows.length?'('+deskRows.length+')':'';$('#dtT').textContent=deskTrash.length?'('+deskTrash.length+')':'';
+  $('#dtNotes').classList.toggle('on',!trash);$('#dtTrash').classList.toggle('on',trash);
+  $('#deskTrashInfo').hidden=!trash;$('#deskEmpty').hidden=!deskTrash.length}
+function deskFilter(){deskRender(false)}
+function deskSetTab(t){deskTab=t;deskRender(false)}
+async function deskLoad(){[deskRows,deskTrash]=await Promise.all([api('/me/desk'),api('/me/desk/trash')]);deskRender(false)}
 async function writerDesk(){if(!user){openAuth();return}
-  app.innerHTML=`<div class="desk-head"><div><p class="eyebrow">Private workspace</p><h1>The Writer’s Desk</h1><p class="lede">A private notebook for unfinished thoughts. Nothing here is published.</p></div><button class="btn" onclick="newDeskNote()">+ New note</button></div><div class="desk-bar"><label class="sr" for="deskQ">Search your notes</label><input id="deskQ" type="search" placeholder="Search your notes…" oninput="deskFilter(this.value)" autocomplete="off"><span class="desk-count" id="deskCount"></span></div><div id="deskNotes"><div class="desk-grid">${'<div class="desk-note" style="animation:none"><span class="skel" style="width:60%;height:20px"></span><span class="skel short"></span><span class="skel short" style="width:80%"></span></div>'.repeat(3)}</div></div>`;
-  try{deskRows=await api('/me/desk');$('#deskNotes').innerHTML=deskCards(deskRows,true);$('#deskCount').textContent=deskRows.length+(deskRows.length===1?' note':' notes')}catch(e){$('#deskNotes').innerHTML=`<div class="card empty small">${esc(e.message)}</div>`}}
-let deskId=null;
-function openDesk(id,t,b){deskId=id;$('#dkt').value=t||'';$('#dkb').value=b||'';$('#dke').textContent='';deskCount();$('#deskd').showModal();if(matchMedia('(pointer:fine)').matches)(id?$('#dkb'):$('#dkt')).focus()}
-function newDeskNote(){openDesk(null,'','')}
-async function saveDeskNote(e){e.preventDefault();const body={title:$('#dkt').value.trim(),body:$('#dkb').value.trim()};try{await api(deskId?'/me/desk/'+deskId:'/me/desk',{method:deskId?'PUT':'POST',body});$('#deskd').close();toast('Note saved');writerDesk()}catch(x){$('#dke').textContent=x.message}return false}
-async function editDeskNote(id){try{const n=await api('/me/desk/'+id);openDesk(id,n.title,n.body)}catch(e){toast(e.message)}}
-async function deleteDeskNote(id){if(!confirm('Delete this private note permanently?'))return;try{await api('/me/desk/'+id,{method:'DELETE'});writerDesk()}catch(e){toast(e.message)}}
+  deskTab='notes';
+  app.innerHTML=`<div class="desk-head"><div><p class="eyebrow">Private workspace</p><h1>The Writer’s Desk</h1><p class="lede">A private notebook for unfinished thoughts. Nothing here is published.</p></div><button class="btn" onclick="newDeskNote()">+ New note</button></div><div class="desk-tabs" role="tablist"><button class="desk-tab on" id="dtNotes" role="tab" onclick="deskSetTab('notes')">Notes <span id="dtN"></span></button><button class="desk-tab" id="dtTrash" role="tab" onclick="deskSetTab('trash')">🗑 Trash <span id="dtT"></span></button></div><div class="desk-bar"><label class="sr" for="deskQ">Search your notes</label><input id="deskQ" type="search" placeholder="Search your notes…" oninput="deskFilter()" autocomplete="off"><span class="desk-count" id="deskCount"></span></div><div class="desk-trash-info" id="deskTrashInfo" hidden><span>Notes in Trash are deleted for good after 24 hours.</span><button class="btn ghost" id="deskEmpty" onclick="emptyDeskTrash()">Empty Trash</button></div><div id="deskNotes"><div class="desk-grid">${'<div class="desk-note" style="animation:none"><span class="skel" style="width:60%;height:20px"></span><span class="skel short"></span><span class="skel short" style="width:80%"></span></div>'.repeat(3)}</div></div>`;
+  try{[deskRows,deskTrash]=await Promise.all([api('/me/desk'),api('/me/desk/trash')]);deskRender(true)}catch(e){$('#deskNotes').innerHTML=`<div class="card empty small">${esc(e.message)}</div>`}}
+
+/* ---- trash actions ---- */
+async function deleteDeskNote(id){try{await api('/me/desk/'+id,{method:'DELETE'});toast('Moved to Trash. You can restore it for 24 hours.');await deskLoad()}catch(e){toast(e.message)}}
+async function deskTrashCurrent(){if(!deskId)return;try{await api('/me/desk/'+deskId,{method:'DELETE'});$('#deskd').close();toast('Moved to Trash. You can restore it for 24 hours.');await deskLoad()}catch(e){toast(e.message)}}
+async function restoreDeskNote(id,fromView){try{await api('/me/desk/'+id+'/restore',{method:'POST'});if(fromView)$('#deskd').close();toast('Note restored');deskTab='notes'}catch(e){toast(e.message)}try{await deskLoad()}catch(e){}}
+async function deskForever(id,fromView){if(!confirm('Delete this note for good? This cannot be undone.'))return;try{await api('/me/desk/'+id+'/forever',{method:'DELETE'});if(fromView)$('#deskd').close();toast('Note deleted for good')}catch(e){toast(e.message)}try{await deskLoad()}catch(e){}}
+async function emptyDeskTrash(){if(!deskTrash.length)return;if(!confirm('Delete '+deskTrash.length+(deskTrash.length===1?' note':' notes')+' in Trash for good? This cannot be undone.'))return;try{await api('/me/desk-trash',{method:'DELETE'});toast('Trash emptied')}catch(e){toast(e.message)}try{await deskLoad()}catch(e){}}
 
 function archive(){const q=$('#q').value.toLowerCase(),secs=secList();if(!secs.includes(archiveSec))archiveSec='All';
   const l=ARTICLES.filter(a=>(archiveSec==='All'||secOf(a)===archiveSec)&&(a.title+' '+words(a)).toLowerCase().includes(q));
