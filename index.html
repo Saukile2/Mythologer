@@ -8,6 +8,17 @@
 <meta name="description" content="Investigations into myths, folklore and ancient mysteries: what the sources say, where the speculation starts, and a community to debate it.">
 <meta name="theme-color" content="#0b0a0d">
 <script>
+/* v5.4 small phones and feature phones open the Lite version by default. "Full site" in Lite sets mth_full so nobody is bounced back. */
+(function(){try{
+  if(/[?&]full=1(&|$)/.test(location.search))localStorage.setItem('mth_full','1');
+  var full=localStorage.getItem('mth_full')==='1';window.__full=full;
+  var w=screen.width,h=screen.height,mn=Math.min(w,h),mx=Math.max(w,h),ua=navigator.userAgent||'';
+  var tiny=w>0&&h>0&&(mn<=320||mx<=600)||/KaiOS|Opera Mini|JioPhone|Series ?40/i.test(ua);
+  window.__tiny=tiny;
+  if(tiny&&!full)location.replace('https://mythologer-backend.onrender.com/lite');
+}catch(e){}})();
+</script>
+<script>
 try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}(function(){try{var a=JSON.parse(localStorage.getItem('mth_look')||'{}'),m={ink:'#0b0a0d',slate:'#1b222c',parchment:'#f1e6d0',paper:'#f6f7f9','glass-dark':'#0a101b','glass-light':'#eaf0f8'},pk=a.picked||{},low=(function(){try{var c=navigator.connection||{};return window.__lowEnd=!!(screen.width<=320||c.saveData||/(^|-)2g$/.test(c.effectiveType||''))}catch(e){return false}})(),k=(m[a.app]&&(pk.app||a.app!=='ink'))?a.app:(low?'ink':'glass-dark');document.documentElement.setAttribute('data-look',k);document.querySelector('meta[name=theme-color]').setAttribute('content',m[k])}catch(e){}})()</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1083,7 +1094,7 @@ header nav a{position:relative;z-index:1}
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a href="https://mythologer-backend.onrender.com/lite" title="Text-only version for slow connections and small phones">Lite version</a> · <span class="app-version" title="Mythologer version">v5.0</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a href="https://mythologer-backend.onrender.com/lite" onclick="try{localStorage.removeItem('mth_full')}catch(e){}" title="Text-only version for slow connections and small phones">Lite version</a> · <span class="app-version" title="Mythologer version">v5.0</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
@@ -2326,7 +2337,7 @@ document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.c
     d.innerHTML=(why==='fail'?'Taking a long time to load? ':'Small screen or slow connection? ')+'<a href="'+LITE+'" style="color:#0645ad;font-weight:bold">Use the Lite version</a> <button type="button" style="margin-left:8px;font:inherit;padding:2px 8px">Dismiss</button>';
     d.querySelector('button').onclick=function(){try{sessionStorage.setItem('mth_lite_no','1')}catch(e){}d.remove()};
     document.body.appendChild(d)}
-  addEventListener('load',function(){if(window.__lowEnd)setTimeout(function(){offer('low')},1200)});
+  addEventListener('load',function(){var c=navigator.connection||{};if(!window.__full&&!window.__tiny&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))setTimeout(function(){offer('low')},1200)});
   setTimeout(function(){var a=document.getElementById('app');if(!a||(a.textContent||'').replace(/\s+/g,'').length<40)offer('fail')},10000);
   addEventListener('error',function(){setTimeout(function(){var a=document.getElementById('app');if(!a||(a.textContent||'').replace(/\s+/g,'').length<40)offer('fail')},3000)});
 })();
