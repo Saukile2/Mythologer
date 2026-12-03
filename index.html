@@ -76,6 +76,10 @@ main{flex:1;padding-top:32px;padding-bottom:48px}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:24px;width:min(460px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.7)}dialog label{display:block;margin:12px 0 4px;font-size:.9rem;color:var(--muted)}
 .err{color:var(--bad);min-height:1.4em;margin:8px 0 0}
+/* v6.0 admin password reset */
+.ask-admin{text-align:center;margin:10px 0 0}.ask-admin p{margin:4px 0}.wa-reset{font-size:.9rem;overflow-wrap:anywhere}
+.temp-pw{display:block;font:600 1.5rem/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;padding:12px;border:1px dashed var(--line);border-radius:10px;overflow-wrap:anywhere;user-select:all}
+body.mustpw header nav,body.mustpw #q,body.mustpw .install-trigger{display:none!important}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--toast);color:var(--toast-fg);padding:10px 18px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;z-index:99}#toast.show{opacity:1;transform:translate(-50%,0)}
 footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--muted);font-size:.85rem}
 .stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0 24px}
@@ -1129,11 +1133,11 @@ header nav a{position:relative;z-index:1}
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a href="https://mythologer-backend.onrender.com/lite" onclick="try{localStorage.removeItem('mth_full')}catch(e){}" title="Text-only version for slow connections and small phones">Lite version</a> · <span class="app-version" title="Mythologer version">v5.9</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a href="https://mythologer-backend.onrender.com/lite" onclick="try{localStorage.removeItem('mth_full')}catch(e){}" title="Text-only version for slow connections and small phones">Lite version</a> · <span class="app-version" title="Mythologer version">v6.0</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
-  <label for="au">Username</label><input id="au" required minlength="3" maxlength="24" autocomplete="username">
+  <label for="au">Username</label><input id="au" required minlength="3" maxlength="24" autocomplete="username" oninput="syncResetLinks()">
   <label for="ap">Password (10+ characters)</label><input id="ap" type="password" required minlength="1" autocomplete="current-password">
   <div id="registerFields" hidden><label for="aregemail">Private account / recovery email (optional)</label><input id="aregemail" type="email" maxlength="254" placeholder="you@example.com"><small class="muted">If email recovery is enabled, we’ll send a verification link after sign-up.</small><label for="aregdisplay">Display name</label><input id="aregdisplay" maxlength="60" placeholder="How your name appears to readers"><label for="aregbio">Short bio (optional)</label><textarea id="aregbio" rows="3" maxlength="400" placeholder="Tell readers what you write about."></textarea>
   <p class="form-hint">You can add public contact details and social links later from Edit profile.</p>
@@ -1141,6 +1145,7 @@ header nav a{position:relative;z-index:1}
   <p class="err" id="ae" role="alert"></p>
   <p><button class="btn" id="as"></button> <button type="button" class="btn ghost" onclick="authd.close()">Cancel</button></p>
   <p><a href="#" id="aw"></a></p><p id="forgotRow" hidden><button type="button" class="link" onclick="openForgot()">Forgot your password?</button></p><p class="form-hint" id="recHint">Password recovery by email is optional. After you log in, add and confirm a private recovery email from your profile.</p>
+  <div class="ask-admin" id="askAdmin"><p class="form-hint">Forgot your password and have no recovery email? Ask admin to reset your password.</p><p><a class="wa-reset" href="https://wa.me/265995463709?text=Hello%2C%20my%20Mythologer%20username%20is%20___%20and%20I%20need%20my%20password%20reset." target="_blank" rel="noopener noreferrer" onclick="syncResetLinks()">Message admin on WhatsApp: +265 99 546 3709</a></p></div>
 </form></dialog>
 
 <dialog id="postd"><form onsubmit="return doPost(event)">
@@ -1218,10 +1223,19 @@ header nav a{position:relative;z-index:1}
 <dialog id="forgotd"><form onsubmit="return doForgot(event)">
   <h2 style="margin-top:0">Reset your password</h2>
   <p class="form-hint">Enter your username. If it has a confirmed recovery email, we’ll send a one-time link that expires in 30 minutes. Nothing is revealed about whether the account exists.</p>
-  <label for="fgu">Username</label><input id="fgu" required minlength="3" maxlength="24" autocomplete="username">
+  <label for="fgu">Username</label><input id="fgu" required minlength="3" maxlength="24" autocomplete="username" oninput="syncResetLinks()">
   <p class="err" id="fge" role="alert"></p><p id="fgo" style="color:var(--ok)" role="status"></p>
   <p><button class="btn" id="fgb">Send reset link</button> <button type="button" class="btn ghost" onclick="$('#forgotd').close()">Close</button></p>
+  <div class="ask-admin"><p class="form-hint">Forgot your password and have no recovery email? Ask admin to reset your password.</p><p><a class="wa-reset" href="https://wa.me/265995463709?text=Hello%2C%20my%20Mythologer%20username%20is%20___%20and%20I%20need%20my%20password%20reset." target="_blank" rel="noopener noreferrer" onclick="syncResetLinks()">Message admin on WhatsApp: +265 99 546 3709</a></p></div>
 </form></dialog>
+
+<dialog id="tmpd" onclose="clearTempPassword()">
+  <h2 style="margin-top:0">Temporary password</h2>
+  <p>For <b id="tmpUser"></b>. Send it to them on WhatsApp. <b>It is shown only once</b>: after you close this panel it cannot be seen again.</p>
+  <code class="temp-pw" id="tmpPw"></code>
+  <p class="form-hint">They have been signed out everywhere and must choose a new password when they log in with this one.</p>
+  <p><button type="button" class="btn" id="tmpCopy" onclick="copyTempPassword()">Copy</button> <button type="button" class="btn ghost" onclick="$('#tmpd').close()">Done</button></p>
+</dialog>
 
 <dialog id="recd"><form onsubmit="return recoverySubmit(event)">
   <h2 style="margin-top:0">Recovery email</h2>
@@ -1344,7 +1358,9 @@ async function api(p,o={}){
   const r=await fetch('https://mythologer-backend.onrender.com/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined});
   const d=await r.json().catch(()=>({}));
   // Surface the actual error message from the backend instead of a generic fallback
-  if(!r.ok){if(r.status===403&&token&&d.error==='Invalid token')logout(true);throw new Error(d.error||d.message||'Error '+r.status)}
+  if(!r.ok){if(r.status===403&&token&&d.error==='Invalid token')logout(true);
+    if(r.status===403&&d.code==='password_change_required'&&user&&!user.must_change_password){user.must_change_password=true;nav();route()}
+    throw new Error(d.error||d.message||'Error '+r.status)}
   return d;
 }
 
@@ -1758,7 +1774,7 @@ function renderAdmin(){
   const submissionsTbl=submissions.length?`<div class="list">${submissions.map(x=>{const detail=x.submission_type==='metadata_update'?`Proposed metadata: ${esc(x.payload.title||'Title')}, ${esc(x.payload.category_id?'category changed':'metadata updated')}`:x.submission_type==='chapter_update'?`Chapter revision: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_add'?`New chapter: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_delete'?'Chapter deletion request':x.submission_type==='chapter_reorder'?'Chapter order change':'First publication';return `<div class="card"><div class="head"><div><span class="status-pill pending">Pending review</span> <span class="tag">${esc(x.submission_type.replaceAll('_',' '))}</span><h3 style="margin:7px 0">${esc(x.book_title)}</h3><small>By ${esc(x.author)} · ${ago(x.created_at)}</small><p>${detail}</p></div><div class="admin-panel-actions"><button class="btn ghost" onclick="reviewPreview(${x.id})">Preview changes</button> <button class="btn ghost" onclick="location.hash='#b/${x.book_id}'">Open book</button><button class="btn" onclick="reviewSubmission(${x.id},'approve')">Approve</button><button class="btn danger" onclick="reviewSubmission(${x.id},'reject')">Reject</button></div></div></div>`}).join('')}</div>`:'<p class="muted">Nothing is waiting for approval. New books and revisions will appear here.</p>';
   const categoryTable=(kind,rows)=>`<h3>${kind==='book'?'Book categories':'Community categories'}</h3><p><button class="btn" onclick="createCategory('${kind}')">+ Add category</button></p>${rows.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Category</th><th>Slug</th><th>Order</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.icon)} ${esc(c.name)}</td><td>${esc(c.slug)}</td><td>${c.sort_order}</td><td>${c.active?'Active':'Inactive'}</td><td><button class="btn ghost" onclick="editCategory('${kind}',${c.id})">Edit</button> <button class="btn danger" onclick="removeCategory('${kind}',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No categories yet.</p>'}`;
   const categoriesTbl=categoryTable('book',categories.books||[])+categoryTable('community',categories.community||[]);
-  const userTbl=users.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Member</th><th>Joined</th><th>Books</th><th>Posts</th><th>Status</th><th>Action</th></tr></thead><tbody>${users.map(u=>`<tr><td><a href="#u/${u.id}">${esc(u.display_name||u.username)}</a> <small>@${esc(u.username)}</small></td><td>${ago(u.created_at)}</td><td>${u.book_count}</td><td>${u.post_count}</td><td>${esc(u.account_status)}</td><td>${u.account_status==='active'?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No members.</p>';
+  const userTbl=users.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Member</th><th>Joined</th><th>Books</th><th>Posts</th><th>Status</th><th>Action</th></tr></thead><tbody>${users.map(u=>`<tr><td><a href="#u/${u.id}">${esc(u.display_name||u.username)}</a> <small>@${esc(u.username)}</small></td><td>${ago(u.created_at)}</td><td>${u.book_count}</td><td>${u.post_count}</td><td>${esc(u.account_status)}</td><td>${u.account_status==='active'?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}${Number(u.is_admin)?'':` <button class="btn ghost" data-name="${esc(u.username)}" onclick="resetMemberPassword(${u.id},this)">Reset password</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No members.</p>';
   const reportTbl=reports.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Report</th><th>Reason</th><th>Reporter</th><th>Status</th><th></th></tr></thead><tbody>${reports.map(r=>`<tr><td>${esc(r.target_type)} #${r.target_id}</td><td>${esc(r.reason)}<br><small>${esc(r.details)}</small></td><td>${esc(r.reporter)}</td><td>${esc(r.status)}</td><td><button class="btn ghost" onclick="reviewReport(${r.id},'resolved')">Resolve</button> <button class="btn danger" onclick="reviewReport(${r.id},'dismissed')">Dismiss</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No reports submitted.</p>';
   const storageTbl=`<div class="admin-grid"><div class="card stat"><b>${storage.total?.files||0}</b><span>Tracked images</span></div><div class="card stat"><b>${((storage.total?.bytes||0)/1024/1024).toFixed(2)} MB</b><span>Tracked image size</span></div></div>${(storage.breakdown||[]).map(x=>`<p>${esc(x.purpose)}: ${x.files} files · ${(x.bytes/1024).toFixed(1)} KB</p>`).join('')||'<p class="muted">No uploaded images tracked yet.</p>'}`;
   const auditTbl=audit.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>Details</th><th>When</th></tr></thead><tbody>${audit.map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(x.actor||'System')}</td><td>${esc(x.target_type||'')} ${esc(x.target_id||'')}</td><td>${esc(x.details)}</td><td>${ago(x.created_at)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Administrative activity will appear here.</p>';
@@ -1775,6 +1791,16 @@ async function createCategory(kind){const name=prompt('Category name:');if(!name
 async function editCategory(kind,id){const c=(kind==='book'?adminData.categories.books:adminData.categories.community).find(x=>x.id===id);if(!c)return;const name=prompt('Category name:',c.name);if(name===null)return;const icon=prompt('Emoji or icon:',c.icon)||c.icon;const hue=prompt('Accent colour hue:',String(c.hue))||c.hue;const description=prompt('Description:',c.description)||'';const active=confirm('Keep this category active? Cancel will deactivate it.');try{await api(`/admin/categories/${kind}/${id}`,{method:'PUT',body:{name,icon,hue:Number(hue),description,active,sort_order:c.sort_order}});toast('Category updated');await admin()}catch(e){toast(e.message)}}
 async function removeCategory(kind,id){if(!confirm('Delete this category? Categories in use cannot be deleted.'))return;try{await api(`/admin/categories/${kind}/${id}`,{method:'DELETE'});toast('Category deleted');await admin()}catch(e){toast(e.message)}}
 async function setMemberStatus(id,status){if(!confirm(`${status==='active'?'Restore':'Suspend'} this member?`))return;try{await api(`/admin/users/${id}/status`,{method:'PUT',body:{status}});toast('Member status updated');await admin()}catch(e){toast(e.message)}}
+async function resetMemberPassword(id,btn){const name=btn.dataset.name;
+  if(!confirm(`Reset the password for @${name}?\n\nTheir current password stops working and they are signed out everywhere.`))return;
+  btn.disabled=true;
+  try{const r=await api(`/admin/users/${id}/reset-password`,{method:'POST',body:{}});
+    $('#tmpUser').textContent='@'+r.username;$('#tmpPw').textContent=r.temporary_password;$('#tmpCopy').textContent='Copy';$('#tmpd').showModal()}
+  catch(e){toast(e.message)}finally{btn.disabled=false}}
+async function copyTempPassword(){const el=$('#tmpPw');
+  try{await navigator.clipboard.writeText(el.textContent);$('#tmpCopy').textContent='Copied ✓'}
+  catch(e){const range=document.createRange();range.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);toast('Could not copy automatically. The password is selected: copy it by hand.')}}
+function clearTempPassword(){$('#tmpPw').textContent='';$('#tmpUser').textContent=''}
 async function reviewReport(id,status){let action='none',note='';if(status==='resolved'){const choice=prompt('Optional action:\n0: status only\n1: remove/hide reported content\n2: restrict reported member\n3: send a notice\nEnter 0–3','0');if(choice===null)return;action=({'1':'remove','2':'restrict','3':'notify'}[choice]||'none');if(action==='restrict')note=prompt('Restriction status: suspended or banned','suspended')||'suspended';else if(action==='notify')note=prompt('Notice text','Please review our community guidelines.')||''}const reporterMessage=prompt('Optional note for the reporter (blank uses a standard message)','')||'';try{await api(`/admin/reports/${id}`,{method:'PUT',body:{status,action,action_value:note,reporter_message:reporterMessage}});toast('Report reviewed');await admin()}catch(e){toast(e.message)}}
 async function adminDel(kind,id){const msg=kind==='posts'?'Delete this post and all its comments permanently?':kind==='articles'?'Delete this article permanently?':'Delete this comment permanently?';if(!confirm(msg))return;try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');if(kind==='articles')await loadDbArticles();await admin()}catch(e){toast(e.message)}}
 
@@ -1871,7 +1897,7 @@ async function saveProfile(e){e.preventDefault();const socials={};SOC.forEach(([
 function changePassword(){$('#pwe').textContent='';$('#pwc').value='';$('#pwn').value='';$('#pwd').showModal()}
 async function doChangePassword(e){e.preventDefault();try{await api('/auth/change-password',{method:'POST',body:{current_password:$('#pwc').value,new_password:$('#pwn').value}});$('#pwd').close();logout();toast('Password changed. Please log in again; other sessions have been signed out.')}catch(x){$('#pwe').textContent=x.message}return false}
 async function uploadAvatar(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const d=await api('/users/'+user.id+'/profile'),image=await compressPhoto(file,110,500),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'avatar'}});await api('/users/me/profile',{method:'PUT',body:{email:d.user.email||'',display_name:d.user.display_name||'',bio:d.user.bio||'',contact_email:d.user.contact_email||'',contact_url:d.user.contact_url||'',whatsapp_number:d.user.whatsapp_number||'',social_links:d.user.social_links||{},avatar_url:r.url}});toast('Profile image updated');profile(user.id)}catch(e){toast(e.message)}}
-async function refreshUnread(){if(!user)return;try{const [n,m]=await Promise.all([api('/me/notifications/unread-count'),api('/me/messages/unread-count')]);const b=$('#notifybadge'),mb=$('#messagebadge'),total=(m.count||0)+(m.requests||0);if(b){b.textContent=n.count>99?'99+':n.count;b.hidden=!n.count}if(mb){mb.textContent=total>99?'99+':total;mb.hidden=!total}const dot=$('#umdot');if(dot)dot.hidden=!total;}catch(e){}}
+async function refreshUnread(){if(!user||user.must_change_password)return;try{const [n,m]=await Promise.all([api('/me/notifications/unread-count'),api('/me/messages/unread-count')]);const b=$('#notifybadge'),mb=$('#messagebadge'),total=(m.count||0)+(m.requests||0);if(b){b.textContent=n.count>99?'99+':n.count;b.hidden=!n.count}if(mb){mb.textContent=total>99?'99+':total;mb.hidden=!total}const dot=$('#umdot');if(dot)dot.hidden=!total;}catch(e){}}
 const noticeLink=n=>{const go=(h,t)=>` <button class="link" onclick="$('#notifyd').close();location.hash='${h}'">${t}</button>`;if((n.type==='direct_message'||n.type==='message_request_accepted')&&n.target_id)return go('#chat/'+Number(n.target_id),'Open conversation');if(n.type==='message_request')return go('#inbox/requests','Review request');if(n.type==='book_review'&&n.target_id)return go('#b/'+Number(n.target_id),'See review');if(/^lounge_/.test(n.type))return go('#community/lounge','Open the Lounge');return ''};
 async function showNotifications(){if(!user)return openAuth();try{const rows=await api('/me/notifications');$('#notifylist').innerHTML=rows.length?rows.map(n=>`<div class="profile-item"><p>${esc(n.message)}</p><small>${ago(n.created_at)} · ${n.is_read?'Read':'Unread'}</small>${noticeLink(n)}${!n.is_read?` <button class="link" onclick="markNotification(${n.id})">Mark read</button>`:''}</div>`).join(''):'<p class="muted">No notifications yet.</p>';$('#notifyd').showModal();refreshUnread()}catch(e){toast(e.message)}}
 async function markNotification(id){try{await api('/me/notifications/'+id+'/read',{method:'PUT'});showNotifications()}catch(e){toast(e.message)}}
@@ -2348,7 +2374,9 @@ async function checkRecovery(){
   if(RECOV_OK!==true){try{RECOV_OK=!!(await api('/auth/recovery-available')).available}catch(e){RECOV_OK=null}} /* only remember a YES, so one slow or failed check never hides the link */
   const row=$('#forgotRow'),h=$('#recHint');if(row)row.hidden=mode!=='login';
   if(h)h.textContent=RECOV_OK?'Forgot your password? If you saved and confirmed a private recovery email, we can email you a one-time reset link.':'Password recovery by email is optional. After you log in, add and confirm a private recovery email from your profile.'}
-function openForgot(){$('#fge').textContent='';$('#fgo').textContent='';$('#fgu').value=$('#au').value.trim();$('#fgb').disabled=false;$('#authd').close();$('#forgotd').showModal()}
+function syncResetLinks(){const links=$$('.wa-reset');links.forEach(a=>{const box=a.closest('dialog').querySelector('#au,#fgu'),name=(box&&box.value.trim())||'___';
+  a.href='https://wa.me/265995463709?text='+encodeURIComponent(`Hello, my Mythologer username is ${name} and I need my password reset.`)})}
+function openForgot(){$('#fge').textContent='';$('#fgo').textContent='';$('#fgu').value=$('#au').value.trim();syncResetLinks();$('#fgb').disabled=false;$('#authd').close();$('#forgotd').showModal()}
 async function doForgot(e){e.preventDefault();$('#fge').textContent='';$('#fgo').textContent='';const b=$('#fgb');b.disabled=true;
   try{const r=await api('/auth/forgot',{method:'POST',body:{username:$('#fgu').value.trim()}});$('#fgo').textContent=r.message}catch(x){$('#fge').textContent=x.message;b.disabled=false}return false}
 const recState={d:null,mode:''};
@@ -2393,12 +2421,12 @@ async function doReset(e){e.preventDefault();const a=$('#rsp').value,b=$('#rsp2'
 /* ---------- auth ---------- */
 function openAuth(m='login'){mode=m;const l=m==='login';$('#at').textContent=l?'Log in':'Create account';$('#as').textContent=l?'Log in':'Sign up';
   $('#aw').textContent=l?'No account? Sign up':'Already registered? Log in';$('#aw').onclick=e=>{e.preventDefault();openAuth(l?'register':'login')};$('#ae').textContent='';
-  $('#ap').autocomplete=l?'current-password':'new-password';$('#ap').minLength=l?1:10;$('#registerFields').hidden=l;if(!$('#authd').open)$('#authd').showModal();checkRecovery()}
+  $('#ap').autocomplete=l?'current-password':'new-password';$('#ap').minLength=l?1:10;$('#registerFields').hidden=l;$('#askAdmin').hidden=!l;syncResetLinks();if(!$('#authd').open)$('#authd').showModal();checkRecovery()}
 async function doAuth(e){e.preventDefault();
   const btn=$('#as'),err=$('#ae'),label=btn.textContent;err.textContent='';btn.disabled=true;btn.textContent=mode==='login'?'Logging in…':'Creating account…';
   const slow=setTimeout(()=>{err.textContent='Still working. The server may be waking up, which can take up to a minute.'},6000);
   try{const r=await api('/auth/'+mode,{method:'POST',body:{username:$('#au').value.trim(),password:$('#ap').value,email:$('#aregemail')?.value.trim()||'',display_name:$('#aregdisplay').value.trim(),bio:$('#aregbio').value.trim()}});token=r.token;user=r.user;
-    try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();toast(r.verification_sent?'Welcome, '+user.username+' — check your inbox to verify your email.':'Welcome, '+user.username)}
+    try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();if(!user.must_change_password)toast(r.verification_sent?'Welcome, '+user.username+' — check your inbox to verify your email.':'Welcome, '+user.username)}
   catch(x){err.textContent=/failed to fetch|networkerror|load failed/i.test(x.message)?'Could not reach the server. Check your connection and try again.':x.message}
   finally{clearTimeout(slow);btn.disabled=false;btn.textContent=label}
   return false}
@@ -2406,6 +2434,8 @@ function logout(silent){token=null;user=null;try{localStorage.removeItem('t')}ca
 function nav(){
   const nm=user?(user.display_name||user.username):'';
   adoptLook(user);
+  const must=!!(user&&user.must_change_password);document.body.classList.toggle('mustpw',must);
+  if(must){$$('dialog[open]').forEach(d=>d.close());$('#who').innerHTML='<button class="btn ghost" onclick="logout()">Log out</button>';return}
   $('#who').innerHTML=user?`<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="icon-btn notify-wrap" onclick="showNotifications()" title="Notifications" aria-label="Notifications">🔔<span id="notifybadge" class="notify-badge" hidden></span></button><div class="umenu"><button class="umenu-btn" id="umbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" onclick="toggleUserMenu(event)">${avatarHtml(user.avatar_url,nm)}<span class="uname">${esc(nm)}</span><span class="caret" aria-hidden="true">▾</span><span id="umdot" class="umdot" hidden></span></button><div class="umenu-pop" id="umpop" role="menu" hidden><div class="umenu-head"><strong>${esc(nm)}</strong><small>@${esc(user.username)}</small></div><a role="menuitem" href="#u/${user.id}">Profile</a><a role="menuitem" href="#inbox">Messages<span id="messagebadge" class="umbadge" hidden></span></a><a role="menuitem" href="#desk">Writer’s Desk</a>${user.is_admin?'<a role="menuitem" href="#admin">Admin</a>':''}<button role="menuitem" onclick="closeUserMenu();openLook()">Appearance</button><button role="menuitem" onclick="closeUserMenu();changePassword()">Change password</button><button role="menuitem" class="install-trigger" onclick="closeUserMenu();installApp()" ${deferredInstall?'':'hidden'}>Install app</button><hr><button role="menuitem" onclick="closeUserMenu();logout()">Log out</button></div></div>`:'<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="btn" onclick="openAuth()">Log in</button>';
   if(user)refreshUnread()}
 function placeUserMenu(){const p=$('#umpop'),b=$('#umbtn');if(!p||p.hidden||!b)return;const host=p.offsetParent||b.parentNode,hr=host.getBoundingClientRect(),br=b.getBoundingClientRect(),w=p.offsetWidth,vw=document.documentElement.clientWidth,m=8;
@@ -2417,8 +2447,20 @@ document.addEventListener('click',e=>{if(!e.target.closest('.umenu'))closeUserMe
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeUserMenu()});
 addEventListener('hashchange',closeUserMenu);
 
+/* ---------- forced password change after an admin reset (the server enforces it too) ---------- */
+function forcedPasswordPage(){
+  if($('#mpw'))return; /* already showing: keep what has been typed */
+  app.innerHTML=`<div class="read"><div class="card rec-card"><h1>Choose a new password</h1><p>An administrator reset your password. Choose your own before you carry on.</p><form id="mpw" onsubmit="return doForcedPassword(event)"><label for="mpc">Temporary password</label><input id="mpc" type="password" required autocomplete="current-password"><label for="mpn">New password (10+ characters)</label><input id="mpn" type="password" required minlength="10" maxlength="100" autocomplete="new-password"><label for="mpn2">Repeat it</label><input id="mpn2" type="password" required minlength="10" maxlength="100" autocomplete="new-password"><p class="err" id="mpe" role="alert"></p><p><button class="btn" id="mpb">Change password</button> <button type="button" class="btn ghost" onclick="logout()">Log out</button></p></form></div></div>`}
+async function doForcedPassword(e){e.preventDefault();const a=$('#mpn').value,err=$('#mpe'),b=$('#mpb');err.textContent='';
+  if(a!==$('#mpn2').value){err.textContent='The two passwords do not match.';return false}
+  b.disabled=true;
+  try{await api('/auth/change-password',{method:'POST',body:{current_password:$('#mpc').value.trim(),new_password:a}});
+    app.innerHTML='';logout();toast('Password changed. Please log in again; other sessions have been signed out.');openAuth()}
+  catch(x){err.textContent=x.message;b.disabled=false}return false}
+
 /* ---------- router ---------- */
 function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOff){pageOff();pageOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
+  if(user&&user.must_change_password){forcedPasswordPage();return}
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k==='lounge-invite'?'community':k)));
   if(k==='home'){app.innerHTML=home();recent();heroInit()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a)initArticleTabs(a)}
   else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='verify-email')verifyEmailPage(id);else if(k==='reset')resetPage(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else if(k==='desk')writerDesk();else app.innerHTML=nf()}
