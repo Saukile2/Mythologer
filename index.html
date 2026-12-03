@@ -210,6 +210,133 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 .inline-image-preview{max-width:120px;max-height:100px;border-radius:6px;object-fit:cover;vertical-align:middle}
 .admin-subnav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}.admin-panel-actions{display:flex;gap:8px;flex-wrap:wrap}
 .admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+/* ===== v6.1 admin command centre (everything scoped to .adm) ===== */
+.adm{min-width:0}.adm.busy{opacity:.6;pointer-events:none;transition:opacity .15s}
+.adm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.adm-top{padding-top:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px 20px;flex-wrap:wrap;margin-bottom:18px}
+.adm-top h1{margin:0 0 4px;font-size:clamp(1.55rem,3.2vw,2.05rem);line-height:1.15}.adm-top p{margin:0}.adm-top-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 11px;font-size:.84rem;font-weight:600;color:var(--muted);background:var(--sunk);white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm-live i{position:relative;width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.adm-live.wait i{opacity:.5}
+.adm-live.ok{color:var(--ok);border-color:var(--ok)}
+.adm-live.ok i::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:admPing 2.6s ease-out infinite}
+.adm-live.warn{color:var(--gold);border-color:rgba(var(--gold-rgb),.5);background:rgba(var(--gold-rgb),.1)}
+.adm-live.down{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg)}
+@keyframes admPing{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(2.7);opacity:0}}
+@keyframes admSh{to{background-position:-200% 0}}
+.adm-skel{height:260px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(90deg,var(--skel1),var(--skel2),var(--skel1));background-size:200% 100%;animation:admSh 1.4s linear infinite}
+@media(prefers-reduced-motion:reduce){.adm-live.ok i::after,.adm-skel{animation:none}}
+
+.adm-kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.adm-kpi{background:var(--panel);padding:14px 14px 12px;min-width:0}
+.adm-kv{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adm-kv b{font-size:1.55rem;line-height:1.1;font-weight:650;letter-spacing:-.01em;color:var(--strong);font-variant-numeric:tabular-nums}
+.adm-kpi.hot .adm-kv b{color:var(--gold)}
+.adm-spark{flex:none;color:var(--gold);opacity:.6}
+.adm-kpi>span{display:block;margin-top:6px;color:var(--muted);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+
+.adm-shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.adm-rail{position:sticky;top:84px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.adm-grp+.adm-grp{margin-top:6px;padding-top:6px;border-top:1px solid var(--line-soft)}
+.adm-gl{padding:8px 10px 5px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.adm-nav{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.adm-nav:hover{background:var(--hover);color:var(--text)}
+.adm-nav .adm-ic{flex:none}
+.adm-lb{flex:1;min-width:0;line-height:1.25}
+.adm-nav.on,.adm-nav.on:hover{background:var(--selected);color:var(--strong)}
+.adm-nav.on .adm-ic{color:var(--gold)}
+.adm-nav.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+.adm-bd{flex:none;min-width:22px;padding:1px 7px;border-radius:99px;border:1px solid var(--line-soft);background:var(--sunk);color:var(--muted);font-size:.72rem;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.adm-bd.hot,.adm-nav.on .adm-bd{color:var(--gold);border-color:rgba(var(--gold-rgb),.45);background:rgba(var(--gold-rgb),.12)}
+.adm-nav:focus-visible,.adm-seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+.adm-main{min-width:0}
+.adm-panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.adm-ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.adm-ph h2,.adm-sh h3,.adm-sub h3{font-family:inherit;letter-spacing:0;text-transform:none;color:var(--strong)}
+.adm-ph h2{margin:0;font-size:1.05rem;line-height:1.3}.adm-ph p{margin:2px 0 0;font-size:.86rem;color:var(--muted)}
+
+.adm-bar{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line-soft)}
+.adm-search{flex:1 1 240px;max-width:380px;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--sunk);color:var(--muted)}
+.adm-search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.16)}
+.adm .adm-search input{flex:1;min-width:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:0;color:var(--text);font:inherit;font-size:.92rem;-webkit-appearance:none;appearance:none}
+.adm-count{margin-left:auto;color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm-seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
+.adm-seg button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:7px;padding:5px 11px;background:transparent;color:var(--muted);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+.adm-seg button em{font-style:normal;font-size:.72rem;opacity:.75;font-variant-numeric:tabular-nums}
+.adm-seg button:hover{color:var(--text)}
+.adm-seg button.on{background:var(--raise);color:var(--strong);box-shadow:0 0 0 1px var(--line)}
+.adm-seg button.on em{color:var(--gold);opacity:1}
+
+.adm .tbl-wrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.adm .tbl{font-size:.88rem}
+.adm .tbl th{padding:9px 10px;background:var(--sunk);border-bottom:1px solid var(--line);font-size:.7rem;font-weight:700;letter-spacing:.09em;color:var(--muted);vertical-align:middle}
+.adm .tbl td{padding:10px 10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.adm .tbl tbody tr:last-child td{border-bottom:0}
+.adm .tbl tbody tr:hover td{background:var(--hover)}
+.adm .tbl th.num,.adm .tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.adm .tbl td.pre{min-width:220px;max-width:420px}
+.adm .tbl td small{display:inline}
+.adm .tbl td.adm-act{width:1%;white-space:nowrap}
+.adm .tbl th:first-child,.adm .tbl td:first-child{padding-left:18px}.adm .tbl th:last-child,.adm .tbl td:last-child{padding-right:18px}
+.adm-acts{display:flex;justify-content:flex-end;gap:6px}
+
+.adm-st{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:.74rem;font-weight:600;color:var(--muted);background:var(--sunk);white-space:nowrap}
+.adm-st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.adm-st.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 11%,transparent)}
+.adm-st.bad{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg)}
+.adm-st.gold{color:var(--gold);border-color:rgba(var(--gold-rgb),.5);background:rgba(var(--gold-rgb),.12)}
+.adm-nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-who{display:flex;align-items:center;gap:11px;min-width:150px}
+.adm-who-t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.adm-nm .adm-st{padding:0 7px;font-size:.68rem}
+.adm-who-t a{font-weight:600;color:var(--strong);text-decoration:none;overflow-wrap:anywhere}.adm-who-t a:hover{color:var(--gold)}
+.adm-who-t small{color:var(--muted)}
+.adm-chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:.74rem;color:var(--muted);background:var(--sunk);text-transform:capitalize}
+.adm-code{font:600 .78rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);background:var(--sunk);border:1px solid var(--line-soft);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.adm-dim{display:block;text-align:right;color:var(--muted)}
+
+.adm-sec+.adm-sec{border-top:1px solid var(--line)}
+.adm-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 12px}
+.adm-sh h3{margin:0;font-size:.95rem}.adm-n{margin-left:8px;font-size:.74rem;font-weight:600;color:var(--muted)}
+.adm-cat{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:9px;border-radius:8px;background:var(--sunk);border:1px solid var(--line-soft)}
+
+.adm-sub{display:flex;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line-soft)}
+.adm-sub:last-child{border-bottom:0}
+.adm-sub-main{flex:1 1 320px;min-width:0}
+.adm-sub-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.adm-sub h3{margin:0 0 3px;font-size:1.02rem}.adm-sub p{margin:8px 0 0;font-size:.9rem;overflow-wrap:anywhere}
+.adm-sub-act{display:flex;align-content:flex-start;align-items:flex-start;gap:8px;flex-wrap:wrap;max-width:100%}
+
+.adm-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.adm-tiles>div{background:var(--panel);padding:16px 18px}
+.adm-tiles span{display:block;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.adm-tiles b{display:block;margin-top:4px;font-size:1.5rem;font-weight:650;color:var(--strong);font-variant-numeric:tabular-nums}
+.adm-meter{display:flex;align-items:center;gap:10px;min-width:130px}
+.adm-track{flex:1;height:6px;border-radius:99px;background:var(--sunk);border:1px solid var(--line-soft);overflow:hidden}
+.adm-track i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.adm-meter em{min-width:34px;text-align:right;font-style:normal;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.adm-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:42px 20px;text-align:center}
+.adm-empty svg{box-sizing:border-box;width:40px;height:40px;padding:9px;border-radius:12px;border:1px dashed var(--line);color:var(--gold)}
+.adm-empty b{color:var(--strong)}.adm-empty p{margin:0;max-width:36ch;font-size:.88rem;color:var(--muted)}.adm-empty .btn{margin-top:8px}
+
+@media(max-width:980px){.adm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.adm-kpi:last-child{grid-column:1/-1}}
+@media(max-width:860px){
+  .adm-shell{grid-template-columns:minmax(0,1fr);gap:14px}
+  .adm-rail{position:relative;top:auto;display:flex;gap:2px;padding:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .adm-rail::-webkit-scrollbar{display:none}
+  .adm-grp{display:flex;gap:2px;flex:none}
+  .adm-grp+.adm-grp{margin:0 0 0 4px;padding:0 0 0 6px;border-top:0;border-left:1px solid var(--line-soft)}
+  .adm-gl{display:none}
+  .adm-nav{width:auto;flex:none;padding:8px 12px}.adm-lb{flex:none;white-space:nowrap}
+  .adm-nav.on::before{left:10px;right:10px;top:auto;bottom:0;width:auto;height:2px;border-radius:2px 2px 0 0}
+  .adm-ph,.adm-bar,.adm-sh,.adm-sub{padding-left:14px;padding-right:14px}
+  .adm .tbl th:first-child,.adm .tbl td:first-child{padding-left:14px}.adm .tbl th:last-child,.adm .tbl td:last-child{padding-right:14px}
+  .adm-search{flex-basis:100%;max-width:none}.adm .adm-search input{font-size:16px}
+  .adm-count{margin-left:0}
+}
+@media(max-width:460px){.adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-kv b{font-size:1.4rem}.adm-tiles{grid-template-columns:minmax(0,1fr)}}
 .status-pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:.75rem;color:var(--muted)}
 .status-pill.pending{color:var(--gold);border-color:rgba(var(--gold-rgb),.5);background:rgba(var(--gold-rgb),.12)}.status-pill.published,.status-pill.approved{color:var(--ok);border-color:var(--ok)}
 .status-pill.rejected{color:var(--bad);border-color:var(--bad-line)}
@@ -1751,40 +1878,129 @@ async function moveCh(i,d){const ids=curBook.chapters.map(c=>c.id),j=i+d;if(j<0|
   try{const r=await api(`/books/${curBook.id}/order`,{method:'PUT',body:{order:ids}});toast(r.status==='pending_review'?'Chapter order submitted for approval':'Chapter order updated');bookPage(curBook.id)}catch(e){toast(e.message)}}
 
 /* ---------- administration command centre ---------- */
-let adminTab='submissions',adminData=null;
+let adminTab='submissions',adminData=null,adminHealth={s:'checking',ms:0},adminQ={users:'',posts:'',reports:'',audit:''},adminUF='all',adminR={};
+const ADM_IC={
+  queue:'<path d="M4 13l2.2-7.2A2 2 0 0 1 8.1 4.4h7.8a2 2 0 0 1 1.9 1.4L20 13"/><path d="M4 13v4.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V13h-4.5l-1 2h-5l-1-2z"/>',
+  flag:'<path d="M5 21V4"/><path d="M5 4h11l-1.8 4 1.8 4H5"/>',
+  tag:'<path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1a1.5 1.5 0 0 1 1.06.44l6.9 6.9a1.5 1.5 0 0 1 0 2.12l-8.1 8.1a1.5 1.5 0 0 1-2.12 0l-6.9-6.9A1.5 1.5 0 0 1 3 12.6z"/><circle cx="8" cy="8" r="1.2"/>',
+  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  post:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21l3-3"/><path d="M7 9h10M7 13h6"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/>',
+  chats:'<path d="M15 10.5a5.5 5.5 0 0 1-8 4.9L3 16.5l1-3.4a5.5 5.5 0 1 1 11-2.6z"/><path d="M18.5 9.5a5.5 5.5 0 0 1 .5 7l.9 3.3-3.4-1.1"/>',
+  users:'<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18.2 14.2A6.2 6.2 0 0 1 21.2 20"/>',
+  db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const admIc=(k,s=16)=>`<svg class="adm-ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ADM_IC[k]||''}</svg>`;
+/* Decorative accent only: a gentle line per KPI, not a data series. */
+function admSpark(i){const p=[];for(let k=0;k<8;k++){const y=Math.max(2,Math.min(16,10+4.2*Math.sin(k*.95+i*1.9)-k*.45));p.push((k*5.4+2).toFixed(1)+','+y.toFixed(1))}const l=p[7].split(',');return `<svg class="adm-spark" width="44" height="18" viewBox="0 0 44 18" fill="none" aria-hidden="true"><polyline points="${p.join(' ')}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${l[0]}" cy="${l[1]}" r="2" fill="currentColor"/></svg>`}
+const admTerms=q=>String(q||'').trim().toLowerCase().split(/\s+/).map(w=>w.replace(/^@/,'')).filter(Boolean);
+const admHit=(q,...f)=>{const t=admTerms(q);if(!t.length)return true;const h=f.map(x=>String(x??'')).join(' ').toLowerCase();return t.every(w=>h.includes(w))};
+const ADM_NOUN={users:'member',posts:'post',reports:'report',audit:'event'};
+const admCountText=(k,r)=>r.shown===r.total?`${r.total} ${ADM_NOUN[k]}${r.total===1?'':'s'}`:`${r.shown} of ${r.total}`;
+function admPillHtml(){const h=adminHealth,m={ok:['ok','API operational'+(h.ms?` · ${h.ms} ms`:'')],wait:['wait','Checking API…'],checking:['wait','Checking API…'],warn:['warn','API degraded'],down:['down','API unreachable']}[h.s]||['wait','Checking API…'];return `<span class="adm-live ${m[0]}" id="admPill" role="status" aria-live="polite"><i></i>${m[1]}</span>`}
+function admPaintPill(){const el=$('#admPill');if(el)el.outerHTML=admPillHtml()}
+async function adminPing(){
+  adminHealth={s:'checking',ms:0};admPaintPill();
+  const t0=performance.now(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+  try{const r=await fetch('https://mythologer-backend.onrender.com/api/health',{signal:ac.signal,cache:'no-store'});const d=await r.json().catch(()=>({}));
+    adminHealth=r.ok&&d.ok===true?{s:'ok',ms:Math.round(performance.now()-t0)}:{s:'warn',ms:0}}
+  catch(e){adminHealth={s:'down',ms:0}}finally{clearTimeout(to)}
+  admPaintPill();
+}
 async function admin(){
   if(!user||!user.is_admin){app.innerHTML=`<div class="read"><h1>Admin</h1><p class="muted">${user?'This area is for administrators only.':'Log in as an administrator to view this page.'}</p>${user?'':'<p><button class="btn" onclick="openAuth()">Log in</button></p>'}</div>`;return}
-  app.innerHTML='<h1>Admin panel</h1><p class="muted">Loading your control centre…</p>';
+  const live=$('.adm');
+  if(live&&adminData)live.classList.add('busy');
+  else app.innerHTML='<div class="adm"><div class="adm-top"><div><h1>Admin command centre</h1><p class="muted">Loading your control centre…</p></div></div><div class="adm-skel" aria-hidden="true"></div></div>';
+  adminPing();
   try{
     const [stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,auditRows,booksData]=await Promise.all([
       api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/content-comments'),api('/admin/articles').catch(()=>[]),api('/admin/submissions'),api('/admin/categories'),api('/admin/users'),api('/admin/reports'),api('/admin/storage'),api('/admin/audit'),api('/books')
     ]);
     adminData={stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit:auditRows,books:booksData};
     if(location.hash==='#admin')renderAdmin();
-  }catch(e){app.innerHTML=`<h1>Admin panel</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p>`}
+  }catch(e){app.innerHTML=`<div class="adm"><h1>Admin command centre</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p></div>`}
 }
 function renderAdmin(){
   if(!adminData)return;
-  const d=adminData,{stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit,books}=d;
-  const sc=[['Members',stats.users],['Books',stats.books],['Awaiting review',stats.pending_submissions||0],['Articles',stats.articles],['Community posts',stats.posts],['Comments',stats.comments],['Upvotes',stats.upvotes]];
-  const postsTbl=posts.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Post</th><th>Author</th><th>Category</th><th>Comments</th><th>Upvotes</th><th>Posted</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${authorLink(p.user_id,p.author)}</td><td>${esc(p.category)}</td><td>${p.comment_count}</td><td>${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No posts yet.</p>';
-  const commentsTbl=comments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On post</th><th>Posted</th><th></th></tr></thead><tbody>${comments.map(c=>`<tr><td class="pre">${esc((c.content||'').slice(0,160))}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No comments yet.</p>';
-  const contentCommentsTbl=contentComments.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>On content</th><th>Posted</th><th></th></tr></thead><tbody>${contentComments.map(c=>`<tr><td class="pre">${esc((c.content||'').slice(0,160))}${c.image_url?' · [image]':''}</td><td>${authorLink(c.author_id,c.author)}</td><td><a href="${c.target_type==='chapter'?'#c/':'#a/db-'}${c.target_id}">${esc(c.target_title||c.target_type+' #'+c.target_id)}</a></td><td class="nw">${ago(c.created_at)}</td><td><button class="btn danger" onclick="adminDel('content-comments',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No article or chapter comments yet.</p>';
-  const articlesTbl=`<p><button class="btn" onclick="articleForm()">+ New article</button></p>`+(articles.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Article</th><th>Section</th><th>Posted</th><th></th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#a/${a.replaces||'db-'+a.id}">${esc(a.title)}</a></td><td>${esc(a.section)}</td><td class="nw">${ago(a.created_at)}</td><td class="nw"><button class="btn ghost" style="padding:5px 12px;font-size:.85rem" onclick="articleForm('${a.replaces||'db-'+a.id}')">Edit</button> <button class="btn danger" onclick="adminDel('articles',${a.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No articles authored in the panel yet.</p>');
-  const submissionsTbl=submissions.length?`<div class="list">${submissions.map(x=>{const detail=x.submission_type==='metadata_update'?`Proposed metadata: ${esc(x.payload.title||'Title')}, ${esc(x.payload.category_id?'category changed':'metadata updated')}`:x.submission_type==='chapter_update'?`Chapter revision: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_add'?`New chapter: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_delete'?'Chapter deletion request':x.submission_type==='chapter_reorder'?'Chapter order change':'First publication';return `<div class="card"><div class="head"><div><span class="status-pill pending">Pending review</span> <span class="tag">${esc(x.submission_type.replaceAll('_',' '))}</span><h3 style="margin:7px 0">${esc(x.book_title)}</h3><small>By ${esc(x.author)} · ${ago(x.created_at)}</small><p>${detail}</p></div><div class="admin-panel-actions"><button class="btn ghost" onclick="reviewPreview(${x.id})">Preview changes</button> <button class="btn ghost" onclick="location.hash='#b/${x.book_id}'">Open book</button><button class="btn" onclick="reviewSubmission(${x.id},'approve')">Approve</button><button class="btn danger" onclick="reviewSubmission(${x.id},'reject')">Reject</button></div></div></div>`}).join('')}</div>`:'<p class="muted">Nothing is waiting for approval. New books and revisions will appear here.</p>';
-  const categoryTable=(kind,rows)=>`<h3>${kind==='book'?'Book categories':'Community categories'}</h3><p><button class="btn" onclick="createCategory('${kind}')">+ Add category</button></p>${rows.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Category</th><th>Slug</th><th>Order</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.icon)} ${esc(c.name)}</td><td>${esc(c.slug)}</td><td>${c.sort_order}</td><td>${c.active?'Active':'Inactive'}</td><td><button class="btn ghost" onclick="editCategory('${kind}',${c.id})">Edit</button> <button class="btn danger" onclick="removeCategory('${kind}',${c.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No categories yet.</p>'}`;
-  const categoriesTbl=categoryTable('book',categories.books||[])+categoryTable('community',categories.community||[]);
-  const userTbl=users.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Member</th><th>Joined</th><th>Books</th><th>Posts</th><th>Status</th><th>Action</th></tr></thead><tbody>${users.map(u=>`<tr><td><a href="#u/${u.id}">${esc(u.display_name||u.username)}</a> <small>@${esc(u.username)}</small></td><td>${ago(u.created_at)}</td><td>${u.book_count}</td><td>${u.post_count}</td><td>${esc(u.account_status)}</td><td>${u.account_status==='active'?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}${Number(u.is_admin)?'':` <button class="btn ghost" data-name="${esc(u.username)}" onclick="resetMemberPassword(${u.id},this)">Reset password</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No members.</p>';
-  const reportTbl=reports.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Report</th><th>Reason</th><th>Reporter</th><th>Status</th><th></th></tr></thead><tbody>${reports.map(r=>`<tr><td>${esc(r.target_type)} #${r.target_id}</td><td>${esc(r.reason)}<br><small>${esc(r.details)}</small></td><td>${esc(r.reporter)}</td><td>${esc(r.status)}</td><td><button class="btn ghost" onclick="reviewReport(${r.id},'resolved')">Resolve</button> <button class="btn danger" onclick="reviewReport(${r.id},'dismissed')">Dismiss</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No reports submitted.</p>';
-  const storageTbl=`<div class="admin-grid"><div class="card stat"><b>${storage.total?.files||0}</b><span>Tracked images</span></div><div class="card stat"><b>${((storage.total?.bytes||0)/1024/1024).toFixed(2)} MB</b><span>Tracked image size</span></div></div>${(storage.breakdown||[]).map(x=>`<p>${esc(x.purpose)}: ${x.files} files · ${(x.bytes/1024).toFixed(1)} KB</p>`).join('')||'<p class="muted">No uploaded images tracked yet.</p>'}`;
-  const auditTbl=audit.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>Details</th><th>When</th></tr></thead><tbody>${audit.map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(x.actor||'System')}</td><td>${esc(x.target_type||'')} ${esc(x.target_id||'')}</td><td>${esc(x.details)}</td><td>${ago(x.created_at)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Administrative activity will appear here.</p>';
-  const tabs=[['submissions',`Review queue (${submissions.length})`],['categories','Categories'],['users',`Members (${users.length})`],['posts',`Posts (${posts.length})`],['comments',`Comments (${comments.length})`],['content-comments',`Article / chapter comments (${contentComments.length})`],['articles',`Articles (${articles.length})`],['reports',`Reports (${reports.length})`],['storage','Storage'],['audit','Audit log']];
-  const contents={submissions:submissionsTbl,categories:categoriesTbl,users:userTbl,posts:postsTbl,comments:commentsTbl,'content-comments':contentCommentsTbl,articles:articlesTbl,reports:reportTbl,storage:storageTbl,audit:auditTbl};
-  app.innerHTML=`<div class="head"><div><h1>Admin command centre</h1><p class="muted">Publishing, community, members and platform health.</p></div><button class="btn ghost" onclick="admin()">Refresh</button></div>
-  <div class="stats">${sc.map(([l,n])=>`<div class="card stat"><b>${Number(n)||0}</b><span>${l}</span></div>`).join('')}</div>
-  <div class="admin-subnav">${tabs.map(([k,l])=>`<button class="tab${k===adminTab?' on':''}" onclick="setAdminTab('${k}')">${l}</button>`).join('')}</div><div class="card">${contents[adminTab]||submissionsTbl}</div>`;
+  const d=adminData,{stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit}=d;
+  const N=v=>Number(v)||0,cap=s=>{s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1)};
+  const pill=(t,k='')=>`<span class="adm-st ${k}">${esc(t)}</span>`;
+  const empty=(ic,t,h,act='')=>`<div class="adm-empty">${admIc(ic,22)}<b>${t}</b><p>${h}</p>${act}</div>`;
+  const noMatch=k=>empty('search','Nothing matches your filter','Try a different term, or clear the filter to see everything.',`<button class="btn ghost sm" onclick="admClear('${k}')">Clear filter</button>`);
+  const NUMCOL=/^(Books|Posts|Comments|Upvotes|Order|Files|Size)$/;
+  const tbl=(cols,rows)=>`<div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th${NUMCOL.test(c)?' class="num"':''}>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const ACT='<span class="adm-sr">Actions</span>';
+  const listOf=(k,all,rows,emptyHtml,cols,fn)=>!all.length?{html:emptyHtml,shown:0,total:0}:!rows.length?{html:noMatch(k),shown:0,total:all.length}:{html:tbl(cols,rows.map(fn).join('')),shown:rows.length,total:all.length};
+  const isAd=u=>!!Number(u.is_admin),isAct=u=>u.account_status==='active';
+
+  /* ----- filterable tabs: each renderer re-runs on every keystroke, client-side only ----- */
+  adminR={
+    users:()=>listOf('users',users,users.filter(u=>(adminUF==='all'||(adminUF==='active'?isAct(u):!isAct(u)))&&admHit(adminQ.users,u.display_name,u.username)),
+      empty('users','No members yet','Accounts appear here as people join.'),['Member','Joined','Books','Posts','Status',ACT],
+      u=>{const nm=u.display_name||u.username;return `<tr><td><div class="adm-who">${avatarHtml(u.avatar_url,nm)}<div class="adm-who-t"><span class="adm-nm"><a href="#u/${u.id}">${esc(nm)}</a>${isAd(u)?pill('Admin','gold'):''}</span><small>@${esc(u.username)}</small></div></div></td><td class="nw">${ago(u.created_at)}</td><td class="num">${u.book_count}</td><td class="num">${u.post_count}</td><td>${pill(isAct(u)?'Active':cap(u.account_status),isAct(u)?'ok':'bad')}</td><td class="adm-act">${isAd(u)?'<span class="adm-dim" title="Admin accounts are protected">—</span>':`<div class="adm-acts">${isAct(u)?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost sm" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}<button class="btn ghost sm" data-name="${esc(u.username)}" onclick="resetMemberPassword(${u.id},this)">Reset password</button></div>`}</td></tr>`}),
+    posts:()=>listOf('posts',posts,posts.filter(p=>admHit(adminQ.posts,p.title,p.author,p.category)),
+      empty('post','No posts yet','Community posts appear here as members publish them.'),['Post','Author','Category','Comments','Upvotes','Posted',ACT],
+      p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${authorLink(p.user_id,p.author)}</td><td><span class="adm-chip">${esc(p.category)}</span></td><td class="num">${p.comment_count}</td><td class="num">${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td class="adm-act"><div class="adm-acts"><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></div></td></tr>`),
+    reports:()=>listOf('reports',reports,reports.filter(r=>admHit(adminQ.reports,r.target_type,r.target_id,r.reason,r.details,r.reporter,r.status)),
+      empty('flag','No reports submitted','Reports from members will show up here for review.'),['Report','Reason','Reporter','Status',ACT],
+      r=>`<tr><td class="nw">${esc(r.target_type)} #${r.target_id}</td><td>${esc(r.reason)}${r.details?`<br><small>${esc(r.details)}</small>`:''}</td><td>${esc(r.reporter)}</td><td>${pill(cap(r.status),r.status==='pending'?'gold':r.status==='resolved'?'ok':'')}</td><td class="adm-act"><div class="adm-acts"><button class="btn ghost sm" onclick="reviewReport(${r.id},'resolved')">Resolve</button><button class="btn danger" onclick="reviewReport(${r.id},'dismissed')">Dismiss</button></div></td></tr>`),
+    audit:()=>listOf('audit',audit,audit.filter(x=>admHit(adminQ.audit,x.action,x.actor||'System',x.target_type,x.target_id,x.details)),
+      empty('log','No activity recorded yet','Administrative actions will appear here.'),['Action','Actor','Target','Details','When'],
+      x=>`<tr><td><code class="adm-code">${esc(x.action)}</code></td><td>${esc(x.actor||'System')}</td><td>${esc(x.target_type||'')} ${esc(x.target_id||'')}</td><td class="pre">${esc(x.details)}</td><td class="nw">${ago(x.created_at)}</td></tr>`)
+  };
+  const bar=(k,ph,extra='')=>`<div class="adm-bar"><label class="adm-search">${admIc('search',15)}<input type="search" id="admQ" value="${esc(adminQ[k])}" placeholder="${ph}" autocomplete="off" spellcheck="false" aria-label="${ph}" oninput="admFilter('${k}',this.value)"></label>${extra}<span class="adm-count" id="admCnt" aria-live="polite"></span></div>`;
+  const filtered=(k,ph,extra)=>{const r=adminR[k]();return bar(k,ph,extra).replace('id="admCnt" aria-live="polite">','id="admCnt" aria-live="polite">'+admCountText(k,r))+`<div id="admList">${r.html}</div>`};
+  const nA=users.filter(isAct).length,segs=[['all','All',users.length],['active','Active',nA],['suspended','Suspended',users.length-nA]];
+  const seg=`<div class="adm-seg" role="group" aria-label="Filter by status">${segs.map(([k,l,n])=>`<button type="button" data-f="${k}" class="${adminUF===k?'on':''}" aria-pressed="${adminUF===k}" onclick="admSetUF('${k}')">${l}<em>${n}</em></button>`).join('')}</div>`;
+
+  /* ----- other tabs ----- */
+  const commentsBody=comments.length?tbl(['Comment','Author','On post','Posted',ACT],comments.map(c=>`<tr><td class="pre">${esc((c.content||'').slice(0,160))}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td class="adm-act"><div class="adm-acts"><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></div></td></tr>`).join('')):empty('chat','No comments yet','Replies on community posts appear here.');
+  const contentCommentsBody=contentComments.length?tbl(['Comment','Author','On content','Posted',ACT],contentComments.map(c=>`<tr><td class="pre">${esc((c.content||'').slice(0,160))}${c.image_url?' · [image]':''}</td><td>${authorLink(c.author_id,c.author)}</td><td><a href="${c.target_type==='chapter'?'#c/':'#a/db-'}${c.target_id}">${esc(c.target_title||c.target_type+' #'+c.target_id)}</a></td><td class="nw">${ago(c.created_at)}</td><td class="adm-act"><div class="adm-acts"><button class="btn danger" onclick="adminDel('content-comments',${c.id})">Delete</button></div></td></tr>`).join('')):empty('chats','No article or chapter comments yet','Reader comments on articles and chapters appear here.');
+  const articlesBody=articles.length?tbl(['Article','Section','Posted',ACT],articles.map(a=>`<tr><td><a href="#a/${a.replaces||'db-'+a.id}">${esc(a.title)}</a></td><td><span class="adm-chip">${esc(a.section)}</span></td><td class="nw">${ago(a.created_at)}</td><td class="adm-act"><div class="adm-acts"><button class="btn ghost sm" onclick="articleForm('${a.replaces||'db-'+a.id}')">Edit</button><button class="btn danger" onclick="adminDel('articles',${a.id})">Delete</button></div></td></tr>`).join('')):empty('doc','No articles written here yet','Use “New article” to publish your first one.');
+  const submissionsBody=submissions.length?`<div class="adm-subs">${submissions.map(x=>{const detail=x.submission_type==='metadata_update'?`Proposed metadata: ${esc(x.payload.title||'Title')}, ${esc(x.payload.category_id?'category changed':'metadata updated')}`:x.submission_type==='chapter_update'?`Chapter revision: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_add'?`New chapter: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_delete'?'Chapter deletion request':x.submission_type==='chapter_reorder'?'Chapter order change':'First publication';return `<article class="adm-sub"><div class="adm-sub-main"><div class="adm-sub-pills">${pill('Pending review','gold')}<span class="adm-chip">${esc(x.submission_type.replaceAll('_',' '))}</span></div><h3>${esc(x.book_title)}</h3><small>By ${esc(x.author)} · ${ago(x.created_at)}</small><p>${detail}</p></div><div class="adm-sub-act"><button class="btn ghost sm" onclick="reviewPreview(${x.id})">Preview changes</button><button class="btn ghost sm" onclick="location.hash='#b/${x.book_id}'">Open book</button><button class="btn sm" onclick="reviewSubmission(${x.id},'approve')">Approve</button><button class="btn danger" onclick="reviewSubmission(${x.id},'reject')">Reject</button></div></article>`}).join('')}</div>`:empty('check','Review queue is clear','New books and revisions will appear here for approval.');
+  const catSec=(kind,rows)=>`<div class="adm-sec"><div class="adm-sh"><h3>${kind==='book'?'Book categories':'Community categories'}<span class="adm-n">${rows.length}</span></h3><button class="btn sm" onclick="createCategory('${kind}')">+ Add category</button></div>${rows.length?tbl(['Category','Slug','Order','Status',ACT],rows.map(c=>`<tr><td><span class="adm-cat">${esc(c.icon)}</span>${esc(c.name)}</td><td><code class="adm-code">${esc(c.slug)}</code></td><td class="num">${c.sort_order}</td><td>${pill(c.active?'Active':'Inactive',c.active?'ok':'')}</td><td class="adm-act"><div class="adm-acts"><button class="btn ghost sm" onclick="editCategory('${kind}',${c.id})">Edit</button><button class="btn danger" onclick="removeCategory('${kind}',${c.id})">Delete</button></div></td></tr>`).join('')):empty('tag','No categories yet','Add one so members can file their books and posts.')}</div>`;
+  const categoriesBody=catSec('book',categories.books||[])+catSec('community',categories.community||[]);
+  const bd=storage.breakdown||[],bdTotal=bd.reduce((s,x)=>s+N(x.bytes),0)||1;
+  const storageBody=`<div class="adm-tiles"><div><span>Tracked images</span><b>${N(storage.total?.files).toLocaleString()}</b></div><div><span>Tracked image size</span><b>${(N(storage.total?.bytes)/1024/1024).toFixed(2)} MB</b></div></div>`+(bd.length?tbl(['Purpose','Files','Size','Share'],bd.map(x=>{const pc=Math.round(N(x.bytes)/bdTotal*100);return `<tr><td>${esc(x.purpose)}</td><td class="num">${x.files}</td><td class="num nw">${(N(x.bytes)/1024).toFixed(1)} KB</td><td><span class="adm-meter"><span class="adm-track"><i style="width:${pc}%"></i></span><em>${pc}%</em></span></td></tr>`}).join('')):empty('db','No uploaded images tracked yet','Uploads from members and admins are counted here.'));
+
+  /* ----- layout ----- */
+  const META={
+    submissions:['Review queue','Books and revisions waiting for your approval.'],reports:['Reports','Content and members flagged by the community.'],
+    categories:['Categories','How books and community posts are organised.'],articles:['Articles','Articles written in the panel. Edit or remove them here.'],
+    posts:['Posts','Community posts across every category.'],comments:['Comments','Replies on community posts.'],
+    'content-comments':['Article / chapter comments','Reader comments on articles and book chapters.'],
+    users:['Members','Everyone with an account.'],storage:['Storage','Uploaded images tracked by the platform.'],audit:['Audit log','Recent administrative activity.']
+  };
+  if(!META[adminTab])adminTab='submissions';
+  const body={submissions:()=>submissionsBody,reports:()=>filtered('reports','Filter by reason, reporter or status…'),categories:()=>categoriesBody,articles:()=>articlesBody,posts:()=>filtered('posts','Filter by title, author or category…'),comments:()=>commentsBody,'content-comments':()=>contentCommentsBody,users:()=>filtered('users','Filter by name or @handle…',seg),storage:()=>storageBody,audit:()=>filtered('audit','Filter by action, actor or target…')}[adminTab]();
+  const hotReports=reports.some(r=>r.status==='pending');
+  const groups=[
+    ['Moderation',[['submissions','Review queue','queue',submissions.length],['reports','Reports','flag',reports.length]]],
+    ['Content',[['categories','Categories','tag'],['articles','Articles','doc',articles.length],['posts','Posts','post',posts.length],['comments','Comments','chat',comments.length],['content-comments','Article / chapter comments','chats',contentComments.length]]],
+    ['Platform',[['users','Members','users',users.length],['storage','Storage','db'],['audit','Audit log','log']]]
+  ];
+  const hot=(k,n)=>(k==='submissions'&&n>0)||(k==='reports'&&hotReports)?' hot':'';
+  const kp=[['Members',stats.users],['Books',stats.books],['Pending',stats.pending_submissions],['Articles',stats.articles],['Posts',stats.posts],['Comments',stats.comments],['Upvotes',stats.upvotes]];
+  app.innerHTML=`<div class="adm">
+  <div class="adm-top"><div><h1>Admin command centre</h1><p class="muted">Publishing, community, members and platform health.</p></div><div class="adm-top-r">${admPillHtml()}<button class="btn ghost" onclick="admin()">Refresh</button></div></div>
+  <section class="adm-kpis" aria-label="Platform totals">${kp.map(([l,n],i)=>`<div class="adm-kpi${i===2&&N(n)>0?' hot':''}"><div class="adm-kv"><b>${N(n).toLocaleString()}</b>${admSpark(i)}</div><span>${l}</span></div>`).join('')}</section>
+  <div class="adm-shell">
+    <div class="adm-rail" role="navigation" aria-label="Admin sections">${groups.map(([g,items])=>`<div class="adm-grp" role="group" aria-label="${g}"><div class="adm-gl">${g}</div>${items.map(([k,l,ic,n])=>`<button type="button" class="adm-nav${k===adminTab?' on':''}"${k===adminTab?' aria-current="page"':''} title="${l}" onclick="setAdminTab('${k}')">${admIc(ic)}<span class="adm-lb">${l}</span>${n===undefined?'':`<span class="adm-bd${hot(k,n)}">${n}</span>`}</button>`).join('')}</div>`).join('')}</div>
+    <div class="adm-main"><section class="adm-panel" aria-labelledby="admTitle"><header class="adm-ph"><div><h2 id="admTitle">${META[adminTab][0]}</h2><p>${META[adminTab][1]}</p></div>${adminTab==='articles'?'<button class="btn sm" onclick="articleForm()">+ New article</button>':''}</header>${body}</section></div>
+  </div></div>`;
+  const on=$('.adm-nav.on'),rail=$('.adm-rail');
+  if(on&&rail&&rail.scrollWidth>rail.clientWidth)rail.scrollLeft=on.offsetLeft-(rail.clientWidth-on.offsetWidth)/2;
 }
-function setAdminTab(k){adminTab=k;renderAdmin()}
+function setAdminTab(k){adminTab=k;renderAdmin();const b=$('.adm-nav.on');if(b)b.focus({preventScroll:true})}
+function admPaint(k){const r=adminR[k]&&adminR[k]();const el=$('#admList');if(!r||!el)return;el.innerHTML=r.html;const c=$('#admCnt');if(c)c.textContent=admCountText(k,r)}
+function admFilter(k,v){adminQ[k]=v;admPaint(k)}
+function admSyncSeg(){$$('.adm-seg button').forEach(b=>{const on=b.dataset.f===adminUF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function admSetUF(f){adminUF=f;admSyncSeg();admPaint('users')}
+function admClear(k){adminQ[k]='';if(k==='users')adminUF='all';const i=$('#admQ');if(i){i.value='';i.focus()}admSyncSeg();admPaint(k)}
 async function reviewPreview(id){const x=adminData?.submissions.find(s=>s.id===id);if(!x)return;let original='';try{const b=await api('/books/'+x.book_id);original=`<p><strong>Current published book:</strong> ${esc(b.title)} · ${esc(b.category_name||b.tag)}</p>`;if(x.submission_type==='chapter_update'){const c=await api('/chapters/'+x.payload.chapter_id);original+=`<h3>Current chapter: ${esc(c.title)}</h3><div class="card pre">${esc(blocksToText(c.body))}</div>`}}catch(e){original='<p class="muted">Current version could not be loaded.</p>'}let proposal='';if(x.submission_type==='metadata_update')proposal=`<h3>Proposed book details</h3><p><strong>Title:</strong> ${esc(x.payload.title)}</p><p><strong>Author:</strong> ${esc(x.payload.author_name)}</p><p><strong>Description:</strong> ${esc(x.payload.description)}</p><p><strong>Category ID:</strong> ${esc(x.payload.category_id||'Unassigned')}</p>${x.payload.cover?`<img class="inline-image-preview" src="${esc(x.payload.cover)}" alt="Proposed cover">`:''}`;else if(x.submission_type==='chapter_update'||x.submission_type==='chapter_add')proposal=`<h3>Proposed chapter: ${esc(x.payload.title)}</h3><div class="card pre">${esc(x.payload.body||'')}</div>`;else proposal=`<p><strong>Requested change:</strong> ${esc(x.submission_type.replaceAll('_',' '))}</p>${x.submission_type==='chapter_delete'?'<p>The selected chapter will be removed when approved.</p>':''}`;$('#reviewContent').innerHTML=`<p><span class="tag">${esc(x.submission_type.replaceAll('_',' '))}</span> ${esc(x.book_title)} · by ${esc(x.author)}</p>${original}<h3>Proposed change</h3>${proposal}`;$('#reviewd').showModal()}
 async function reviewSubmission(id,action){let feedback='';if(action==='reject'){feedback=prompt('Explain what the author should change before resubmitting:','Please revise the submission and resubmit.')||'';if(!feedback)return}if(!confirm(action==='approve'?'Approve this submission?':'Reject this submission?'))return;try{await api(`/admin/submissions/${id}/review`,{method:'POST',body:{action,feedback}});toast(action==='approve'?'Approved':'Rejected with feedback');await admin()}catch(e){toast(e.message)}}
 async function createCategory(kind){const name=prompt('Category name:');if(!name)return;const icon=prompt('Emoji or icon:','📚')||'📚';const hue=prompt('Accent colour hue (0–360):','35')||'35';const description=prompt('Short description (optional):','')||'';try{await api(`/admin/categories/${kind}`,{method:'POST',body:{name,icon,hue:Number(hue),description}});toast('Category created');await admin()}catch(e){toast(e.message)}}
