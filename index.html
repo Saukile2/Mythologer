@@ -268,9 +268,9 @@ button.adm-kpi:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .adm-seg button.on{background:var(--raise);color:var(--strong);box-shadow:0 0 0 1px var(--line)}
 .adm-seg button.on em{color:var(--gold);opacity:1}
 
-.adm .tbl-wrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.adm .tbl-wrap{position:relative;overflow:auto;max-height:72vh;-webkit-overflow-scrolling:touch}
 .adm .tbl{font-size:.88rem}
-.adm .tbl th{padding:9px 10px;background:var(--sunk);border-bottom:1px solid var(--line);font-size:.7rem;font-weight:700;letter-spacing:.09em;color:var(--muted);vertical-align:middle}
+.adm .tbl th{position:sticky;top:0;z-index:1;padding:9px 10px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:.7rem;font-weight:700;letter-spacing:.09em;color:var(--muted);vertical-align:middle}
 .adm .tbl td{padding:10px 10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
 .adm .tbl tbody tr:last-child td{border-bottom:0}
 .adm .tbl tbody tr:hover td{background:var(--hover)}
@@ -321,6 +321,29 @@ button.adm-kpi:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .adm-empty svg{box-sizing:border-box;width:40px;height:40px;padding:9px;border-radius:12px;border:1px dashed var(--line);color:var(--gold)}
 .adm-empty b{color:var(--strong)}.adm-empty p{margin:0;max-width:36ch;font-size:.88rem;color:var(--muted)}.adm-empty .btn{margin-top:8px}
 
+.adm .tbl th.srt button{all:unset;display:inline-flex;align-items:center;gap:4px;cursor:pointer}.adm .tbl th.srt button:hover{color:var(--text)}.adm .tbl th.srt button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.adm .tbl th.srt i{min-width:8px;font-style:normal;font-size:.62rem;color:var(--gold)}
+.adm-more{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:.84rem}
+.adm-sel{height:38px;max-width:100%;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--sunk);color:var(--text);font:inherit;font-size:.88rem}
+.adm-attn{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:-6px 0 18px;padding:10px 14px;border:1px solid rgba(var(--gold-rgb),.45);border-radius:10px;background:rgba(var(--gold-rgb),.1);font-size:.88rem}
+.adm-attn b{color:var(--gold)}.adm-attn button{border:0;background:none;padding:2px 0;color:var(--text);font:inherit;text-decoration:underline;text-decoration-color:rgba(var(--gold-rgb),.6);text-underline-offset:3px;cursor:pointer}
+.adm-dlg{width:min(440px,calc(100vw - 28px));max-width:none;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text)}
+.adm-dlg::backdrop{background:rgba(0,0,0,.55)}
+.adm-dlg h3{margin:0 0 6px;font-family:inherit;letter-spacing:0;text-transform:none;color:var(--strong)}
+.adm-dlg label{display:block;margin-top:12px;font-size:.84rem;color:var(--muted)}
+.adm-dlg input:not([type=range]):not([type=checkbox]),.adm-dlg select,.adm-dlg textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px}
+.adm-dlg .adm-chk{display:flex;align-items:center;gap:8px;color:var(--text)}.adm-dlg .adm-chk input{width:auto;margin:0}
+.adm-hue{display:flex;align-items:center;gap:10px;margin-top:5px}.adm-hue input{flex:1;margin:0!important}.adm-hue i{flex:none;width:24px;height:24px;border-radius:7px;border:1px solid var(--line)}
+.adm-dact{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:560px){
+  .adm .tbl.cards thead{display:none}
+  .adm .tbl.cards,.adm .tbl.cards tbody,.adm .tbl.cards tr,.adm .tbl.cards td{display:block}
+  .adm .tbl.cards tr{padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+  .adm .tbl.cards td,.adm .tbl.cards td:first-child,.adm .tbl.cards td:last-child{padding:3px 0;border:0;text-align:left}
+  .adm .tbl.cards td[data-l]::before{content:attr(data-l);display:inline-block;min-width:64px;color:var(--muted);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .adm .tbl.cards td.adm-act{width:auto;padding-top:8px}.adm .tbl.cards .adm-acts{justify-content:flex-start;flex-wrap:wrap}
+  .adm .tbl.cards .adm-dim{text-align:left}.adm .tbl.cards tbody tr:hover td{background:none}
+}
 @media(max-width:980px){.adm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.adm-kpi:last-child{grid-column:1/-1}}
 @media(max-width:860px){
   .adm-shell{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -1878,7 +1901,7 @@ async function moveCh(i,d){const ids=curBook.chapters.map(c=>c.id),j=i+d;if(j<0|
   try{const r=await api(`/books/${curBook.id}/order`,{method:'PUT',body:{order:ids}});toast(r.status==='pending_review'?'Chapter order submitted for approval':'Chapter order updated');bookPage(curBook.id)}catch(e){toast(e.message)}}
 
 /* ---------- administration command centre ---------- */
-let adminTab='submissions',adminData=null,adminHealth={s:'checking',ms:0},adminQ={users:'',posts:'',reports:'',audit:''},adminUF='all',adminR={};
+let adminTab='submissions',adminData=null,adminHealth={s:'checking',ms:0},adminQ={users:'',posts:'',reports:'',audit:''},adminF={users:'all',reports:'pending',audit:'all'},adminR={},adminRows={},adminS={},adminP={};
 const ADM_IC={
   queue:'<path d="M4 13l2.2-7.2A2 2 0 0 1 8.1 4.4h7.8a2 2 0 0 1 1.9 1.4L20 13"/><path d="M4 13v4.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V13h-4.5l-1 2h-5l-1-2z"/>',
   flag:'<path d="M5 21V4"/><path d="M5 4h11l-1.8 4 1.8 4H5"/>',
@@ -1902,16 +1925,18 @@ const ADM_NOUN={users:'member',posts:'post',reports:'report',audit:'event'};
 const admCountText=(k,r)=>r.shown===r.total?`${r.total} ${ADM_NOUN[k]}${r.total===1?'':'s'}`:`${r.shown} of ${r.total}`;
 function admPillHtml(){const h=adminHealth,m={ok:['ok','API operational'+(h.ms?` · ${h.ms} ms`:'')],wait:['wait','Checking API…'],checking:['wait','Checking API…'],warn:['warn','API degraded'],down:['down','API unreachable']}[h.s]||['wait','Checking API…'];return `<span class="adm-live ${m[0]}" id="admPill" role="status" aria-live="polite"><i></i>${m[1]}</span>`}
 function admPaintPill(){const el=$('#admPill');if(el)el.outerHTML=admPillHtml()}
-async function adminPing(){
-  adminHealth={s:'checking',ms:0};admPaintPill();
+async function adminPing(quiet){
+  if(!quiet){adminHealth={s:'checking',ms:0};admPaintPill()}
   const t0=performance.now(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
   try{const r=await fetch('https://mythologer-backend.onrender.com/api/health',{signal:ac.signal,cache:'no-store'});const d=await r.json().catch(()=>({}));
     adminHealth=r.ok&&d.ok===true?{s:'ok',ms:Math.round(performance.now()-t0)}:{s:'warn',ms:0}}
   catch(e){adminHealth={s:'down',ms:0}}finally{clearTimeout(to)}
   admPaintPill();
 }
-async function admin(){
+setInterval(()=>{if($('#admPill')&&!document.hidden)adminPing(true)},60000);
+async function admin(tab){
   if(!user||!user.is_admin){app.innerHTML=`<div class="read"><h1>Admin</h1><p class="muted">${user?'This area is for administrators only.':'Log in as an administrator to view this page.'}</p>${user?'':'<p><button class="btn" onclick="openAuth()">Log in</button></p>'}</div>`;return}
+  if(typeof tab==='string'&&tab)adminTab=tab;
   const live=$('.adm');
   if(live&&adminData)live.classList.add('busy');
   else app.innerHTML='<div class="adm"><div class="adm-top"><div><h1>Admin command centre</h1><p class="muted">Loading your control centre…</p></div></div><div class="adm-skel" aria-hidden="true"></div></div>';
@@ -1921,7 +1946,7 @@ async function admin(){
       api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/content-comments'),api('/admin/articles').catch(()=>[]),api('/admin/submissions'),api('/admin/categories'),api('/admin/users'),api('/admin/reports'),api('/admin/storage'),api('/admin/audit'),api('/books')
     ]);
     adminData={stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit:auditRows,books:booksData};
-    if(location.hash==='#admin')renderAdmin();
+    if(location.hash.startsWith('#admin'))renderAdmin();
   }catch(e){app.innerHTML=`<div class="adm"><h1>Admin command centre</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p></div>`}
 }
 function renderAdmin(){
@@ -1930,32 +1955,36 @@ function renderAdmin(){
   const N=v=>Number(v)||0,cap=s=>{s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1)};
   const pill=(t,k='')=>`<span class="adm-st ${k}">${esc(t)}</span>`;
   const empty=(ic,t,h,act='')=>`<div class="adm-empty">${admIc(ic,22)}<b>${t}</b><p>${h}</p>${act}</div>`;
-  const noMatch=k=>empty('search','Nothing matches your filter','Try a different term, or clear the filter to see everything.',`<button class="btn ghost sm" onclick="admClear('${k}')">Clear filter</button>`);
+  const noMatch=k=>k==='reports'&&!adminQ.reports&&adminF.reports==='pending'?empty('check','No reports waiting','Everything has been reviewed.',`<button class="btn ghost sm" onclick="admSetF('reports','all')">Show all reports</button>`):empty('search','Nothing matches your filter','Try a different term, or clear the filter to see everything.',`<button class="btn ghost sm" onclick="admClear('${k}')">Clear filter</button>`);
   const NUMCOL=/^(Books|Posts|Comments|Upvotes|Order|Files|Size)$/;
-  const tbl=(cols,rows)=>`<div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th${NUMCOL.test(c)?' class="num"':''}>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const tbl=(cols,rows,k,cls='')=>{const so=adminS[k]||[];return `<div class="tbl-wrap"><table class="tbl ${cls}"><thead><tr>${cols.map(c=>{const [l,key]=Array.isArray(c)?c:[c],n=NUMCOL.test(l)?'num':'';return key?`<th class="${n} srt" aria-sort="${so[0]===key?(so[1]>0?'ascending':'descending'):'none'}"><button type="button" onclick="admSort('${k}','${key}')">${l}<i>${so[0]===key?(so[1]>0?'▲':'▼'):''}</i></button></th>`:`<th class="${n}">${l}</th>`}).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`};
   const ACT='<span class="adm-sr">Actions</span>';
-  const listOf=(k,all,rows,emptyHtml,cols,fn)=>!all.length?{html:emptyHtml,shown:0,total:0}:!rows.length?{html:noMatch(k),shown:0,total:all.length}:{html:tbl(cols,rows.map(fn).join('')),shown:rows.length,total:all.length};
+  const listOf=(k,all,rows,emptyHtml,cols,fn,cls='')=>{if(!all.length)return{html:emptyHtml,shown:0,total:0};if(!rows.length)return{html:noMatch(k),shown:0,total:all.length};const so=adminS[k];if(so)rows=[...rows].sort((a,b)=>{const x=a[so[0]],y=b[so[0]];return so[1]*(typeof x==='number'&&typeof y==='number'?x-y:String(x??'').localeCompare(String(y??''),undefined,{numeric:true}))});adminRows[k]=rows;const lim=adminP[k]||25;return{html:tbl(cols,rows.slice(0,lim).map(fn).join(''),k,cls)+(rows.length>lim?`<div class="adm-more"><span>Showing ${lim} of ${rows.length}</span><button type="button" class="btn ghost sm" onclick="admMore('${k}')">Show 25 more</button></div>`:''),shown:rows.length,total:all.length}};
   const isAd=u=>!!Number(u.is_admin),isAct=u=>u.account_status==='active';
 
   /* ----- filterable tabs: each renderer re-runs on every keystroke, client-side only ----- */
   adminR={
-    users:()=>listOf('users',users,users.filter(u=>(adminUF==='all'||(adminUF==='active'?isAct(u):!isAct(u)))&&admHit(adminQ.users,u.display_name,u.username)),
-      empty('users','No members yet','Accounts appear here as people join.'),['Member','Joined','Books','Posts','Status',ACT],
-      u=>{const nm=u.display_name||u.username;return `<tr><td><div class="adm-who">${avatarHtml(u.avatar_url,nm)}<div class="adm-who-t"><span class="adm-nm"><a href="#u/${u.id}">${esc(nm)}</a>${isAd(u)?pill('Admin','gold'):''}</span><small>@${esc(u.username)}</small></div></div></td><td class="nw">${ago(u.created_at)}</td><td class="num">${u.book_count}</td><td class="num">${u.post_count}</td><td>${pill(isAct(u)?'Active':cap(u.account_status),isAct(u)?'ok':'bad')}</td><td class="adm-act">${isAd(u)?'<span class="adm-dim" title="Admin accounts are protected">—</span>':`<div class="adm-acts">${isAct(u)?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost sm" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}<button class="btn ghost sm" data-name="${esc(u.username)}" onclick="resetMemberPassword(${u.id},this)">Reset password</button></div>`}</td></tr>`}),
+    users:()=>listOf('users',users,users.filter(u=>(adminF.users==='all'||(adminF.users==='active'?isAct(u):!isAct(u)))&&admHit(adminQ.users,u.display_name,u.username)),
+      empty('users','No members yet','Accounts appear here as people join.'),['Member',['Joined','created_at'],['Books','book_count'],['Posts','post_count'],'Status',ACT],
+      u=>{const nm=u.display_name||u.username;return `<tr><td><div class="adm-who">${avatarHtml(u.avatar_url,nm)}<div class="adm-who-t"><span class="adm-nm"><a href="#u/${u.id}">${esc(nm)}</a>${isAd(u)?pill('Admin','gold'):''}</span><small>@${esc(u.username)}</small></div></div></td><td class="nw" data-l="Joined">${ago(u.created_at)}</td><td class="num" data-l="Books">${u.book_count}</td><td class="num" data-l="Posts">${u.post_count}</td><td data-l="Status">${pill(isAct(u)?'Active':cap(u.account_status),isAct(u)?'ok':'bad')}</td><td class="adm-act">${isAd(u)?'<span class="adm-dim" title="Admin accounts are protected">—</span>':`<div class="adm-acts">${isAct(u)?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost sm" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}<button class="btn ghost sm" data-name="${esc(u.username)}" onclick="resetMemberPassword(${u.id},this)">Reset password</button></div>`}</td></tr>`},'cards'),
     posts:()=>listOf('posts',posts,posts.filter(p=>admHit(adminQ.posts,p.title,p.author,p.category)),
-      empty('post','No posts yet','Community posts appear here as members publish them.'),['Post','Author','Category','Comments','Upvotes','Posted',ACT],
+      empty('post','No posts yet','Community posts appear here as members publish them.'),['Post','Author','Category',['Comments','comment_count'],['Upvotes','upvote_count'],['Posted','created_at'],ACT],
       p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${authorLink(p.user_id,p.author)}</td><td><span class="adm-chip">${esc(p.category)}</span></td><td class="num">${p.comment_count}</td><td class="num">${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td class="adm-act"><div class="adm-acts"><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></div></td></tr>`),
-    reports:()=>listOf('reports',reports,reports.filter(r=>admHit(adminQ.reports,r.target_type,r.target_id,r.reason,r.details,r.reporter,r.status)),
+    reports:()=>listOf('reports',reports,reports.filter(r=>(adminF.reports==='all'||(adminF.reports==='pending'?r.status==='pending':r.status!=='pending'))&&admHit(adminQ.reports,r.target_type,r.target_id,r.reason,r.details,r.reporter,r.status)),
       empty('flag','No reports submitted','Reports from members will show up here for review.'),['Report','Reason','Reporter','Status',ACT],
       r=>`<tr><td class="nw">${esc(r.target_type)} #${r.target_id}</td><td>${esc(r.reason)}${r.details?`<br><small>${esc(r.details)}</small>`:''}</td><td>${esc(r.reporter)}</td><td>${pill(cap(r.status),r.status==='pending'?'gold':r.status==='resolved'?'ok':'')}</td><td class="adm-act"><div class="adm-acts"><button class="btn ghost sm" onclick="reviewReport(${r.id},'resolved')">Resolve</button><button class="btn danger" onclick="reviewReport(${r.id},'dismissed')">Dismiss</button></div></td></tr>`),
-    audit:()=>listOf('audit',audit,audit.filter(x=>admHit(adminQ.audit,x.action,x.actor||'System',x.target_type,x.target_id,x.details)),
+    audit:()=>listOf('audit',audit,audit.filter(x=>(adminF.audit==='all'||x.action===adminF.audit)&&admHit(adminQ.audit,x.action,x.actor||'System',x.target_type,x.target_id,x.details)),
       empty('log','No activity recorded yet','Administrative actions will appear here.'),['Action','Actor','Target','Details','When'],
       x=>`<tr><td><code class="adm-code">${esc(x.action)}</code></td><td>${esc(x.actor||'System')}</td><td>${esc(x.target_type||'')} ${esc(x.target_id||'')}</td><td class="pre">${esc(x.details)}</td><td class="nw">${ago(x.created_at)}</td></tr>`)
   };
   const bar=(k,ph,extra='')=>`<div class="adm-bar"><label class="adm-search">${admIc('search',15)}<input type="search" id="admQ" value="${esc(adminQ[k])}" placeholder="${ph}" autocomplete="off" spellcheck="false" aria-label="${ph}" oninput="admFilter('${k}',this.value)"></label>${extra}<span class="adm-count" id="admCnt" aria-live="polite"></span></div>`;
   const filtered=(k,ph,extra)=>{const r=adminR[k]();return bar(k,ph,extra).replace('id="admCnt" aria-live="polite">','id="admCnt" aria-live="polite">'+admCountText(k,r))+`<div id="admList">${r.html}</div>`};
-  const nA=users.filter(isAct).length,segs=[['all','All',users.length],['active','Active',nA],['suspended','Suspended',users.length-nA]];
-  const seg=`<div class="adm-seg" role="group" aria-label="Filter by status">${segs.map(([k,l,n])=>`<button type="button" data-f="${k}" class="${adminUF===k?'on':''}" aria-pressed="${adminUF===k}" onclick="admSetUF('${k}')">${l}<em>${n}</em></button>`).join('')}</div>`;
+  const seg=(k,items)=>`<div class="adm-seg" role="group" aria-label="Filter">${items.map(([f,l,n])=>`<button type="button" data-k="${k}" data-f="${f}" class="${adminF[k]===f?'on':''}" aria-pressed="${adminF[k]===f}" onclick="admSetF('${k}','${f}')">${l}<em>${n}</em></button>`).join('')}</div>`;
+  const nA=users.filter(isAct).length,nP=reports.filter(r=>r.status==='pending').length,nS=submissions.length;
+  const segUsers=seg('users',[['all','All',users.length],['active','Active',nA],['suspended','Suspended',users.length-nA]]);
+  const segReports=seg('reports',[['pending','Pending',nP],['closed','Closed',reports.length-nP],['all','All',reports.length]]);
+  const csvBtn=k=>`<button type="button" class="btn ghost sm" onclick="admCsv('${k}')">Export CSV</button>`;
+  const actSel=`<select class="adm-sel" aria-label="Filter by action" onchange="admSetF('audit',this.value)"><option value="all">All actions</option>${[...new Set(audit.map(x=>x.action))].sort().map(a=>`<option value="${esc(a)}"${adminF.audit===a?' selected':''}>${esc(a)}</option>`).join('')}</select>`;
 
   /* ----- other tabs ----- */
   const commentsBody=comments.length?tbl(['Comment','Author','On post','Posted',ACT],comments.map(c=>`<tr><td class="pre">${esc((c.content||'').slice(0,160))}</td><td>${esc(c.author)}</td><td><a href="#p/${c.post_id}">${esc(c.post_title)}</a></td><td class="nw">${ago(c.created_at)}</td><td class="adm-act"><div class="adm-acts"><button class="btn danger" onclick="adminDel('comments',${c.id})">Delete</button></div></td></tr>`).join('')):empty('chat','No comments yet','Replies on community posts appear here.');
@@ -1976,7 +2005,7 @@ function renderAdmin(){
     users:['Members','Everyone with an account.'],storage:['Storage','Uploaded images tracked by the platform.'],audit:['Audit log','Recent administrative activity.']
   };
   if(!META[adminTab])adminTab='submissions';
-  const body={submissions:()=>submissionsBody,reports:()=>filtered('reports','Filter by reason, reporter or status…'),categories:()=>categoriesBody,articles:()=>articlesBody,posts:()=>filtered('posts','Filter by title, author or category…'),comments:()=>commentsBody,'content-comments':()=>contentCommentsBody,users:()=>filtered('users','Filter by name or @handle…',seg),storage:()=>storageBody,audit:()=>filtered('audit','Filter by action, actor or target…')}[adminTab]();
+  const body={submissions:()=>submissionsBody,reports:()=>filtered('reports','Filter by reason, reporter or status…',segReports),categories:()=>categoriesBody,articles:()=>articlesBody,posts:()=>filtered('posts','Filter by title, author or category…'),comments:()=>commentsBody,'content-comments':()=>contentCommentsBody,users:()=>filtered('users','Filter by name or @handle…',segUsers+csvBtn('users')),storage:()=>storageBody,audit:()=>filtered('audit','Filter by action, actor or target…',actSel+csvBtn('audit'))}[adminTab]();
   const hotReports=reports.some(r=>r.status==='pending');
   const groups=[
     ['Moderation',[['submissions','Review queue','queue',submissions.length],['reports','Reports','flag',reports.length]]],
@@ -1985,9 +2014,12 @@ function renderAdmin(){
   ];
   const hot=(k,n)=>(k==='submissions'&&n>0)||(k==='reports'&&hotReports)?' hot':'';
   const kp=[['Members',stats.users,'users','users'],['Books',stats.books,'book'],['Pending',stats.pending_submissions,'queue','submissions'],['Articles',stats.articles,'doc','articles'],['Posts',stats.posts,'post','posts'],['Comments',stats.comments,'chat','comments'],['Upvotes',stats.upvotes,'up']];
+  const attnI=[nS?[`${nS} ${nS===1?'submission is':'submissions are'} waiting for review`,'submissions']:0,nP?[`${nP} ${nP===1?'report needs':'reports need'} a decision`,'reports']:0].filter(Boolean);
+  const attn=attnI.length?`<div class="adm-attn" role="status"><b>Needs attention</b>${attnI.map(([t,k])=>`<button type="button" onclick="setAdminTab('${k}')">${t}</button>`).join('')}</div>`:'';
   app.innerHTML=`<div class="adm">
   <div class="adm-top"><div><h1>Admin command centre</h1><p class="muted">Publishing, community, members and platform health.</p></div><div class="adm-top-r">${admPillHtml()}<button class="btn ghost" onclick="admin()">Refresh</button></div></div>
   <section class="adm-kpis" aria-label="Platform totals">${kp.map(([l,n,ic,tab],i)=>{const h=i===2&&N(n)>0,inner=`<span class="adm-kl">${admIc(ic,15)}${l}</span><b>${N(n).toLocaleString()}</b>`,c=`adm-kpi${h?' hot':''}${tab?' go':''}`;return tab?`<button type="button" class="${c}" title="Open ${l.toLowerCase()}" onclick="setAdminTab('${tab}')">${inner}</button>`:`<div class="${c}">${inner}</div>`}).join('')}</section>
+  ${attn}
   <div class="adm-shell">
     <div class="adm-rail" role="navigation" aria-label="Admin sections">${groups.map(([g,items])=>`<div class="adm-grp" role="group" aria-label="${g}"><div class="adm-gl">${g}</div>${items.map(([k,l,ic,n])=>`<button type="button" class="adm-nav${k===adminTab?' on':''}"${k===adminTab?' aria-current="page"':''} title="${l}" onclick="setAdminTab('${k}')">${admIc(ic)}<span class="adm-lb">${l}</span>${n===undefined?'':`<span class="adm-bd${hot(k,n)}">${n}</span>`}</button>`).join('')}</div>`).join('')}</div>
     <div class="adm-main"><section class="adm-panel" aria-labelledby="admTitle"><header class="adm-ph"><div><h2 id="admTitle">${META[adminTab][0]}</h2><p>${META[adminTab][1]}</p></div>${adminTab==='articles'?'<button class="btn sm" onclick="articleForm()">+ New article</button>':''}</header>${body}</section></div>
@@ -1995,16 +2027,33 @@ function renderAdmin(){
   const on=$('.adm-nav.on'),rail=$('.adm-rail');
   if(on&&rail&&rail.scrollWidth>rail.clientWidth)rail.scrollLeft=on.offsetLeft-(rail.clientWidth-on.offsetWidth)/2;
 }
-function setAdminTab(k){adminTab=k;renderAdmin();const b=$('.adm-nav.on');if(b)b.focus({preventScroll:true})}
+function setAdminTab(k){adminTab=k;try{history.replaceState(null,'','#admin/'+k)}catch(e){}renderAdmin();const b=$('.adm-nav.on');if(b)b.focus({preventScroll:true})}
 function admPaint(k){const r=adminR[k]&&adminR[k]();const el=$('#admList');if(!r||!el)return;el.innerHTML=r.html;const c=$('#admCnt');if(c)c.textContent=admCountText(k,r)}
-function admFilter(k,v){adminQ[k]=v;admPaint(k)}
-function admSyncSeg(){$$('.adm-seg button').forEach(b=>{const on=b.dataset.f===adminUF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function admSetUF(f){adminUF=f;admSyncSeg();admPaint('users')}
-function admClear(k){adminQ[k]='';if(k==='users')adminUF='all';const i=$('#admQ');if(i){i.value='';i.focus()}admSyncSeg();admPaint(k)}
+function admFilter(k,v){adminQ[k]=v;adminP[k]=25;admPaint(k)}
+function admSyncSeg(){$$('.adm-seg button').forEach(b=>{const on=b.dataset.f===adminF[b.dataset.k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function admSetF(k,f){adminF[k]=f;adminP[k]=25;if(k==='reports'&&$('#admQ')&&adminTab==='reports'&&!$('.adm-seg')){renderAdmin();return}admSyncSeg();admPaint(k)}
+function admClear(k){adminQ[k]='';adminF[k]='all';adminP[k]=25;const i=$('#admQ');if(i){i.value='';i.focus()}const sel=$('.adm-sel');if(sel)sel.value='all';admSyncSeg();admPaint(k)}
+function admSort(k,key){const s=adminS[k];adminS[k]=!s||s[0]!==key?[key,-1]:s[1]<0?[key,1]:null;admPaint(k)}
+function admMore(k){adminP[k]=(adminP[k]||25)+25;admPaint(k)}
+function admCsv(k){const rows=adminRows[k]||[];if(!rows.length){toast('Nothing to export');return}
+  const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const D=k==='users'?[['username',u=>u.username],['display_name',u=>u.display_name||''],['status',u=>u.account_status],['admin',u=>Number(u.is_admin)?'yes':'no'],['joined',u=>u.created_at],['books',u=>u.book_count],['posts',u=>u.post_count]]:[['when',x=>x.created_at],['actor',x=>x.actor||'System'],['action',x=>x.action],['target',x=>(x.target_type||'')+' '+(x.target_id||'')],['details',x=>x.details||'']];
+  const csv=[D.map(d=>d[0]).join(','),...rows.map(r=>D.map(d=>q(d[1](r))).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=`mythologer-${k}-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast(`Exported ${rows.length} rows`)}
+/* ----- admin forms (replace the old prompt() chains; same API calls) ----- */
+function admForm(title,html,ok,run){
+  const old=$('#admDlg');if(old)old.remove();
+  const d=document.createElement('dialog');d.id='admDlg';d.className='adm-dlg';
+  d.innerHTML=`<form><h3>${title}</h3>${html}<p class="err" id="admDe" role="alert"></p><div class="adm-dact"><button type="button" class="btn ghost sm" onclick="this.closest('dialog').close()">Cancel</button><button class="btn sm">${ok}</button></div></form>`;
+  d.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=d.querySelector('.adm-dact .btn:not(.ghost)');b.disabled=true;try{await run(Object.fromEntries(new FormData(e.target)));d.close()}catch(x){$('#admDe').textContent=x.message;b.disabled=false}};
+  d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal();const f=d.querySelector('input,select,textarea');if(f)f.focus()}
+function admCatForm(c){const e=!!c,h=e?Number(c.hue)||35:35;return `<label>Name<input name="name" required value="${esc(e?c.name:'')}"></label><label>Icon (emoji)<input name="icon" maxlength="8" value="${esc(e?c.icon:'📚')}"></label><label>Accent colour<span class="adm-hue"><input type="range" name="hue" min="0" max="360" value="${h}" oninput="this.nextElementSibling.style.background='hsl('+this.value+' 55% 48%)'"><i style="background:hsl(${h} 55% 48%)"></i></span></label><label>Description (optional)<textarea name="description" rows="2">${esc(e?c.description||'':'')}</textarea></label>${e?`<label class="adm-chk"><input type="checkbox" name="active"${c.active?' checked':''}> Active (visible to members)</label>`:''}`}
+function createCategory(kind){admForm(kind==='book'?'Add book category':'Add community category',admCatForm(),'Create category',async v=>{await api(`/admin/categories/${kind}`,{method:'POST',body:{name:v.name.trim(),icon:v.icon||'📚',hue:Number(v.hue),description:v.description||''}});toast('Category created');await admin()})}
+function editCategory(kind,id){const c=(kind==='book'?adminData.categories.books:adminData.categories.community).find(x=>x.id===id);if(!c)return;admForm('Edit category',admCatForm(c),'Save changes',async v=>{await api(`/admin/categories/${kind}/${id}`,{method:'PUT',body:{name:v.name.trim(),icon:v.icon||c.icon,hue:Number(v.hue),description:v.description||'',active:v.active==='on',sort_order:c.sort_order}});toast('Category updated');await admin()})}
+function admRepAct(sel){const v=sel.value;$('#admNote').innerHTML=v==='restrict'?'<label>Restriction<select name="note"><option>suspended</option><option>banned</option></select></label>':v==='notify'?'<label>Notice text<textarea name="note" rows="2">Please review our community guidelines.</textarea></label>':''}
+function reviewReport(id,status){const res=status==='resolved';admForm(res?'Resolve report':'Dismiss report',(res?'<label>Follow-up action<select name="action" onchange="admRepAct(this)"><option value="none">None, just mark resolved</option><option value="remove">Remove or hide the reported content</option><option value="restrict">Restrict the reported member</option><option value="notify">Send a notice to the member</option></select></label><div id="admNote"></div>':'')+'<label>Note for the reporter (optional)<textarea name="reporter_message" rows="2" placeholder="Leave blank to send the standard message"></textarea></label>',res?'Resolve report':'Dismiss report',async v=>{await api(`/admin/reports/${id}`,{method:'PUT',body:{status,action:res?v.action:'none',action_value:res?(v.note||''):'',reporter_message:v.reporter_message||''}});toast('Report reviewed');await admin()})}
 async function reviewPreview(id){const x=adminData?.submissions.find(s=>s.id===id);if(!x)return;let original='';try{const b=await api('/books/'+x.book_id);original=`<p><strong>Current published book:</strong> ${esc(b.title)} · ${esc(b.category_name||b.tag)}</p>`;if(x.submission_type==='chapter_update'){const c=await api('/chapters/'+x.payload.chapter_id);original+=`<h3>Current chapter: ${esc(c.title)}</h3><div class="card pre">${esc(blocksToText(c.body))}</div>`}}catch(e){original='<p class="muted">Current version could not be loaded.</p>'}let proposal='';if(x.submission_type==='metadata_update')proposal=`<h3>Proposed book details</h3><p><strong>Title:</strong> ${esc(x.payload.title)}</p><p><strong>Author:</strong> ${esc(x.payload.author_name)}</p><p><strong>Description:</strong> ${esc(x.payload.description)}</p><p><strong>Category ID:</strong> ${esc(x.payload.category_id||'Unassigned')}</p>${x.payload.cover?`<img class="inline-image-preview" src="${esc(x.payload.cover)}" alt="Proposed cover">`:''}`;else if(x.submission_type==='chapter_update'||x.submission_type==='chapter_add')proposal=`<h3>Proposed chapter: ${esc(x.payload.title)}</h3><div class="card pre">${esc(x.payload.body||'')}</div>`;else proposal=`<p><strong>Requested change:</strong> ${esc(x.submission_type.replaceAll('_',' '))}</p>${x.submission_type==='chapter_delete'?'<p>The selected chapter will be removed when approved.</p>':''}`;$('#reviewContent').innerHTML=`<p><span class="tag">${esc(x.submission_type.replaceAll('_',' '))}</span> ${esc(x.book_title)} · by ${esc(x.author)}</p>${original}<h3>Proposed change</h3>${proposal}`;$('#reviewd').showModal()}
 async function reviewSubmission(id,action){let feedback='';if(action==='reject'){feedback=prompt('Explain what the author should change before resubmitting:','Please revise the submission and resubmit.')||'';if(!feedback)return}if(!confirm(action==='approve'?'Approve this submission?':'Reject this submission?'))return;try{await api(`/admin/submissions/${id}/review`,{method:'POST',body:{action,feedback}});toast(action==='approve'?'Approved':'Rejected with feedback');await admin()}catch(e){toast(e.message)}}
-async function createCategory(kind){const name=prompt('Category name:');if(!name)return;const icon=prompt('Emoji or icon:','📚')||'📚';const hue=prompt('Accent colour hue (0–360):','35')||'35';const description=prompt('Short description (optional):','')||'';try{await api(`/admin/categories/${kind}`,{method:'POST',body:{name,icon,hue:Number(hue),description}});toast('Category created');await admin()}catch(e){toast(e.message)}}
-async function editCategory(kind,id){const c=(kind==='book'?adminData.categories.books:adminData.categories.community).find(x=>x.id===id);if(!c)return;const name=prompt('Category name:',c.name);if(name===null)return;const icon=prompt('Emoji or icon:',c.icon)||c.icon;const hue=prompt('Accent colour hue:',String(c.hue))||c.hue;const description=prompt('Description:',c.description)||'';const active=confirm('Keep this category active? Cancel will deactivate it.');try{await api(`/admin/categories/${kind}/${id}`,{method:'PUT',body:{name,icon,hue:Number(hue),description,active,sort_order:c.sort_order}});toast('Category updated');await admin()}catch(e){toast(e.message)}}
 async function removeCategory(kind,id){if(!confirm('Delete this category? Categories in use cannot be deleted.'))return;try{await api(`/admin/categories/${kind}/${id}`,{method:'DELETE'});toast('Category deleted');await admin()}catch(e){toast(e.message)}}
 async function setMemberStatus(id,status){if(!confirm(`${status==='active'?'Restore':'Suspend'} this member?`))return;try{await api(`/admin/users/${id}/status`,{method:'PUT',body:{status}});toast('Member status updated');await admin()}catch(e){toast(e.message)}}
 async function resetMemberPassword(id,btn){const name=btn.dataset.name;
@@ -2017,7 +2066,6 @@ async function copyTempPassword(){const el=$('#tmpPw');
   try{await navigator.clipboard.writeText(el.textContent);$('#tmpCopy').textContent='Copied ✓'}
   catch(e){const range=document.createRange();range.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);toast('Could not copy automatically. The password is selected: copy it by hand.')}}
 function clearTempPassword(){$('#tmpPw').textContent='';$('#tmpUser').textContent=''}
-async function reviewReport(id,status){let action='none',note='';if(status==='resolved'){const choice=prompt('Optional action:\n0: status only\n1: remove/hide reported content\n2: restrict reported member\n3: send a notice\nEnter 0–3','0');if(choice===null)return;action=({'1':'remove','2':'restrict','3':'notify'}[choice]||'none');if(action==='restrict')note=prompt('Restriction status: suspended or banned','suspended')||'suspended';else if(action==='notify')note=prompt('Notice text','Please review our community guidelines.')||''}const reporterMessage=prompt('Optional note for the reporter (blank uses a standard message)','')||'';try{await api(`/admin/reports/${id}`,{method:'PUT',body:{status,action,action_value:note,reporter_message:reporterMessage}});toast('Report reviewed');await admin()}catch(e){toast(e.message)}}
 async function adminDel(kind,id){const msg=kind==='posts'?'Delete this post and all its comments permanently?':kind==='articles'?'Delete this article permanently?':'Delete this comment permanently?';if(!confirm(msg))return;try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');if(kind==='articles')await loadDbArticles();await admin()}catch(e){toast(e.message)}}
 
 const SEC_DEFAULTS=['Mythology','Philosophy','Fiction','History','Essays','Other'];
@@ -2038,7 +2086,7 @@ async function saveArticle(e){e.preventDefault();
   const body={title:$('#fti').value.trim(),section:$('#fsec').value.trim(),tag:$('#ftag').value.trim(),glyph:$('#fgl').value.trim(),hue:+$('#fhue').value,source:$('#fsrc').value.trim(),body:$('#fbody').value.trim(),replaces:replacingId};
   try{const r=await api(editingId?'/admin/articles/'+editingId:'/admin/articles',{method:editingId?'PUT':'POST',body});
     $('#artd').close();toast('Article saved');await loadDbArticles();
-    if(location.hash==='#admin'){adminTab='articles';admin();return false}
+    if(location.hash.startsWith('#admin')){adminTab='articles';admin();return false}
     const s=ARTICLES.find(x=>x.dbid===(r.id||editingId));
     if(s){const h='#a/'+s.id;location.hash===h?route():location.hash=h}else route()
   }catch(x){$('#ferr').textContent=x.message==='Not found'?'The server is not updated yet. Upload the newest server.js to your backend, wait for Render to say Live, then try again.':x.message}return false}
@@ -2679,7 +2727,7 @@ function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOf
   if(user&&user.must_change_password){forcedPasswordPage();return}
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k==='lounge-invite'?'community':k)));
   if(k==='home'){app.innerHTML=home();recent();heroInit()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a)initArticleTabs(a)}
-  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='verify-email')verifyEmailPage(id);else if(k==='reset')resetPage(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin();else if(k==='desk')writerDesk();else app.innerHTML=nf()}
+  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='verify-email')verifyEmailPage(id);else if(k==='reset')resetPage(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin(id);else if(k==='desk')writerDesk();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
 /* ---------- PWA: service worker + optional install button ---------- */
