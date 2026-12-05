@@ -363,6 +363,44 @@ button.adm-kpi:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
   .adm-count{margin-left:0}
 }
 @media(max-width:460px){.adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-tiles{grid-template-columns:minmax(0,1fr)}}
+/* ===== v6.5 moderation, appeals, past members (uses the existing theme variables only) ===== */
+[hidden]{display:none!important}
+.adm-dlg.adm-wide{width:min(660px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto}
+.adm-hint{margin:6px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}
+.adm-why{display:block;margin-top:2px;color:var(--muted);font-size:.78rem;line-height:1.4}
+.mod-opts{border:0;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mod-opts legend{padding:0;margin-bottom:6px;font-size:.84rem;color:var(--muted)}
+.adm-dlg .mod-opt{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--text);cursor:pointer}
+.adm-dlg .mod-opt input{width:auto!important;margin:3px 0 0!important;flex:none}
+.adm-dlg .mod-opt span{display:block;min-width:0}.mod-opt b{display:block;color:var(--strong);font-size:.9rem}.mod-opt small{display:block;margin-top:2px;color:var(--muted);font-size:.76rem;line-height:1.4}
+.adm-dlg .mod-opt:has(input:checked){border-color:var(--gold);background:rgba(var(--gold-rgb),.12)}
+.adm-dlg .mod-opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.adm-dlg .mod-opt.off{opacity:.65;cursor:not-allowed;background:transparent;border-style:dashed}
+.mod-dur-for{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod-prev{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;background:var(--sunk);font-size:.84rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.mod-prev .mod-badge{margin-bottom:6px}
+.mod-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(var(--gold-rgb),.5);border-radius:99px;padding:2px 10px;font-size:.74rem;font-weight:700;color:var(--gold);background:rgba(var(--gold-rgb),.12);letter-spacing:.01em}
+.mod-hist{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.mod-hist summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--strong)}
+.mod-hist h4{margin:12px 0 4px;font-size:.82rem;color:var(--muted);font-weight:600}
+.mod-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.mod-list li{padding:8px 10px;border:1px solid var(--line-soft);border-radius:8px;font-size:.84rem;overflow-wrap:anywhere}
+.mod-list small{color:var(--muted)}
+.mod-quote{margin:8px 0;padding:10px 12px;border-left:3px solid var(--gold);background:var(--sunk);border-radius:0 8px 8px 0;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-chip.warn{color:var(--gold);border-color:rgba(var(--gold-rgb),.5)}
+.adm-tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.adm-tiles small{display:block;margin-top:2px;color:var(--muted);font-size:.76rem}
+.adm-prog{height:8px;border-radius:99px;background:var(--sunk);border:1px solid var(--line);overflow:hidden;margin-top:12px}.adm-prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.adm-lounge{padding:14px 18px;border-top:1px solid var(--line-soft)}.adm-lounge p{margin:6px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}
+.mutebar{margin:0 auto;max-width:1100px;padding:10px 16px;background:rgba(var(--gold-rgb),.14);border:1px solid rgba(var(--gold-rgb),.45);border-radius:10px;font-size:.88rem;line-height:1.5}
+.mutebar a{color:var(--gold);font-weight:600}
+.mod-notice{border-left:3px solid var(--gold)}.mod-from{margin-bottom:6px}.mod-msg{white-space:pre-line;overflow-wrap:anywhere}
+.acct{max-width:680px;margin:0 auto}.acct .card{padding:20px}.acct h1{margin-top:0}
+.acct dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:14px 0}.acct dt{color:var(--muted);font-size:.84rem}.acct dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.acct textarea{width:100%;box-sizing:border-box;min-height:120px}.acct .cnt{display:block;text-align:right;color:var(--muted);font-size:.78rem;margin-top:2px}
+@media(max-width:660px){.mod-opts{grid-template-columns:minmax(0,1fr)}.adm-tiles.t3{grid-template-columns:repeat(2,minmax(0,1fr))}.acct dl{grid-template-columns:minmax(0,1fr);gap:2px}.acct dt{margin-top:8px}}
+@media(max-width:460px){.adm-tiles.t3{grid-template-columns:minmax(0,1fr)}.mod-dur-for{grid-template-columns:minmax(0,1fr)}}
+.adm-panel td[data-l=Status] .adm-st{white-space:normal;text-align:left;line-height:1.3;max-width:150px;border-radius:14px}
+.adm .tbl td.adm-act{white-space:normal}.adm .tbl td.adm-act .adm-acts{flex-wrap:wrap;max-width:200px;margin-left:auto}
+.adm .tbl td.adm-act .adm-acts .btn{padding:6px 10px;font-size:.8rem;min-height:0}
+.adm-who-t{max-width:175px}
 .status-pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:.75rem;color:var(--muted)}
 .status-pill.pending{color:var(--gold);border-color:rgba(var(--gold-rgb),.5);background:rgba(var(--gold-rgb),.12)}.status-pill.published,.status-pill.approved{color:var(--ok);border-color:var(--ok)}
 .status-pill.rejected{color:var(--bad);border-color:var(--bad-line)}
@@ -1513,6 +1551,7 @@ async function api(p,o={}){
   // Surface the actual error message from the backend instead of a generic fallback
   if(!r.ok){if(r.status===403&&token&&d.error==='Invalid token')logout(true);
     if(r.status===403&&d.code==='password_change_required'&&user&&!user.must_change_password){user.must_change_password=true;nav();route()}
+    if(r.status===403&&d.code==='account_restricted'&&user&&!user.restricted){user.restricted=true;user.account_status=d.status||'suspended';nav();route()}
     throw new Error(d.error||d.message||'Error '+r.status)}
   return d;
 }
@@ -1904,7 +1943,7 @@ async function moveCh(i,d){const ids=curBook.chapters.map(c=>c.id),j=i+d;if(j<0|
   try{const r=await api(`/books/${curBook.id}/order`,{method:'PUT',body:{order:ids}});toast(r.status==='pending_review'?'Chapter order submitted for approval':'Chapter order updated');bookPage(curBook.id)}catch(e){toast(e.message)}}
 
 /* ---------- administration command centre ---------- */
-let adminTab='submissions',adminData=null,adminHealth={s:'checking',ms:0},adminQ={users:'',posts:'',reports:'',audit:''},adminF={users:'all',reports:'pending',audit:'all'},adminR={},adminRows={},adminS={},adminP={};
+let adminTab='submissions',adminData=null,adminHealth={s:'checking',ms:0},adminQ={users:'',posts:'',reports:'',audit:'',appeals:'',past:''},adminF={users:'all',reports:'pending',audit:'all',appeals:'pending',past:'all'},adminR={},adminRows={},adminS={},adminP={};
 const ADM_IC={
   queue:'<path d="M4 13l2.2-7.2A2 2 0 0 1 8.1 4.4h7.8a2 2 0 0 1 1.9 1.4L20 13"/><path d="M4 13v4.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V13h-4.5l-1 2h-5l-1-2z"/>',
   flag:'<path d="M5 21V4"/><path d="M5 4h11l-1.8 4 1.8 4H5"/>',
@@ -1919,12 +1958,14 @@ const ADM_IC={
   search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/>',
-  up:'<path d="M12 19V6"/><path d="M6 11.5l6-6 6 6"/>'
+  up:'<path d="M12 19V6"/><path d="M6 11.5l6-6 6 6"/>',
+  shield:'<path d="M12 3l7 3v5.5c0 4.3-2.9 8-7 9.5-4.1-1.5-7-5.2-7-9.5V6z"/><path d="M9.5 12l2 2 3.5-4"/>',
+  userx:'<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M17 9l4 4M21 9l-4 4"/>'
 };
 const admIc=(k,s=16)=>`<svg class="adm-ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ADM_IC[k]||''}</svg>`;
 const admTerms=q=>String(q||'').trim().toLowerCase().split(/\s+/).map(w=>w.replace(/^@/,'')).filter(Boolean);
 const admHit=(q,...f)=>{const t=admTerms(q);if(!t.length)return true;const h=f.map(x=>String(x??'')).join(' ').toLowerCase();return t.every(w=>h.includes(w))};
-const ADM_NOUN={users:'member',posts:'post',reports:'report',audit:'event'};
+const ADM_NOUN={users:'member',posts:'post',reports:'report',audit:'event',appeals:'appeal',past:'past member'};
 const admCountText=(k,r)=>r.shown===r.total?`${r.total} ${ADM_NOUN[k]}${r.total===1?'':'s'}`:`${r.shown} of ${r.total}`;
 function admPillHtml(){const h=adminHealth,m={ok:['ok','API operational'+(h.ms?` · ${h.ms} ms`:'')],wait:['wait','Checking API…'],checking:['wait','Checking API…'],warn:['warn','API degraded'],down:['down','API unreachable']}[h.s]||['wait','Checking API…'];return `<span class="adm-live ${m[0]}" id="admPill" role="status" aria-live="polite"><i></i>${m[1]}</span>`}
 function admPaintPill(){const el=$('#admPill');if(el)el.outerHTML=admPillHtml()}
@@ -1945,16 +1986,16 @@ async function admin(tab){
   else app.innerHTML='<div class="adm"><div class="adm-top"><div><h1>Admin command centre</h1><p class="muted">Loading your control centre…</p></div></div><div class="adm-skel" aria-hidden="true"></div></div>';
   adminPing();
   try{
-    const [stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,auditRows,booksData,hist]=await Promise.all([
-      api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/content-comments'),api('/admin/articles').catch(()=>[]),api('/admin/submissions'),api('/admin/categories'),api('/admin/users'),api('/admin/reports'),api('/admin/storage'),api('/admin/audit'),api('/books'),api('/admin/stats/history').catch(()=>null)
+    const [stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,auditRows,booksData,hist,appeals,past,templates]=await Promise.all([
+      api('/admin/stats'),api('/admin/posts'),api('/admin/comments'),api('/admin/content-comments'),api('/admin/articles').catch(()=>[]),api('/admin/submissions'),api('/admin/categories'),api('/admin/users'),api('/admin/reports'),api('/admin/storage'),api('/admin/audit'),api('/books'),api('/admin/stats/history').catch(()=>null),api('/admin/appeals').catch(()=>[]),api('/admin/past-members').catch(()=>[]),api('/admin/reason-templates').catch(()=>[])
     ]);
-    adminData={stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit:auditRows,books:booksData,hist};
+    adminData={stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit:auditRows,books:booksData,hist,appeals,past,templates};
     if(location.hash.startsWith('#admin'))renderAdmin();
   }catch(e){app.innerHTML=`<div class="adm"><h1>Admin command centre</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="admin()">Try again</button></p></div>`}
 }
 function renderAdmin(){
   if(!adminData)return;
-  const d=adminData,{stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit}=d;
+  const d=adminData,{stats,posts,comments,contentComments,articles,submissions,categories,users,reports,storage,audit}=d,appeals=d.appeals||[],past=d.past||[];
   const N=v=>Number(v)||0,cap=s=>{s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1)};
   const pill=(t,k='')=>`<span class="adm-st ${k}">${esc(t)}</span>`;
   const empty=(ic,t,h,act='')=>`<div class="adm-empty">${admIc(ic,22)}<b>${t}</b><p>${h}</p>${act}</div>`;
@@ -1967,15 +2008,21 @@ function renderAdmin(){
 
   /* ----- filterable tabs: each renderer re-runs on every keystroke, client-side only ----- */
   adminR={
-    users:()=>listOf('users',users,users.filter(u=>(adminF.users==='all'||(adminF.users==='active'?isAct(u):!isAct(u)))&&admHit(adminQ.users,u.display_name,u.username)),
+    users:()=>listOf('users',users,users.filter(u=>(adminF.users==='all'||(adminF.users==='active'?memberState(u).key==='active':memberState(u).key!=='active'))&&admHit(adminQ.users,u.display_name,u.username)),
       empty('users','No members yet','Accounts appear here as people join.'),['Member',['Joined','created_at'],['Books','book_count'],['Posts','post_count'],'Status',ACT],
-      u=>{const nm=u.display_name||u.username;return `<tr><td><div class="adm-who">${avatarHtml(u.avatar_url,nm)}<div class="adm-who-t"><span class="adm-nm"><a href="#u/${u.id}">${esc(nm)}</a>${isAd(u)?pill('Admin','gold'):''}</span><small>@${esc(u.username)}</small></div></div></td><td class="nw" data-l="Joined">${ago(u.created_at)}</td><td class="num" data-l="Books">${u.book_count}</td><td class="num" data-l="Posts">${u.post_count}</td><td data-l="Status">${pill(isAct(u)?'Active':cap(u.account_status),isAct(u)?'ok':'bad')}</td><td class="adm-act">${isAd(u)?'<span class="adm-dim" title="Admin accounts are protected">—</span>':`<div class="adm-acts">${isAct(u)?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost sm" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}<button class="btn ghost sm" data-name="${esc(u.username)}" onclick="resetMemberPassword(${u.id},this)">Reset password</button></div>`}</td></tr>`},'cards'),
+      u=>{const nm=u.display_name||u.username,ms=memberState(u),w=N(u.warning_count),nn=N(u.note_count);return `<tr><td><div class="adm-who">${avatarHtml(u.avatar_url,nm)}<div class="adm-who-t"><span class="adm-nm"><a href="#u/${u.id}">${esc(nm)}</a>${isAd(u)?pill('Admin','gold'):''}${w?`<span class="adm-chip warn" title="Warnings on record">${plural(w,'warning')}</span>`:''}${nn?`<span class="adm-chip" title="Private moderator notes">${plural(nn,'note')}</span>`:''}</span><small>@${esc(u.username)}</small></div></div></td><td class="nw" data-l="Joined">${ago(u.created_at)}</td><td class="num" data-l="Books">${u.book_count}</td><td class="num" data-l="Posts">${u.post_count}</td><td data-l="Status" title="${esc(u.restriction_reason||'')}">${pill(ms.label,ms.cls)}</td><td class="adm-act">${isAd(u)?'<span class="adm-dim" title="Admin accounts are protected">—</span>':`<div class="adm-acts"><button class="btn ghost sm" onclick="moderateMember(${u.id})">Moderate…</button>${u.account_status==='pending_deletion'?`<button class="btn ghost sm" onclick="restoreMember(${u.id})">Cancel deletion</button>`:ms.key==='active'?`<button class="btn danger" onclick="setMemberStatus(${u.id},'suspended')">Suspend</button>`:`<button class="btn ghost sm" onclick="setMemberStatus(${u.id},'active')">Restore</button>`}<button class="btn ghost sm" data-name="${esc(u.username)}" onclick="resetMemberPassword(${u.id},this)">Reset password</button></div>`}</td></tr>`},'cards'),
     posts:()=>listOf('posts',posts,posts.filter(p=>admHit(adminQ.posts,p.title,p.author,p.category)),
       empty('post','No posts yet','Community posts appear here as members publish them.'),['Post','Author','Category',['Comments','comment_count'],['Upvotes','upvote_count'],['Posted','created_at'],ACT],
       p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${authorLink(p.user_id,p.author)}</td><td><span class="adm-chip">${esc(p.category)}</span></td><td class="num">${p.comment_count}</td><td class="num">${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td class="adm-act"><div class="adm-acts"><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></div></td></tr>`),
     reports:()=>listOf('reports',reports,reports.filter(r=>(adminF.reports==='all'||(adminF.reports==='pending'?r.status==='pending':r.status!=='pending'))&&admHit(adminQ.reports,r.target_type,r.target_id,r.reason,r.details,r.reporter,r.status)),
       empty('flag','No reports submitted','Reports from members will show up here for review.'),['Report','Reason','Reporter','Status',ACT],
       r=>`<tr><td class="nw">${esc(r.target_type)} #${r.target_id}</td><td>${esc(r.reason)}${r.details?`<br><small>${esc(r.details)}</small>`:''}</td><td>${esc(r.reporter)}</td><td>${pill(cap(r.status),r.status==='pending'?'gold':r.status==='resolved'?'ok':'')}</td><td class="adm-act"><div class="adm-acts"><button class="btn ghost sm" onclick="reviewReport(${r.id},'resolved')">Resolve</button><button class="btn danger" onclick="reviewReport(${r.id},'dismissed')">Dismiss</button></div></td></tr>`),
+    appeals:()=>listOf('appeals',appeals,appeals.filter(a=>(adminF.appeals==='all'||(adminF.appeals==='pending'?a.status==='pending':a.status!=='pending'))&&admHit(adminQ.appeals,a.username,a.display_name,a.message,a.action_reason,a.status)),
+      empty('check','No appeals','When a restricted member appeals, it shows up here for a decision.'),['Member','Decision appealed','Appeal',['Sent','created_at'],'Status',ACT],
+      a=>{const open=a.status==='pending';return `<tr><td data-l="Member"><b>@${esc(a.username)}</b></td><td data-l="Decision">${a.action?`<span class="adm-chip">${esc(a.action)}</span> `:''}${esc(a.action_reason||'')}</td><td class="pre" data-l="Appeal">${esc(a.message)}${a.decision_message?`<br><small>Reply: ${esc(a.decision_message)}</small>`:''}</td><td class="nw" data-l="Sent">${ago(a.created_at)}</td><td data-l="Status">${pill(cap(a.status),open?'gold':a.status==='approved'?'ok':'bad')}</td><td class="adm-act">${open?`<div class="adm-acts"><button class="btn sm" onclick="decideAppeal(${a.id},'approve')">Approve</button><button class="btn danger" onclick="decideAppeal(${a.id},'deny')">Deny</button></div>`:'<span class="adm-dim">Decided</span>'}</td></tr>`},'cards'),
+    past:()=>listOf('past',past,past.filter(p=>(adminF.past==='all'||p.status===adminF.past)&&admHit(adminQ.past,p.username,p.display_name,p.reason,p.status,p.moderator)),
+      empty('userx','No past members','Banned and deleted members are listed here.'),['Member','Status','Reason',['Removed','removed_on'],'Wipes in','Appeal',ACT],
+      p=>{const lbl={banned:'Banned',pending_deletion:'Pending deletion',deleted:'Deleted'}[p.status];return `<tr><td data-l="Member"><b>${esc(p.display_name||p.username)}</b><br><small>@${esc(p.username)}${p.joined_at?' · joined '+esc(fmtD(p.joined_at)):''}</small></td><td data-l="Status">${pill(lbl,p.status==='deleted'?'':'bad')}${p.content_mode?`<br><small>${p.content_mode==='member_content'?'Member and content':'Member only'}</small>`:''}</td><td class="pre" data-l="Reason">${esc(p.reason||'—')}${p.moderator?`<br><small>by ${esc(p.moderator)}</small>`:''}</td><td class="nw" data-l="Removed">${p.removed_on?esc(fmtD(p.removed_on)):'—'}</td><td class="nw" data-l="Wipes in">${p.status==='pending_deletion'?esc(plural(p.days_left,'day')):p.status==='deleted'?'Wiped '+esc(fmtD(p.wiped_at)):'—'}</td><td data-l="Appeal">${p.appeal_status?pill(cap(p.appeal_status),p.appeal_status==='pending'?'gold':p.appeal_status==='approved'?'ok':'bad'):'—'}</td><td class="adm-act">${p.can_cancel?`<button class="btn ghost sm" onclick="restoreMember(${p.user_id})">Cancel deletion</button>`:p.can_restore?`<button class="btn ghost sm" onclick="restoreMember(${p.user_id})">Restore</button>`:'<span class="adm-dim">—</span>'}</td></tr>`},'cards'),
     audit:()=>listOf('audit',audit,audit.filter(x=>(adminF.audit==='all'||x.action===adminF.audit)&&admHit(adminQ.audit,x.action,x.actor||'System',x.target_type,x.target_id,x.details)),
       empty('log','No activity recorded yet','Administrative actions will appear here.'),['Action','Actor','Target','Details','When'],
       x=>`<tr><td><code class="adm-code">${esc(x.action)}</code></td><td>${esc(x.actor||'System')}</td><td>${esc(x.target_type||'')} ${esc(x.target_id||'')}</td><td class="pre">${esc(x.details)}</td><td class="nw">${ago(x.created_at)}</td></tr>`)
@@ -1984,7 +2031,10 @@ function renderAdmin(){
   const filtered=(k,ph,extra)=>{const r=adminR[k]();return bar(k,ph,extra).replace('id="admCnt" aria-live="polite">','id="admCnt" aria-live="polite">'+admCountText(k,r))+`<div id="admList">${r.html}</div>`};
   const seg=(k,items)=>`<div class="adm-seg" role="group" aria-label="Filter">${items.map(([f,l,n])=>`<button type="button" data-k="${k}" data-f="${f}" class="${adminF[k]===f?'on':''}" aria-pressed="${adminF[k]===f}" onclick="admSetF('${k}','${f}')">${l}<em>${n}</em></button>`).join('')}</div>`;
   const nA=users.filter(isAct).length,nP=reports.filter(r=>r.status==='pending').length,nS=submissions.length;
-  const segUsers=seg('users',[['all','All',users.length],['active','Active',nA],['suspended','Suspended',users.length-nA]]);
+  const segUsers=seg('users',[['all','All',users.length],['active','Active',users.filter(u=>memberState(u).key==='active').length],['restricted','Restricted',users.filter(u=>memberState(u).key!=='active').length]]);
+  const nAp=appeals.filter(a=>a.status==='pending').length;
+  const segAppeals=seg('appeals',[['pending','Waiting',nAp],['decided','Decided',appeals.length-nAp],['all','All',appeals.length]]);
+  const segPast=seg('past',[['all','All',past.length],['banned','Banned',past.filter(p=>p.status==='banned').length],['pending_deletion','Pending deletion',past.filter(p=>p.status==='pending_deletion').length],['deleted','Deleted',past.filter(p=>p.status==='deleted').length]]);
   const segReports=seg('reports',[['pending','Pending',nP],['closed','Closed',reports.length-nP],['all','All',reports.length]]);
   const csvBtn=k=>`<button type="button" class="btn ghost sm" onclick="admCsv('${k}')">Export CSV</button>`;
   const actSel=`<select class="adm-sel" aria-label="Filter by action" onchange="admSetF('audit',this.value)"><option value="all">All actions</option>${[...new Set(audit.map(x=>x.action))].sort().map(a=>`<option value="${esc(a)}"${adminF.audit===a?' selected':''}>${esc(a)}</option>`).join('')}</select>`;
@@ -1996,8 +2046,9 @@ function renderAdmin(){
   const submissionsBody=submissions.length?`<div class="adm-subs">${submissions.map(x=>{const detail=x.submission_type==='metadata_update'?`Proposed metadata: ${esc(x.payload.title||'Title')}, ${esc(x.payload.category_id?'category changed':'metadata updated')}`:x.submission_type==='chapter_update'?`Chapter revision: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_add'?`New chapter: ${esc(x.payload.title||'Untitled')}`:x.submission_type==='chapter_delete'?'Chapter deletion request':x.submission_type==='chapter_reorder'?'Chapter order change':'First publication';return `<article class="adm-sub"><div class="adm-sub-main"><div class="adm-sub-pills">${pill('Pending review','gold')}<span class="adm-chip">${esc(x.submission_type.replaceAll('_',' '))}</span></div><h3>${esc(x.book_title)}</h3><small>By ${esc(x.author)} · ${ago(x.created_at)}</small><p>${detail}</p></div><div class="adm-sub-act"><button class="btn ghost sm" onclick="reviewPreview(${x.id})">Preview changes</button><button class="btn ghost sm" onclick="location.hash='#b/${x.book_id}'">Open book</button><button class="btn sm" onclick="reviewSubmission(${x.id},'approve')">Approve</button><button class="btn danger" onclick="reviewSubmission(${x.id},'reject')">Reject</button></div></article>`}).join('')}</div>`:empty('check','Review queue is clear','New books and revisions will appear here for approval.');
   const catSec=(kind,rows)=>`<div class="adm-sec"><div class="adm-sh"><h3>${kind==='book'?'Book categories':'Community categories'}<span class="adm-n">${rows.length}</span></h3><button class="btn sm" onclick="createCategory('${kind}')">+ Add category</button></div>${rows.length?tbl(['Category','Slug','Order','Status',ACT],rows.map(c=>`<tr><td><span class="adm-cat">${esc(c.icon)}</span>${esc(c.name)}</td><td><code class="adm-code">${esc(c.slug)}</code></td><td class="num">${c.sort_order}</td><td>${pill(c.active?'Active':'Inactive',c.active?'ok':'')}</td><td class="adm-act"><div class="adm-acts"><button class="btn ghost sm" onclick="editCategory('${kind}',${c.id})">Edit</button><button class="btn danger" onclick="removeCategory('${kind}',${c.id})">Delete</button></div></td></tr>`).join('')):empty('tag','No categories yet','Add one so members can file their books and posts.')}</div>`;
   const categoriesBody=catSec('book',categories.books||[])+catSec('community',categories.community||[]);
-  const bd=storage.breakdown||[],bdTotal=bd.reduce((s,x)=>s+N(x.bytes),0)||1;
-  const storageBody=`<div class="adm-tiles"><div><span>Tracked images</span><b>${N(storage.total?.files).toLocaleString()}</b></div><div><span>Tracked image size</span><b>${(N(storage.total?.bytes)/1024/1024).toFixed(2)} MB</b></div></div>`+(bd.length?tbl(['Purpose','Files','Size','Share'],bd.map(x=>{const pc=Math.round(N(x.bytes)/bdTotal*100);return `<tr><td>${esc(x.purpose)}</td><td class="num">${x.files}</td><td class="num nw">${(N(x.bytes)/1024).toFixed(1)} KB</td><td><span class="adm-meter"><span class="adm-track"><i style="width:${pc}%"></i></span><em>${pc}%</em></span></td></tr>`}).join('')):empty('db','No uploaded images tracked yet','Uploads from members and admins are counted here.'));
+  const bd=storage.breakdown||[],bdTotal=bd.reduce((x,y)=>x+N(y.bytes),0)||1,sg=k=>storage[k]||{},lg=storage.lounge||{};
+  const storageBody=`<div class="adm-tiles t3"><div><span>Live files</span><b>${N(storage.total?.files).toLocaleString()}</b><small>${fmtBytes(storage.total?.bytes)} on GitHub</small></div><div><span>Active</span><b>${N(sg('active').files).toLocaleString()}</b><small>${fmtBytes(sg('active').bytes)}</small></div><div><span>Pending cleanup</span><b>${N(sg('pending_cleanup').files).toLocaleString()}</b><small>${fmtBytes(sg('pending_cleanup').bytes)} still stored, removal requested</small></div><div><span>Cleaned</span><b>${N(storage.cleaned?.files).toLocaleString()}</b><small>${fmtBytes(storage.cleaned?.freed_bytes)} freed</small></div></div>
+  <div class="adm-lounge"><div class="adm-sh" style="padding:0"><h3>Lounge pictures</h3><button class="btn sm" onclick="loungeCleanup()">Clean up Lounge images</button></div><p>Active ${N(lg.active?.files)} (${fmtBytes(lg.active?.bytes)}) · Pending cleanup ${N(lg.pending_cleanup?.files)} (${fmtBytes(lg.pending_cleanup?.bytes)}) · Cleaned ${N(lg.cleaned?.files)} (${fmtBytes(lg.cleaned?.freed_bytes)} freed). The cleanup preview shows what will be deleted before anything happens, and only ever touches Lounge pictures.</p></div>`+(bd.length?tbl(['Purpose','Files','Size','Share'],bd.map(x=>{const pc=Math.round(N(x.bytes)/bdTotal*100);return `<tr><td>${esc(x.purpose)}</td><td class="num">${x.files}</td><td class="num nw">${(N(x.bytes)/1024).toFixed(1)} KB</td><td><span class="adm-meter"><span class="adm-track"><i style="width:${pc}%"></i></span><em>${pc}%</em></span></td></tr>`}).join('')):empty('db','No uploaded images tracked yet','Uploads from members and admins are counted here.'));
 
   /* ----- layout ----- */
   const META={
@@ -2005,22 +2056,22 @@ function renderAdmin(){
     categories:['Categories','How books and community posts are organised.'],articles:['Articles','Articles written in the panel. Edit or remove them here.'],
     posts:['Posts','Community posts across every category.'],comments:['Comments','Replies on community posts.'],
     'content-comments':['Article / chapter comments','Reader comments on articles and book chapters.'],
-    users:['Members','Everyone with an account.'],storage:['Storage','Uploaded images tracked by the platform.'],audit:['Audit log','Recent administrative activity.']
+    users:['Members','Everyone with an account.'],past:['Past members','Banned and deleted members, including those waiting for their wipe.'],appeals:['Appeals','Members asking for a decision to be reviewed.'],storage:['Storage','Live images tracked by the platform, and what has been cleaned.'],audit:['Audit log','Recent administrative activity.']
   };
   if(!META[adminTab])adminTab='submissions';
-  const body={submissions:()=>submissionsBody,reports:()=>filtered('reports','Filter by reason, reporter or status…',segReports),categories:()=>categoriesBody,articles:()=>articlesBody,posts:()=>filtered('posts','Filter by title, author or category…'),comments:()=>commentsBody,'content-comments':()=>contentCommentsBody,users:()=>filtered('users','Filter by name or @handle…',segUsers+csvBtn('users')),storage:()=>storageBody,audit:()=>filtered('audit','Filter by action, actor or target…',actSel+csvBtn('audit'))}[adminTab]();
+  const body={submissions:()=>submissionsBody,reports:()=>filtered('reports','Filter by reason, reporter or status…',segReports),categories:()=>categoriesBody,articles:()=>articlesBody,posts:()=>filtered('posts','Filter by title, author or category…'),comments:()=>commentsBody,'content-comments':()=>contentCommentsBody,users:()=>filtered('users','Filter by name or @handle…',segUsers+csvBtn('users')),appeals:()=>filtered('appeals','Filter by member or message…',segAppeals),past:()=>filtered('past','Filter by name, reason or status…',segPast),storage:()=>storageBody,audit:()=>filtered('audit','Filter by action, actor or target…',actSel+csvBtn('audit'))}[adminTab]();
   const hotReports=reports.some(r=>r.status==='pending');
   const groups=[
-    ['Moderation',[['submissions','Review queue','queue',submissions.length],['reports','Reports','flag',reports.length]]],
+    ['Moderation',[['submissions','Review queue','queue',submissions.length],['reports','Reports','flag',reports.length],['appeals','Appeals','shield',nAp]]],
     ['Content',[['categories','Categories','tag'],['articles','Articles','doc',articles.length],['posts','Posts','post',posts.length],['comments','Comments','chat',comments.length],['content-comments','Article / chapter comments','chats',contentComments.length]]],
-    ['Platform',[['users','Members','users',users.length],['storage','Storage','db'],['audit','Audit log','log']]]
+    ['Platform',[['users','Members','users',users.length],['past','Past members','userx',past.length],['storage','Storage','db'],['audit','Audit log','log']]]
   ];
-  const hot=(k,n)=>(k==='submissions'&&n>0)||(k==='reports'&&hotReports)?' hot':'';
+  const hot=(k,n)=>(k==='submissions'&&n>0)||(k==='reports'&&hotReports)||(k==='appeals'&&n>0)?' hot':'';
   const H=d.hist||{},wk=a=>Array.isArray(a)?a.slice(-7).reduce((x,y)=>x+y,0):null;
   const bars=a=>{if(!Array.isArray(a)||!a.length)return '';const m=Math.max(...a,1);return `<svg class="adm-bars" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><title>New per day, last ${a.length} days</title>${a.map((v,i)=>{const hh=v?Math.max(3,Math.round(v/m*20)):1;return `<rect x="${(i*2.15).toFixed(1)}" y="${22-hh}" width="1.5" height="${hh}" rx=".6" fill="currentColor" opacity="${v?(i===a.length-1?1:.7):.25}"/>`}).join('')}</svg>`};
   const kp=[['Members',stats.users,'users','users','users'],['Books',stats.books,'book','','books'],['Pending',stats.pending_submissions,'queue','submissions',''],['Articles',stats.articles,'doc','articles','articles'],['Posts',stats.posts,'post','posts','posts'],['Comments',stats.comments,'chat','comments','comments'],['Upvotes',stats.upvotes,'up','','']];
   const kcap=(l,n,hk)=>{const w=wk(H[hk]);return hk&&w!==null?(w?`+${w} in 7 days`:'none in 7 days'):l==='Pending'?(N(n)?'awaiting review':'all clear'):l==='Upvotes'?'all time':'total'};
-  const attnI=[nS?[`${nS} ${nS===1?'submission is':'submissions are'} waiting for review`,'submissions']:0,nP?[`${nP} ${nP===1?'report needs':'reports need'} a decision`,'reports']:0].filter(Boolean);
+  const attnI=[nS?[`${nS} ${nS===1?'submission is':'submissions are'} waiting for review`,'submissions']:0,nP?[`${nP} ${nP===1?'report needs':'reports need'} a decision`,'reports']:0,nAp?[`${nAp} ${nAp===1?'appeal is':'appeals are'} waiting for a decision`,'appeals']:0].filter(Boolean);
   const attn=attnI.length?`<div class="adm-attn" role="status"><b>Needs attention</b>${attnI.map(([t,k])=>`<button type="button" onclick="setAdminTab('${k}')">${t}</button>`).join('')}</div>`:'';
   app.innerHTML=`<div class="adm">
   <div class="adm-top"><div><h1>Admin command centre</h1><p class="muted">Publishing, community, members and platform health.</p></div><div class="adm-top-r">${admPillHtml()}<button class="btn ghost" onclick="admin()">Refresh</button></div></div>
@@ -2056,12 +2107,177 @@ function admForm(title,html,ok,run){
 function admCatForm(c){const e=!!c,h=e?Number(c.hue)||35:35;return `<label>Name<input name="name" required value="${esc(e?c.name:'')}"></label><label>Icon (emoji)<input name="icon" maxlength="8" value="${esc(e?c.icon:'📚')}"></label><label>Accent colour<span class="adm-hue"><input type="range" name="hue" min="0" max="360" value="${h}" oninput="this.nextElementSibling.style.background='hsl('+this.value+' 55% 48%)'"><i style="background:hsl(${h} 55% 48%)"></i></span></label><label>Description (optional)<textarea name="description" rows="2">${esc(e?c.description||'':'')}</textarea></label>${e?`<label class="adm-chk"><input type="checkbox" name="active"${c.active?' checked':''}> Active (visible to members)</label>`:''}`}
 function createCategory(kind){admForm(kind==='book'?'Add book category':'Add community category',admCatForm(),'Create category',async v=>{await api(`/admin/categories/${kind}`,{method:'POST',body:{name:v.name.trim(),icon:v.icon||'📚',hue:Number(v.hue),description:v.description||''}});toast('Category created');await admin()})}
 function editCategory(kind,id){const c=(kind==='book'?adminData.categories.books:adminData.categories.community).find(x=>x.id===id);if(!c)return;admForm('Edit category',admCatForm(c),'Save changes',async v=>{await api(`/admin/categories/${kind}/${id}`,{method:'PUT',body:{name:v.name.trim(),icon:v.icon||c.icon,hue:Number(v.hue),description:v.description||'',active:v.active==='on',sort_order:c.sort_order}});toast('Category updated');await admin()})}
-function admRepAct(sel){const v=sel.value;$('#admNote').innerHTML=v==='restrict'?'<label>Restriction<select name="note"><option>suspended</option><option>banned</option></select></label>':v==='notify'?'<label>Notice text<textarea name="note" rows="2">Please review our community guidelines.</textarea></label>':''}
-function reviewReport(id,status){const res=status==='resolved';admForm(res?'Resolve report':'Dismiss report',(res?'<label>Follow-up action<select name="action" onchange="admRepAct(this)"><option value="none">None, just mark resolved</option><option value="remove">Remove or hide the reported content</option><option value="restrict">Restrict the reported member</option><option value="notify">Send a notice to the member</option></select></label><div id="admNote"></div>':'')+'<label>Note for the reporter (optional)<textarea name="reporter_message" rows="2" placeholder="Leave blank to send the standard message"></textarea></label>',res?'Resolve report':'Dismiss report',async v=>{await api(`/admin/reports/${id}`,{method:'PUT',body:{status,action:res?v.action:'none',action_value:res?(v.note||''):'',reporter_message:v.reporter_message||''}});toast('Report reviewed');await admin()})}
+/* ===== v6.5 moderation: ladder, type-aware report resolution, appeals, past members, Lounge cleanup, account status ===== */
+const fmtDT=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})};
+const fmtD=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleDateString(undefined,{dateStyle:'medium'})};
+const fmtShort=v=>{const d=new Date(v);if(isNaN(d))return '';const y=d.getFullYear()!==new Date().getFullYear();return d.toLocaleString(undefined,{month:'short',day:'numeric',...(y?{year:'numeric'}:{}),hour:'numeric',minute:'2-digit'})};
+const fmtBytes=b=>{b=Number(b)||0;return b>=1048576?(b/1048576).toFixed(2)+' MB':(b/1024).toFixed(1)+' KB'};
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function memberState(u){
+  const st=u.account_status,until=u.restricted_until;
+  if(st==='pending_deletion')return{key:'pending',label:`Pending deletion (${plural(u.days_left??0,'day')})`,cls:'bad'};
+  if(st==='banned')return{key:'banned',label:'Banned',cls:'bad'};
+  if(st==='suspended')return{key:'suspended',label:until?'Suspended until '+fmtShort(until):'Suspended',cls:'bad'};
+  if(Number(u.is_muted))return{key:'muted',label:until?'Muted until '+fmtShort(until):'Muted',cls:'gold'};
+  return{key:'active',label:'Active',cls:'ok'}}
+
+/* ----- duration fields shared by the moderation and report dialogs ----- */
+const durHtml=(show=true)=>`<div class="mod-dur"${show?'':' hidden'}><label>Duration<select name="dmode" onchange="modDurUi(this.form)"><option value="for">For a set time</option><option value="until">Until a date and time</option><option value="indefinite">Until I lift it</option></select></label><div class="mod-dur-for"><label>Length<input type="number" name="damount" min="1" max="3650" step="1" value="3" inputmode="numeric"></label><label>Unit<select name="dunit"><option value="minutes">minutes</option><option value="hours">hours</option><option value="days" selected>days</option><option value="weeks">weeks</option></select></label></div><label class="mod-dur-until" hidden>Ends on<input type="datetime-local" name="duntil"></label></div>`;
+function modDurUi(f){const m=f.dmode.value,d=f.closest('dialog');d.querySelector('.mod-dur-for').hidden=m!=='for';d.querySelector('.mod-dur-until').hidden=m!=='until'}
+function readDur(v){if(v.dmode==='indefinite')return{mode:'indefinite'};
+  if(v.dmode==='until'){if(!v.duntil)throw new Error('Choose an end date and time.');const t=new Date(v.duntil);if(isNaN(t))throw new Error('Choose a valid end date.');return{mode:'until',until:t.toISOString()}}
+  const n=Number(v.damount);if(!Number.isInteger(n)||n<1)throw new Error('Enter a whole number for the duration.');return{mode:'for',amount:n,unit:v.dunit}}
+function durLabel(v){try{const d=readDur(v);return d.mode==='indefinite'?'Until a moderator lifts it':d.mode==='until'?'Until '+fmtDT(d.until):plural(d.amount,d.unit.replace(/s$/,''))}catch(e){return '…'}}
+
+/* ----- Moderate member… ----- */
+const MOD_INFO={warn:['Warn','A formal warning. Nothing is restricted.'],mute:['Mute','Can sign in and read, but cannot post, comment or message.'],suspend:['Suspend','Locked out. Can sign in only to see Account status and appeal.'],ban:['Ban','Locked out until a moderator restores the account.'],delete:['Delete',`Locks the account now and wipes it after 90 days.`]};
+function modFormVals(f){return Object.fromEntries(new FormData(f))}
+function modUi(f){
+  const v=modFormVals(f),a=v.action||'warn',d=f.closest('dialog');
+  d.querySelector('.mod-dur').hidden=!(a==='mute'||a==='suspend');
+  d.querySelector('#modDel').hidden=a!=='delete';
+  const b=d.querySelector('.adm-dact .btn:not(.ghost)');b.textContent={warn:'Send warning',mute:'Mute member',suspend:'Suspend member',ban:'Ban member',delete:'Schedule deletion'}[a];b.classList.toggle('danger',a==='ban'||a==='delete');
+  const title={warn:'Warning',mute:'Account muted',suspend:'Account suspended',ban:'Account banned',delete:'Account scheduled for deletion'}[a];
+  const dur=a==='mute'||a==='suspend'?durLabel(v):a==='ban'?'Permanent unless a moderator restores your account':a==='delete'?'Your account is locked now and will be permanently deleted in 90 days':'';
+  const extra={warn:'This warning does not restrict your account.',mute:'You can still sign in and read, but you cannot post, comment or send messages while muted.',suspend:'While suspended you can sign in only to see your Account status and appeal.',ban:'You can sign in only to see your Account status and appeal.',delete:v.delete_mode==='member_content'?'Your content is hidden now and will be deleted with the account.':'Your content will remain, shown as "Former member".'}[a];
+  const lines=[`Action: ${title}`,(v.reason||'').trim()?`Reason: ${v.reason.trim()}`:'Reason: (write the reason above)',dur?`Duration: ${dur}`:'',extra,(v.message||'').trim()?`Message from the moderation team: ${v.message.trim()}`:'',a==='warn'?'':'If you think this is a mistake, you can appeal from your Account status page.'].filter(Boolean);
+  d.querySelector('#modPrev').innerHTML=`<span class="mod-badge">🛡 Mythologer Moderation</span>\n${esc(lines.join('\n'))}`;
+  const tn=d.querySelector('#modTplName');if(tn)tn.hidden=!v.savetpl}
+function modTpl(sel){const f=sel.form,t=(adminData.templates||[]).find(x=>String(x.id)===sel.value);if(t){f.reason.value=t.body;modUi(f)}sel.value=''}
+function moderateMember(id,reportId,pre,fb){
+  const u=(adminData.users||[]).find(x=>x.id===id)||fb;if(!u)return toast('Member not found');
+  const rid=Number(reportId)||0,tpl=adminData.templates||[],cur=pre||'warn';
+  const opts=Object.entries(MOD_INFO).map(([k,[l,h]])=>`<label class="mod-opt"><input type="radio" name="action" value="${k}"${cur===k?' checked':''} onchange="modUi(this.form)"><span><b>${l}</b><small>${h}</small></span></label>`).join('');
+  admForm(`Moderate @${esc(u.username)}`,
+    `<p class="adm-hint">Current status: <b>${esc(memberState(u).label)}</b>${Number(u.warning_count)?` · ${plural(Number(u.warning_count),'warning')} on record`:''}. Every action is recorded in the audit log with your reason; the member sees it as coming from “Mythologer Moderation”.</p>
+    <fieldset class="mod-opts"><legend>Action</legend>${opts}</fieldset>${durHtml(false)}
+    <div id="modDel" hidden><fieldset class="mod-opts"><legend>What happens to their content?</legend>
+      <label class="mod-opt"><input type="radio" name="delete_mode" value="member" checked onchange="modUi(this.form)"><span><b>Member only</b><small>Their posts, comments and books stay, shown as “Former member”.</small></span></label>
+      <label class="mod-opt"><input type="radio" name="delete_mode" value="member_content" onchange="modUi(this.form)"><span><b>Member and their content</b><small>Hidden now, permanently deleted at day 90 along with their images.</small></span></label></fieldset>
+      <p class="adm-hint">The account is locked immediately. You can cancel any time within 90 days.</p>
+      <label>Type <b>${esc(u.username)}</b> to confirm<input name="confirm" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(u.username)}"></label></div>
+    <label>Reason template<select onchange="modTpl(this)"><option value="">Insert a saved reason…</option>${tpl.map(t=>`<option value="${t.id}">${esc(t.label)}</option>`).join('')}</select></label>
+    <label>Reason (required, shown to the member and kept in the audit log)<textarea name="reason" rows="3" maxlength="500" required oninput="modUi(this.form)"></textarea></label>
+    <label class="adm-chk"><input type="checkbox" name="savetpl" onchange="modUi(this.form)"> Save this reason as a template</label>
+    <input name="tplname" id="modTplName" maxlength="60" placeholder="Template name" hidden>
+    <label>Message to the member (optional)<textarea name="message" rows="2" maxlength="1000" oninput="modUi(this.form)"></textarea></label>
+    ${rid?`<label class="adm-chk"><input type="checkbox" name="resolve" checked> Also mark report #${rid} as resolved</label>`:''}
+    <div class="mod-prev" id="modPrev" aria-live="polite"></div>
+    <details class="mod-hist"><summary onclick="loadModHistory(${u.id})">History and private notes</summary><div id="modHistBody"><p class="adm-hint">Loading…</p></div></details>`,
+    'Send warning',async v=>{
+      const a=v.action,reason=(v.reason||'').trim();
+      if(reason.length<3)throw new Error('A reason is required.');
+      const body={action:a,reason,message:(v.message||'').trim(),report_id:rid||undefined};
+      if(a==='mute'||a==='suspend')body.duration=readDur(v);
+      if(a==='delete'){if(String(v.confirm||'').trim().replace(/^@/,'')!==u.username)throw new Error('Type the exact username to confirm the deletion.');body.delete_mode=v.delete_mode;body.confirm_username=u.username}
+      if(v.savetpl){const nm=(v.tplname||'').trim();if(!nm)throw new Error('Give the template a name, or untick “Save this reason as a template”.');await api('/admin/reason-templates',{method:'POST',body:{label:nm,body:reason}})}
+      const r=await api(`/admin/users/${u.id}/moderate`,{method:'POST',body});
+      if(rid&&v.resolve==='on')await api(`/admin/reports/${rid}`,{method:'PUT',body:{status:'resolved',action:'none',reason}});
+      toast(a==='delete'?`Deletion scheduled for ${fmtD(r.wipe_at)}`:r.summary||'Done');await admin()});
+  const dlg=$('#admDlg');dlg.classList.add('adm-wide');modUi(dlg.querySelector('form'))}
+async function loadModHistory(id){const el=$('#modHistBody');if(!el)return;
+  try{const h=await api(`/admin/users/${id}/moderation`);
+    el.innerHTML=`<p class="adm-hint">${plural(h.warnings,'warning')} on record.</p>${h.actions.length?`<ul class="mod-list">${h.actions.map(a=>`<li><b>${esc(a.action)}</b> · ${fmtD(a.created_at)} · by ${esc(a.moderator||'—')}${a.lifted_at?` · lifted ${fmtD(a.lifted_at)}`:''}<br><small>${esc(a.reason)}</small></li>`).join('')}</ul>`:'<p class="adm-hint">No moderation actions yet.</p>'}
+    <h4>Private notes (only moderators can see these)</h4>${h.notes.length?`<ul class="mod-list">${h.notes.map(n=>`<li>${esc(n.body)}<br><small>${esc(n.author||'—')} · ${fmtD(n.created_at)} · <button type="button" class="link" onclick="modNoteDel(${n.id},${id})">Delete</button></small></li>`).join('')}</ul>`:''}
+    <textarea id="modNoteTxt" rows="2" maxlength="2000" placeholder="Add a private note…" aria-label="Private note"></textarea><p><button type="button" class="btn ghost sm" onclick="modNoteAdd(${id})">Add note</button></p>`}
+  catch(e){el.innerHTML=`<p class="err">${esc(e.message)}</p>`}}
+async function modNoteAdd(id){const t=$('#modNoteTxt');if(!t||!t.value.trim())return;try{await api(`/admin/users/${id}/notes`,{method:'POST',body:{body:t.value.trim()}});toast('Note added');loadModHistory(id)}catch(e){toast(e.message)}}
+async function modNoteDel(nid,id){if(!confirm('Delete this private note?'))return;try{await api(`/admin/notes/${nid}`,{method:'DELETE'});loadModHistory(id)}catch(e){toast(e.message)}}
+
+/* ----- Restore / cancel deletion ----- */
+function restoreMember(id){
+  const u=(adminData.users||[]).find(x=>x.id===id)||(adminData.past||[]).find(x=>x.user_id===id);if(!u)return toast('Member not found');
+  const name=u.username,pend=(u.account_status||u.status)==='pending_deletion'||u.status==='pending_deletion';
+  admForm(pend?'Cancel deletion':'Restore member',`<p class="adm-hint">${pend?`@${esc(name)}’s account and any hidden content come back exactly as they were.`:`@${esc(name)} can use the site again straight away and is notified.`}</p><label>Reason (required)<textarea name="reason" rows="3" maxlength="500" required></textarea></label>`,pend?'Cancel deletion':'Restore member',async v=>{
+    if((v.reason||'').trim().length<3)throw new Error('A reason is required.');
+    await api(`/admin/users/${id}/${pend?'cancel-deletion':'restore'}`,{method:'POST',body:{reason:v.reason.trim()}});toast(pend?'Deletion cancelled':'Member restored');await admin()})}
+
+/* ----- Resolve report: only actions that are valid for the report type ----- */
+function repUi(f){const a=f.action.value,d=f.closest('dialog');d.querySelector('#repRestrict').hidden=a!=='restrict';d.querySelector('#repNotify').hidden=a!=='notify';d.querySelector('#repRestrict .mod-dur').hidden=f.restrict_kind.value!=='suspended'}
+async function reviewReport(id,status){
+  if(status!=='resolved'){return admForm('Dismiss report','<label>Note for the reporter (optional)<textarea name="reporter_message" rows="2" placeholder="Leave blank to send the standard message"></textarea></label>','Dismiss report',async v=>{await api(`/admin/reports/${id}`,{method:'PUT',body:{status,action:'none',reporter_message:v.reporter_message||''}});toast('Report reviewed');await admin()})}
+  let o;try{o=await api(`/admin/reports/${id}/options`)}catch(e){return toast(e.message)}
+  const r=(adminData.reports||[]).find(x=>x.id===id)||{},A=o.actions,m=o.member;
+  const opt=(val,label,hint,a)=>{const off=a&&!a.ok;return `<label class="mod-opt${off?' off':''}"><input type="radio" name="action" value="${val}"${val==='none'?' checked':''}${off?' disabled':''} onchange="repUi(this.form)"><span><b>${label}</b><small>${esc(off?a.why:hint)}</small></span></label>`};
+  admForm('Resolve report',
+    `<p class="adm-hint"><b>${esc(r.target_type||'')} #${esc(r.target_id||'')}</b> · ${esc(r.reason||'')}<br>${m?`Reported member: <b>@${esc(m.username)}</b> · ${esc(memberState({account_status:m.account_status,is_muted:m.is_muted}).label)}`:'Reported member: could not be identified'}</p>
+    <fieldset class="mod-opts"><legend>Follow-up action</legend>
+      ${opt('none','Just mark resolved','No further action.')}
+      ${opt('remove','Remove the content','Deletes the reported item.'+(A.remove.note?' '+A.remove.note:''),A.remove)}
+      ${opt('restrict','Suspend or ban the member','Choose below.',A.restrict)}
+      ${opt('notify','Send a notice','A notice from Mythologer Moderation.',A.notify)}
+    </fieldset>
+    <div id="repRestrict" hidden><label>Restriction<select name="restrict_kind" onchange="repUi(this.form)"><option value="suspended">Suspend</option><option value="banned">Ban</option></select></label>${durHtml(true)}</div>
+    <div id="repNotify" hidden><label>Notice text<textarea name="note" rows="2" maxlength="900">Please review our community guidelines.</textarea></label></div>
+    <label>Reason (kept in the audit log; shown to the member for restrictions and notices)<textarea name="reason" rows="2" maxlength="500">Report #${id}: ${esc(r.reason||'')}</textarea></label>
+    <label>Note for the reporter (optional)<textarea name="reporter_message" rows="2" placeholder="Leave blank to send the standard message"></textarea></label>
+    ${A.moderate.ok?`<p><button type="button" class="btn ghost sm" onclick="$('#admDlg').close();moderateMember(${m.id},${id},'warn',${JSON.stringify({id:m.id,username:m.username,display_name:m.display_name,account_status:m.account_status,is_muted:m.is_muted?1:0}).replace(/"/g,'&quot;')})">Moderate member… (warn, mute, ban, delete)</button></p>`:`<p class="adm-why">Moderating the member is unavailable: ${esc(A.moderate.why||'')}</p>`}`,
+    'Resolve report',async v=>{
+      const body={status:'resolved',action:v.action,reason:(v.reason||'').trim(),reporter_message:v.reporter_message||''};
+      if(v.action==='restrict'){body.action_value=v.restrict_kind;if(v.restrict_kind==='suspended')body.duration=readDur(v)}
+      if(v.action==='notify')body.action_value=(v.note||'').trim();
+      await api(`/admin/reports/${id}`,{method:'PUT',body});toast('Report reviewed');await admin()});
+  const d=$('#admDlg');d.classList.add('adm-wide');repUi(d.querySelector('form'))}
+
+/* ----- Appeals ----- */
+function decideAppeal(id,decision){
+  const a=(adminData.appeals||[]).find(x=>x.id===id);if(!a)return;const ap=decision==='approve';
+  const eff=a.account_status==='pending_deletion'?'The scheduled deletion will be cancelled and any hidden content restored.':a.account_status!=='active'||/mute/.test(a.action||'')?'The restriction will be lifted straight away.':'The account has no active restriction, so nothing changes.';
+  admForm(ap?'Approve appeal':'Deny appeal',`<p class="adm-hint"><b>@${esc(a.username)}</b> wrote:</p><blockquote class="mod-quote">${esc(a.message)}</blockquote><p class="adm-hint">${ap?eff:'They can send another appeal after 7 days.'}</p><label>Message to the member (required, sent as Mythologer Moderation)<textarea name="message" rows="3" maxlength="1000" required></textarea></label>`,ap?'Approve appeal':'Deny appeal',async v=>{
+    if((v.message||'').trim().length<3)throw new Error('A message to the member is required.');
+    await api(`/admin/appeals/${id}`,{method:'PUT',body:{decision,message:v.message.trim()}});toast(ap?'Appeal approved':'Appeal denied');await admin()});
+  $('#admDlg').classList.add('adm-wide')}
+
+/* ----- Clean up Lounge images: preview, confirm, run with progress ----- */
+async function loungeCleanup(){
+  let p;try{p=await api('/admin/storage/lounge-cleanup/preview')}catch(e){return toast(e.message)}
+  if(!p.files)return toast('Nothing to clean up: no Lounge pictures are due for removal.');
+  admForm('Clean up Lounge images',`<p>This will permanently delete <b>${plural(p.files,'Lounge picture')}</b> (${fmtBytes(p.bytes)}) from GitHub.</p><p class="adm-hint">${esc(p.rule)} Only Lounge pictures are touched: book covers, chapter images, comment images and avatars are never included. The messages stay; their pictures show as expired.</p><label>Reason (required)<input name="reason" maxlength="300" required value="Free up image storage"></label><div class="adm-prog" id="admProg" hidden><i id="admProgBar"></i></div><p class="adm-hint" id="admProgTxt" aria-live="polite"></p>`,`Delete ${plural(p.files,'image')}`,async v=>{
+    const reason=(v.reason||'').trim();if(reason.length<3)throw new Error('A reason is required.');
+    let stop=false;$('#admDlg').addEventListener('close',()=>{stop=true});$('#admProg').hidden=false;
+    let removed=0,freed=0,left=p.files,last=null;
+    for(let i=0;i<40&&!stop;i++){
+      last=await api('/admin/storage/lounge-cleanup/run',{method:'POST',body:{reason}});
+      removed+=last.removed;freed+=last.freed_bytes;left=last.remaining;
+      const pct=p.files?Math.min(100,Math.round((p.files-left)/p.files*100)):100;
+      const bar=$('#admProgBar'),tx=$('#admProgTxt');if(bar)bar.style.width=pct+'%';if(tx)tx.textContent=`Removed ${removed} of ${p.files} · ${fmtBytes(freed)} freed`;
+      if(last.done)break}
+    toast(left&&last&&last.stalled?`Stopped: GitHub refused ${plural(left,'image')}. ${removed} removed.`:`Removed ${plural(removed,'image')}, freed ${fmtBytes(freed)}`);await admin()});
+}
+
+/* ----- Member-facing: account status, appeal, notices ----- */
+const RESTRICTED=['suspended','banned','pending_deletion'];
+function paintMuteBar(){let b=$('#mutebar');
+  if(!(user&&user.account_status==='muted'&&!user.restricted)){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='mutebar';b.className='mutebar';b.setAttribute('role','status');app.parentNode.insertBefore(b,app)}
+  b.innerHTML=`Your account is muted${user.muted_until?' until '+esc(fmtDT(user.muted_until)):''}. You can read, but you cannot post, comment or message. <a href="#account">Account status and appeal</a>`}
+async function accountPage(){
+  app.innerHTML='<div class="acct"><div class="card"><p class="muted">Loading your account status…</p></div></div>';
+  let s;try{s=await api('/me/account-status')}catch(e){app.innerHTML=`<div class="acct"><div class="card"><h1>Account status</h1><p class="err">${esc(e.message)}</p><p><button class="btn ghost" onclick="logout()">Log out</button></p></div></div>`;return}
+  if(user){user.account_status=s.status;user.restricted=RESTRICTED.includes(s.status);user.muted_until=s.status==='muted'?s.until:null}
+  nav();
+  const T={active:'Your account is in good standing',muted:'Your account is muted',suspended:'Your account is suspended',banned:'Your account is banned',pending_deletion:'Your account is scheduled for deletion'}[s.status]||'Account status';
+  const rows=[['From',`<span class="mod-badge">🛡 ${esc(s.sender)}</span>`]];
+  if(s.status!=='active'){rows.push(['Status',esc({muted:'Muted: you can read, but not post, comment or message.',suspended:'Suspended: you can only see this page and appeal.',banned:'Banned: you can only see this page and appeal.',pending_deletion:'Locked: you can only see this page and appeal.'}[s.status])]);
+    if(s.reason)rows.push(['Reason',esc(s.reason)]);
+    if(s.moderator_message)rows.push(['Message from the team',esc(s.moderator_message)]);
+    if(s.since)rows.push(['Since',esc(fmtDT(s.since))]);
+    if(s.status==='pending_deletion')rows.push(['Permanent deletion on',`${esc(fmtDT(s.wipe_at))} (in ${plural(s.days_left,'day')})`],['Your content',s.delete_mode==='member_content'?'Hidden now and deleted with the account.':'Stays, shown as “Former member”.']);
+    else rows.push(['Ends',s.until?esc(fmtDT(s.until)):'When a moderator lifts it'])}
+  const ap=s.appeal;let appeal='';
+  if(s.status==='active')appeal=`<p>Nothing to appeal. <a href="#home">Back to Mythologer</a></p>`;
+  else if(ap.open)appeal=`<h2>Your appeal</h2><p class="muted">Sent ${esc(fmtDT(ap.open.created_at))}. A moderator will reply here and by notification.</p><blockquote class="mod-quote">${esc(ap.open.message)}</blockquote>`;
+  else{
+    if(ap.last_decision)appeal+=`<div class="card"><b>Your last appeal was ${esc(ap.last_decision.status)}</b> (${esc(fmtD(ap.last_decision.decided_at))})<p class="mod-msg">${esc(ap.last_decision.message)}</p></div>`;
+    appeal+=ap.can_appeal?`<h2>Appeal this decision</h2><form onsubmit="return submitAppeal(event)"><label for="apTxt">Tell the moderators why this should be reviewed (up to ${ap.max_length} characters).</label><textarea id="apTxt" maxlength="${ap.max_length}" required minlength="10" oninput="$('#apCnt').textContent=this.value.length+' / ${ap.max_length}'"></textarea><span class="cnt" id="apCnt">0 / ${ap.max_length}</span><p class="err" id="apErr" role="alert"></p><p><button class="btn" id="apBtn">Send appeal</button></p></form>`:`<p class="muted">${ap.cooldown_until?`Your last appeal was denied. You can appeal again after ${esc(fmtDT(ap.cooldown_until))}.`:'You cannot appeal right now.'}</p>`}
+  app.innerHTML=`<div class="acct"><div class="card"><h1>${esc(T)}</h1><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${appeal}<p style="margin-top:16px"><button class="btn ghost sm" onclick="accountPage()">Check again</button> <button class="btn ghost sm" onclick="logout()">Log out</button></p></div></div>`}
+async function submitAppeal(e){e.preventDefault();const b=$('#apBtn'),er=$('#apErr');er.textContent='';b.disabled=true;
+  try{await api('/me/appeals',{method:'POST',body:{message:$('#apTxt').value.trim()}});toast('Appeal sent');accountPage()}catch(x){er.textContent=x.message;b.disabled=false}return false}
+
 async function reviewPreview(id){const x=adminData?.submissions.find(s=>s.id===id);if(!x)return;let original='';try{const b=await api('/books/'+x.book_id);original=`<p><strong>Current published book:</strong> ${esc(b.title)} · ${esc(b.category_name||b.tag)}</p>`;if(x.submission_type==='chapter_update'){const c=await api('/chapters/'+x.payload.chapter_id);original+=`<h3>Current chapter: ${esc(c.title)}</h3><div class="card pre">${esc(blocksToText(c.body))}</div>`}}catch(e){original='<p class="muted">Current version could not be loaded.</p>'}let proposal='';if(x.submission_type==='metadata_update')proposal=`<h3>Proposed book details</h3><p><strong>Title:</strong> ${esc(x.payload.title)}</p><p><strong>Author:</strong> ${esc(x.payload.author_name)}</p><p><strong>Description:</strong> ${esc(x.payload.description)}</p><p><strong>Category ID:</strong> ${esc(x.payload.category_id||'Unassigned')}</p>${x.payload.cover?`<img class="inline-image-preview" src="${esc(x.payload.cover)}" alt="Proposed cover">`:''}`;else if(x.submission_type==='chapter_update'||x.submission_type==='chapter_add')proposal=`<h3>Proposed chapter: ${esc(x.payload.title)}</h3><div class="card pre">${esc(x.payload.body||'')}</div>`;else proposal=`<p><strong>Requested change:</strong> ${esc(x.submission_type.replaceAll('_',' '))}</p>${x.submission_type==='chapter_delete'?'<p>The selected chapter will be removed when approved.</p>':''}`;$('#reviewContent').innerHTML=`<p><span class="tag">${esc(x.submission_type.replaceAll('_',' '))}</span> ${esc(x.book_title)} · by ${esc(x.author)}</p>${original}<h3>Proposed change</h3>${proposal}`;$('#reviewd').showModal()}
 async function reviewSubmission(id,action){let feedback='';if(action==='reject'){feedback=prompt('Explain what the author should change before resubmitting:','Please revise the submission and resubmit.')||'';if(!feedback)return}if(!confirm(action==='approve'?'Approve this submission?':'Reject this submission?'))return;try{await api(`/admin/submissions/${id}/review`,{method:'POST',body:{action,feedback}});toast(action==='approve'?'Approved':'Rejected with feedback');await admin()}catch(e){toast(e.message)}}
 async function removeCategory(kind,id){if(!confirm('Delete this category? Categories in use cannot be deleted.'))return;try{await api(`/admin/categories/${kind}/${id}`,{method:'DELETE'});toast('Category deleted');await admin()}catch(e){toast(e.message)}}
-async function setMemberStatus(id,status){if(!confirm(`${status==='active'?'Restore':'Suspend'} this member?`))return;try{await api(`/admin/users/${id}/status`,{method:'PUT',body:{status}});toast('Member status updated');await admin()}catch(e){toast(e.message)}}
+function setMemberStatus(id,status){if(status==='active')restoreMember(id);else moderateMember(id,0,'suspend')} // the old buttons now open the guarded dialogs (reason required)
 async function resetMemberPassword(id,btn){const name=btn.dataset.name;
   if(!confirm(`Reset the password for @${name}?\n\nTheir current password stops working and they are signed out everywhere.`))return;
   btn.disabled=true;
@@ -2167,9 +2383,9 @@ async function saveProfile(e){e.preventDefault();const socials={};SOC.forEach(([
 function changePassword(){$('#pwe').textContent='';$('#pwc').value='';$('#pwn').value='';$('#pwd').showModal()}
 async function doChangePassword(e){e.preventDefault();try{await api('/auth/change-password',{method:'POST',body:{current_password:$('#pwc').value,new_password:$('#pwn').value}});$('#pwd').close();logout();toast('Password changed. Please log in again; other sessions have been signed out.')}catch(x){$('#pwe').textContent=x.message}return false}
 async function uploadAvatar(inp){const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const d=await api('/users/'+user.id+'/profile'),image=await compressPhoto(file,110,500),r=await api('/uploads/image',{method:'POST',body:{image,purpose:'avatar'}});await api('/users/me/profile',{method:'PUT',body:{email:d.user.email||'',display_name:d.user.display_name||'',bio:d.user.bio||'',contact_email:d.user.contact_email||'',contact_url:d.user.contact_url||'',whatsapp_number:d.user.whatsapp_number||'',social_links:d.user.social_links||{},avatar_url:r.url}});toast('Profile image updated');profile(user.id)}catch(e){toast(e.message)}}
-async function refreshUnread(){if(!user||user.must_change_password)return;try{const [n,m]=await Promise.all([api('/me/notifications/unread-count'),api('/me/messages/unread-count')]);const b=$('#notifybadge'),mb=$('#messagebadge'),total=(m.count||0)+(m.requests||0);if(b){b.textContent=n.count>99?'99+':n.count;b.hidden=!n.count}if(mb){mb.textContent=total>99?'99+':total;mb.hidden=!total}const dot=$('#umdot');if(dot)dot.hidden=!total;}catch(e){}}
-const noticeLink=n=>{const go=(h,t)=>` <button class="link" onclick="$('#notifyd').close();location.hash='${h}'">${t}</button>`;if((n.type==='direct_message'||n.type==='message_request_accepted')&&n.target_id)return go('#chat/'+Number(n.target_id),'Open conversation');if(n.type==='message_request')return go('#inbox/requests','Review request');if(n.type==='book_review'&&n.target_id)return go('#b/'+Number(n.target_id),'See review');if(/^lounge_/.test(n.type))return go('#community/lounge','Open the Lounge');return ''};
-async function showNotifications(){if(!user)return openAuth();try{const rows=await api('/me/notifications');$('#notifylist').innerHTML=rows.length?rows.map(n=>`<div class="profile-item"><p>${esc(n.message)}</p><small>${ago(n.created_at)} · ${n.is_read?'Read':'Unread'}</small>${noticeLink(n)}${!n.is_read?` <button class="link" onclick="markNotification(${n.id})">Mark read</button>`:''}</div>`).join(''):'<p class="muted">No notifications yet.</p>';$('#notifyd').showModal();refreshUnread()}catch(e){toast(e.message)}}
+async function refreshUnread(){if(!user||user.must_change_password)return;if(user.restricted){try{const n=await api('/me/notifications/unread-count'),b=$('#notifybadge');if(b){b.textContent=n.count>99?'99+':n.count;b.hidden=!n.count}}catch(e){}return}try{const [n,m]=await Promise.all([api('/me/notifications/unread-count'),api('/me/messages/unread-count')]);const b=$('#notifybadge'),mb=$('#messagebadge'),total=(m.count||0)+(m.requests||0);if(b){b.textContent=n.count>99?'99+':n.count;b.hidden=!n.count}if(mb){mb.textContent=total>99?'99+':total;mb.hidden=!total}const dot=$('#umdot');if(dot)dot.hidden=!total;}catch(e){}}
+const noticeLink=n=>{const go=(h,t)=>` <button class="link" onclick="$('#notifyd').close();location.hash='${h}'">${t}</button>`;if((n.type==='direct_message'||n.type==='message_request_accepted')&&n.target_id)return go('#chat/'+Number(n.target_id),'Open conversation');if(n.type==='message_request')return go('#inbox/requests','Review request');if(n.type==='book_review'&&n.target_id)return go('#b/'+Number(n.target_id),'See review');if(/^lounge_/.test(n.type))return go('#community/lounge','Open the Lounge');if(n.type==='moderation_notice')return go('#account','Account status and appeal');if(n.type==='appeal')return go('#admin/appeals','Review appeal');return ''};
+async function showNotifications(){if(!user)return openAuth();try{const rows=await api('/me/notifications');$('#notifylist').innerHTML=rows.length?rows.map(n=>`<div class="profile-item${n.sender_label?' mod-notice':''}">${n.sender_label?`<div class="mod-from"><span class="mod-badge">🛡 ${esc(n.sender_label)}</span></div>`:''}<p${n.sender_label?' class="mod-msg"':''}>${esc(n.message)}</p><small>${ago(n.created_at)} · ${n.is_read?'Read':'Unread'}</small>${noticeLink(n)}${!n.is_read?` <button class="link" onclick="markNotification(${n.id})">Mark read</button>`:''}</div>`).join(''):'<p class="muted">No notifications yet.</p>';$('#notifyd').showModal();refreshUnread()}catch(e){toast(e.message)}}
 async function markNotification(id){try{await api('/me/notifications/'+id+'/read',{method:'PUT'});showNotifications()}catch(e){toast(e.message)}}
 async function markAllNotifications(){try{await api('/me/notifications/read-all',{method:'PUT'});showNotifications()}catch(e){toast(e.message)}}
 async function clearNotifications(){if(!confirm('Clear all notifications?'))return;try{await api('/me/notifications',{method:'DELETE'});showNotifications()}catch(e){toast(e.message)}}
@@ -2696,7 +2912,7 @@ async function doAuth(e){e.preventDefault();
   const btn=$('#as'),err=$('#ae'),label=btn.textContent;err.textContent='';btn.disabled=true;btn.textContent=mode==='login'?'Logging in…':'Creating account…';
   const slow=setTimeout(()=>{err.textContent='Still working. The server may be waking up, which can take up to a minute.'},6000);
   try{const r=await api('/auth/'+mode,{method:'POST',body:{username:$('#au').value.trim(),password:$('#ap').value,email:$('#aregemail')?.value.trim()||'',display_name:$('#aregdisplay').value.trim(),bio:$('#aregbio').value.trim()}});token=r.token;user=r.user;
-    try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();if(!user.must_change_password)toast(r.verification_sent?'Welcome, '+user.username+' — check your inbox to verify your email.':'Welcome, '+user.username)}
+    try{localStorage.setItem('t',token)}catch(x){}$('#authd').close();$('#ap').value='';nav();route();if(!user.must_change_password)toast(user.restricted?'Your account is restricted. Showing your account status.':r.verification_sent?'Welcome, '+user.username+' — check your inbox to verify your email.':'Welcome, '+user.username)}
   catch(x){err.textContent=/failed to fetch|networkerror|load failed/i.test(x.message)?'Could not reach the server. Check your connection and try again.':x.message}
   finally{clearTimeout(slow);btn.disabled=false;btn.textContent=label}
   return false}
@@ -2706,8 +2922,9 @@ function nav(){
   adoptLook(user);
   const must=!!(user&&user.must_change_password);document.body.classList.toggle('mustpw',must);
   if(must){$$('dialog[open]').forEach(d=>d.close());$('#who').innerHTML='<button class="btn ghost" onclick="logout()">Log out</button>';return}
-  $('#who').innerHTML=user?`<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="icon-btn notify-wrap" onclick="showNotifications()" title="Notifications" aria-label="Notifications">🔔<span id="notifybadge" class="notify-badge" hidden></span></button><div class="umenu"><button class="umenu-btn" id="umbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" onclick="toggleUserMenu(event)">${avatarHtml(user.avatar_url,nm)}<span class="uname">${esc(nm)}</span><span class="caret" aria-hidden="true">▾</span><span id="umdot" class="umdot" hidden></span></button><div class="umenu-pop" id="umpop" role="menu" hidden><div class="umenu-head"><strong>${esc(nm)}</strong><small>@${esc(user.username)}</small></div><a role="menuitem" href="#u/${user.id}">Profile</a><a role="menuitem" href="#inbox">Messages<span id="messagebadge" class="umbadge" hidden></span></a><a role="menuitem" href="#desk">Writer’s Desk</a>${user.is_admin?'<a role="menuitem" href="#admin">Admin</a>':''}<button role="menuitem" onclick="closeUserMenu();openLook()">Appearance</button><button role="menuitem" onclick="closeUserMenu();changePassword()">Change password</button><button role="menuitem" class="install-trigger" onclick="closeUserMenu();installApp()" ${deferredInstall?'':'hidden'}>Install app</button><hr><button role="menuitem" onclick="closeUserMenu();logout()">Log out</button></div></div>`:'<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="btn" onclick="openAuth()">Log in</button>';
-  if(user)refreshUnread()}
+  if(user&&user.restricted){$('#who').innerHTML='<button class="icon-btn notify-wrap" onclick="showNotifications()" title="Notifications" aria-label="Notifications">🔔<span id="notifybadge" class="notify-badge" hidden></span></button><a class="btn ghost sm" href="#account">Account status</a><button class="btn ghost sm" onclick="logout()">Log out</button>';paintMuteBar();refreshUnread();return}
+  $('#who').innerHTML=user?`<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="icon-btn notify-wrap" onclick="showNotifications()" title="Notifications" aria-label="Notifications">🔔<span id="notifybadge" class="notify-badge" hidden></span></button><div class="umenu"><button class="umenu-btn" id="umbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" onclick="toggleUserMenu(event)">${avatarHtml(user.avatar_url,nm)}<span class="uname">${esc(nm)}</span><span class="caret" aria-hidden="true">▾</span><span id="umdot" class="umdot" hidden></span></button><div class="umenu-pop" id="umpop" role="menu" hidden><div class="umenu-head"><strong>${esc(nm)}</strong><small>@${esc(user.username)}</small></div><a role="menuitem" href="#u/${user.id}">Profile</a><a role="menuitem" href="#inbox">Messages<span id="messagebadge" class="umbadge" hidden></span></a><a role="menuitem" href="#desk">Writer’s Desk</a>${user.account_status==='muted'?'<a role="menuitem" href="#account">Account status</a>':''}${user.is_admin?'<a role="menuitem" href="#admin">Admin</a>':''}<button role="menuitem" onclick="closeUserMenu();openLook()">Appearance</button><button role="menuitem" onclick="closeUserMenu();changePassword()">Change password</button><button role="menuitem" class="install-trigger" onclick="closeUserMenu();installApp()" ${deferredInstall?'':'hidden'}>Install app</button><hr><button role="menuitem" onclick="closeUserMenu();logout()">Log out</button></div></div>`:'<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="btn" onclick="openAuth()">Log in</button>';
+  paintMuteBar();if(user)refreshUnread()}
 function placeUserMenu(){const p=$('#umpop'),b=$('#umbtn');if(!p||p.hidden||!b)return;const host=p.offsetParent||b.parentNode,hr=host.getBoundingClientRect(),br=b.getBoundingClientRect(),w=p.offsetWidth,vw=document.documentElement.clientWidth,m=8;
   let L=br.right-w;L=Math.max(m,Math.min(L,vw-w-m));p.style.left=(L-hr.left)+'px';p.style.right='auto';p.style.top=(br.bottom-hr.top+8)+'px'}
 function toggleUserMenu(e){if(e)e.stopPropagation();const p=$('#umpop'),b=$('#umbtn');if(!p)return;const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');if(open)placeUserMenu()}
@@ -2731,9 +2948,10 @@ async function doForcedPassword(e){e.preventDefault();const a=$('#mpn').value,er
 /* ---------- router ---------- */
 function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOff){pageOff();pageOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
   if(user&&user.must_change_password){forcedPasswordPage();return}
+  if(user&&user.restricted){accountPage();return}
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k==='lounge-invite'?'community':k)));
   if(k==='home'){app.innerHTML=home();recent();heroInit()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a)initArticleTabs(a)}
-  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='verify-email')verifyEmailPage(id);else if(k==='reset')resetPage(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin(id);else if(k==='desk')writerDesk();else app.innerHTML=nf()}
+  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='verify-email')verifyEmailPage(id);else if(k==='reset')resetPage(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='admin')admin(id);else if(k==='account'){user?accountPage():(app.innerHTML=nf(),openAuth())}else if(k==='desk')writerDesk();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
 /* ---------- PWA: service worker + optional install button ---------- */
