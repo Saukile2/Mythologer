@@ -1,0 +1,476 @@
+{
+  "changelog": [
+    {
+      "version": "6.5",
+      "date": "2026-12-05",
+      "title": "Moderation, appeals and your account status",
+      "changes": [
+        "Moderators can warn, mute, suspend or ban with a clear reason and length.",
+        "Notices from Mythologer Moderation tell you what happened and for how long.",
+        "An Account status page, where you can appeal a decision and read the reply.",
+        "Removed members are listed under Past members.",
+        "A What's new page (this one) and a notice when the site updates."
+      ]
+    },
+    {
+      "version": "6.4",
+      "date": "2026-12-05",
+      "title": "Storage overview",
+      "changes": [
+        "An admin view of how much picture storage the site is using."
+      ]
+    },
+    {
+      "version": "6.3",
+      "date": "2026-12-04",
+      "title": "Reports and activity log",
+      "changes": [
+        "Clearer report handling.",
+        "An activity log of admin actions, with downloadable lists."
+      ]
+    },
+    {
+      "version": "6.2",
+      "date": "2026-12-04",
+      "title": "Admin statistics",
+      "changes": [
+        "Charts of activity over time in the admin area."
+      ]
+    },
+    {
+      "version": "6.1",
+      "date": "2026-12-04",
+      "title": "Admin command centre",
+      "changes": [
+        "A new admin area: one place for submissions, reports, members and settings."
+      ]
+    },
+    {
+      "version": "6.0",
+      "date": "2026-12-03",
+      "title": "Help getting back in",
+      "changes": [
+        "Administrators can help you back in if you forget your password, and you choose a new one at your next login."
+      ]
+    },
+    {
+      "version": "5.9",
+      "date": "2026-12-03",
+      "title": "Lounge invites",
+      "changes": [
+        "Invite people to the Lounge with a link.",
+        "A roster showing who is there."
+      ]
+    },
+    {
+      "version": "5.8",
+      "date": "2026-12-03",
+      "title": "Email recovery",
+      "changes": [
+        "Add a private email address so you can get back into your account."
+      ]
+    },
+    {
+      "version": "5.7",
+      "date": "2026-12-03",
+      "title": "Private messages",
+      "changes": [
+        "Send private messages, with message requests.",
+        "Choose who can message you.",
+        "Block people you do not want to hear from."
+      ]
+    },
+    {
+      "version": "5.6",
+      "date": "2026-12-02",
+      "title": "Fonts in your writing",
+      "changes": [
+        "Choose fonts and sizes inside articles and chapters."
+      ]
+    },
+    {
+      "version": "5.5",
+      "date": "2026-12-02",
+      "title": "Writer's Desk upgrade",
+      "changes": [
+        "A read-only view for your notes.",
+        "A formatting toolbar.",
+        "A Trash that keeps deleted notes for 24 hours."
+      ]
+    },
+    {
+      "version": "5.4",
+      "date": "2026-12-02",
+      "title": "Lite for small phones",
+      "changes": [
+        "Small phones and basic phones open the Lite version by default. Choose Full site any time."
+      ]
+    },
+    {
+      "version": "5.3",
+      "date": "2026-12-01",
+      "title": "Lite version offer",
+      "changes": [
+        "On small screens or slow connections, Mythologer offers its Lite version."
+      ]
+    },
+    {
+      "version": "5.2",
+      "date": "2026-12-01",
+      "title": "Satisfying pills",
+      "changes": [
+        "The pill-button feel now works in every look."
+      ]
+    },
+    {
+      "version": "5.1",
+      "date": "2026-12-01",
+      "title": "Fixes",
+      "changes": [
+        "Fixed overlapping menus, Lounge panels and the mobile header."
+      ]
+    },
+    {
+      "version": "5.0",
+      "date": "2026-11-30",
+      "title": "Liquid Glass",
+      "changes": [
+        "A new glass-style look: controls float above the page while reading stays solid."
+      ]
+    },
+    {
+      "version": "4.9",
+      "date": "2026-11-30",
+      "title": "A header you can feel",
+      "changes": [
+        "Header buttons press in and spring back, with a tiny tap on phones."
+      ]
+    },
+    {
+      "version": "4.8",
+      "date": "2026-11-30",
+      "title": "Header polish",
+      "changes": [
+        "The header gains a soft shadow as you scroll."
+      ]
+    },
+    {
+      "version": "4.7",
+      "date": "2026-11-30",
+      "title": "Category chips",
+      "changes": [
+        "Category chips respond when you hover over them."
+      ]
+    },
+    {
+      "version": "4.6",
+      "date": "2026-11-30",
+      "title": "Life in the details",
+      "changes": [
+        "Gentle hover effects.",
+        "A reading bar that tucks away while you read."
+      ]
+    },
+    {
+      "version": "4.5",
+      "date": "2026-11-30",
+      "title": "Archive and profiles polish",
+      "changes": [
+        "Refined Archive, reader, member list, profiles and book pages.",
+        "Show or hide your password when logging in."
+      ]
+    },
+    {
+      "version": "4.4",
+      "date": "2026-11-30",
+      "title": "Chat and comments polish",
+      "changes": [
+        "Smoother Lounge, chat, comments and discussions."
+      ]
+    },
+    {
+      "version": "4.3",
+      "date": "2026-11-30",
+      "title": "Visual refresh",
+      "changes": [
+        "New typography, hero and tabs.",
+        "Friendlier empty pages.",
+        "A fresh look for Writer's Desk."
+      ]
+    },
+    {
+      "version": "4.2",
+      "date": "2026-11-30",
+      "title": "A friendlier Lounge",
+      "changes": [
+        "Hundreds of conversation starters in the Lounge.",
+        "Lounge pictures are small and disappear after three days.",
+        "Roomier layout in the browser."
+      ]
+    },
+    {
+      "version": "4.1",
+      "date": "2026-11-29",
+      "title": "Your own look",
+      "changes": [
+        "Pick your reading look, and a separate look for the Lounge. It follows you to every device."
+      ]
+    },
+    {
+      "version": "4.0",
+      "date": "2026-11-29",
+      "title": "Writer's Desk",
+      "changes": [
+        "Writer's Desk: a private place for your own notes."
+      ]
+    },
+    {
+      "version": "3.9",
+      "date": "2026-11-29",
+      "title": "The Lounge",
+      "changes": [
+        "The Lounge: a live group chat for members, with reactions and pictures."
+      ]
+    },
+    {
+      "version": "3.8",
+      "date": "2026-11-29",
+      "title": "Install the app",
+      "changes": [
+        "Install Mythologer as an app on your computer or phone.",
+        "A compact account menu in the header.",
+        "A Discuss button on articles that opens a linked discussion."
+      ]
+    },
+    {
+      "version": "3.7",
+      "date": "2026-11-29",
+      "title": "Pictures and video in chapters",
+      "changes": [
+        "Add illustrations inside chapters.",
+        "A richer editor, with YouTube videos you can embed."
+      ]
+    },
+    {
+      "version": "3.6",
+      "date": "2026-11-29",
+      "title": "Bookmarks, following and reviews",
+      "changes": [
+        "Bookmark articles and books.",
+        "Follow members.",
+        "Rate and review books."
+      ]
+    },
+    {
+      "version": "3.5",
+      "date": "2026-11-29",
+      "title": "Notifications and reporting",
+      "changes": [
+        "A bell with notifications for replies and updates.",
+        "Report anything that breaks the community guidelines."
+      ]
+    },
+    {
+      "version": "3.4",
+      "date": "2026-11-28",
+      "title": "Threaded replies",
+      "changes": [
+        "Reply directly to a comment, on posts, articles and chapters."
+      ]
+    },
+    {
+      "version": "3.3",
+      "date": "2026-11-28",
+      "title": "Reviewed before publishing",
+      "changes": [
+        "New books and edits are checked by a moderator first. Readers keep seeing the last approved version while an edit waits."
+      ]
+    },
+    {
+      "version": "3.2",
+      "date": "2026-11-28",
+      "title": "Covers and categories",
+      "changes": [
+        "Book covers.",
+        "Books are sorted into categories."
+      ]
+    },
+    {
+      "version": "3.1",
+      "date": "2026-11-28",
+      "title": "Books",
+      "changes": [
+        "Members can share their own free books, written chapter by chapter."
+      ]
+    },
+    {
+      "version": "3.0",
+      "date": "2026-11-28",
+      "title": "Community",
+      "changes": [
+        "The Community page: members start discussions and reply to each other.",
+        "Upvote posts you like."
+      ]
+    },
+    {
+      "version": "2.9",
+      "date": "2026-11-27",
+      "title": "Member profiles",
+      "changes": [
+        "Public member profiles with a picture and short bio."
+      ]
+    },
+    {
+      "version": "2.8",
+      "date": "2026-11-27",
+      "title": "Accounts",
+      "changes": [
+        "Create an account and log in."
+      ]
+    },
+    {
+      "version": "2.7",
+      "date": "2026-11-27",
+      "title": "Links to every page",
+      "changes": [
+        "Every page has its own link you can copy and share."
+      ]
+    },
+    {
+      "version": "2.6",
+      "date": "2026-11-27",
+      "title": "Comfortable reading",
+      "changes": [
+        "Article pages with a comfortable text width and clearer headings."
+      ]
+    },
+    {
+      "version": "2.5",
+      "date": "2026-11-27",
+      "title": "Light and dark looks",
+      "changes": [
+        "Choose a light or dark look for reading."
+      ]
+    },
+    {
+      "version": "2.4",
+      "date": "2026-11-27",
+      "title": "Reading progress",
+      "changes": [
+        "A reading bar that shows how far you are through an article."
+      ]
+    },
+    {
+      "version": "2.3",
+      "date": "2026-11-27",
+      "title": "Categories",
+      "changes": [
+        "Browse articles by category."
+      ]
+    },
+    {
+      "version": "2.2",
+      "date": "2026-11-27",
+      "title": "Search",
+      "changes": [
+        "Search across all articles from the top of every page."
+      ]
+    },
+    {
+      "version": "2.1",
+      "date": "2026-11-27",
+      "title": "The Archive",
+      "changes": [
+        "The Archive: every article in one place."
+      ]
+    },
+    {
+      "version": "2.0",
+      "date": "2026-11-27",
+      "title": "Mythologer, rebuilt",
+      "changes": [
+        "Rebuilt as one smooth app: pages open instantly without reloading."
+      ]
+    },
+    {
+      "version": "1.9",
+      "date": "2021",
+      "title": "About page",
+      "changes": [
+        "An About page that explains what Mythologer is for."
+      ]
+    },
+    {
+      "version": "1.8",
+      "date": "2021",
+      "title": "History versus speculation",
+      "changes": [
+        "Notes that keep documented history apart from speculation."
+      ]
+    },
+    {
+      "version": "1.7",
+      "date": "2021",
+      "title": "Pictures with stories",
+      "changes": [
+        "Images alongside the stories."
+      ]
+    },
+    {
+      "version": "1.6",
+      "date": "2021",
+      "title": "Made for phones",
+      "changes": [
+        "Pages now fit phones and small screens."
+      ]
+    },
+    {
+      "version": "1.5",
+      "date": "2021",
+      "title": "Fonts and colours",
+      "changes": [
+        "A consistent look, with matching fonts and colours on every page."
+      ]
+    },
+    {
+      "version": "1.4",
+      "date": "2021",
+      "title": "A proper home page",
+      "changes": [
+        "A home page that introduces Mythologer."
+      ]
+    },
+    {
+      "version": "1.3",
+      "date": "2021-12-31",
+      "title": "Tidier layout",
+      "changes": [
+        "Cleaner page layout and spacing."
+      ]
+    },
+    {
+      "version": "1.2",
+      "date": "2021-12-31",
+      "title": "Pop-up notes",
+      "changes": [
+        "Small pop-up boxes for short explanations."
+      ]
+    },
+    {
+      "version": "1.1",
+      "date": "2021-12-31",
+      "title": "A menu to get around",
+      "changes": [
+        "A navigation menu to move between pages."
+      ]
+    },
+    {
+      "version": "1.0",
+      "date": "2021-12-31",
+      "title": "First pages",
+      "changes": [
+        "Mythologer goes online with its first pages."
+      ]
+    }
+  ]
+}

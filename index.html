@@ -598,7 +598,7 @@ nav a{padding:6px 10px}
   main.wrap{padding-top:22px;padding-bottom:32px}
   .msg-shell,.lounge{height:auto;min-height:440px}
 }
-.app-version{letter-spacing:.08em;opacity:.85}
+.app-version{letter-spacing:.08em;opacity:.85}.cl-ver{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}.cl-ver:last-child{border-bottom:0}.cl-ver h2{margin:0 0 4px;font-size:1.25rem;overflow-wrap:anywhere}.cl-ver .cl-n{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:1px 10px;font-size:.85rem;margin-right:8px;font-family:inherit}.cl-ver time{color:var(--muted);font-size:.85rem}.cl-ver ul{margin:8px 0 0;padding-left:20px}.cl-ver li{margin:3px 0;overflow-wrap:anywhere}.cl-old summary{cursor:pointer;font-weight:600;padding:8px 0}.cl-new{outline:1px solid var(--gold);outline-offset:6px;border-radius:6px}.mod-banner.cl-banner button{margin-left:10px}
 .badge[hidden]{display:none}
 
 /* ===== The Lounge (shared group chat) ===== */
@@ -1303,7 +1303,7 @@ header nav a{position:relative;z-index:1}
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a href="https://mythologer-backend.onrender.com/lite" onclick="try{localStorage.removeItem('mth_full')}catch(e){}" title="Text-only version for slow connections and small phones">Lite version</a> · <span class="app-version" title="Mythologer version">v6.0</span><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a href="https://mythologer-backend.onrender.com/lite" onclick="try{localStorage.removeItem('mth_full')}catch(e){}" title="Text-only version for slow connections and small phones">Lite version</a> · <a class="app-version" id="appVer" href="#changelog" title="What's new in Mythologer">What's new</a><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
@@ -2858,12 +2858,36 @@ async function submitAppeal(e){e.preventDefault();const t=$('#apText').value.tri
   try{await api('/me/appeals',{method:'POST',body:{message:t}});toast('Appeal sent');accountStatusPage()}
   catch(x){err.textContent=x.message;b.disabled=false}return false}
 
+/* ---------- changelog (v6.5): "What's new" page, footer version, one-time notice ---------- */
+let CHANGELOG=[];
+const clDate=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?fmtD(d+'T12:00:00'):esc(d||'');
+const clVer=v=>{const m=String(v||'').split('.').map(n=>parseInt(n,10)||0);return m[0]*1e6+(m[1]||0)*1e3+(m[2]||0)};
+function clItem(e,isNew){return `<article class="cl-ver${isNew?' cl-new':''}" id="v${esc(e.version).replace(/\./g,'-')}"><h2><span class="cl-n">v${esc(e.version)}</span>${esc(e.title||'')}</h2><time>${clDate(e.date)}</time><ul>${(e.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul></article>`}
+function changelogPage(){
+  try{localStorage.setItem('mth_seen_ver',CHANGELOG[0]?CHANGELOG[0].version:'')}catch(e){}$('#whatsNew')&&$('#whatsNew').remove();
+  if(!CHANGELOG.length){app.innerHTML='<div class="read"><p class="eyebrow">What\'s new</p><h1>What\'s new</h1><p class="muted">The list of changes could not be loaded. Please check your connection and try again.</p></div>';return}
+  const recent=CHANGELOG.slice(0,8),older=CHANGELOG.slice(8),groups={};
+  older.forEach(e=>{const g=String(e.version).split('.')[0]+'.x';(groups[g]=groups[g]||[]).push(e)});
+  app.innerHTML=`<div class="read"><p class="eyebrow">Mythologer</p><h1>What's new</h1><p class="lead">Every change to Mythologer, newest first. You are on version <b>${esc(CHANGELOG[0].version)}</b>.</p>${recent.map((e,i)=>clItem(e,i===0)).join('')}${Object.keys(groups).map(g=>`<details class="cl-old"><summary>Version ${esc(g)} (${groups[g].length})</summary>${groups[g].map(e=>clItem(e)).join('')}</details>`).join('')}</div>`}
+async function loadChangelog(){
+  try{const d=await (await fetch('changelog.json',{cache:'no-cache'})).json();CHANGELOG=(d.changelog||[]).filter(e=>e&&e.version).sort((a,b)=>clVer(b.version)-clVer(a.version))}catch(e){CHANGELOG=[]}
+  const v=$('#appVer');if(v&&CHANGELOG[0])v.textContent='v'+CHANGELOG[0].version;
+  if(CHANGELOG[0])whatsNewNotice()}
+function whatsNewNotice(){ // once per update, and only for people who have been here before
+  const cur=CHANGELOG[0].version;let seen=null;try{seen=localStorage.getItem('mth_seen_ver')}catch(e){return}
+  if(seen===null){try{localStorage.setItem('mth_seen_ver',cur)}catch(e){}return}
+  if(seen===cur||/^#changelog/.test(location.hash)||$('#whatsNew'))return;
+  const b=document.createElement('div');b.id='whatsNew';b.className='mod-banner cl-banner';b.setAttribute('role','status');
+  b.innerHTML=`<b>What's new in v${esc(cur)}:</b> ${esc(CHANGELOG[0].title||'')} <a href="#changelog">See what's new</a><button class="btn ghost sm" type="button" aria-label="Dismiss">Got it</button>`;
+  b.querySelector('button').onclick=()=>{try{localStorage.setItem('mth_seen_ver',cur)}catch(e){}b.remove()};
+  app.parentNode.insertBefore(b,app)}
+
 /* ---------- router ---------- */
 function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOff){pageOff();pageOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
   if(user&&user.must_change_password){forcedPasswordPage();return}
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'?'community':k==='b'||k==='c'?'books':k==='u'?'':k==='lounge-invite'?'community':k)));
   if(k==='home'){app.innerHTML=home();recent();heroInit()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a)initArticleTabs(a)}
-  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='verify-email')verifyEmailPage(id);else if(k==='reset')resetPage(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='account-status')accountStatusPage();else if(k==='admin')admin(id);else if(k==='desk')writerDesk();else app.innerHTML=nf()}
+  else if(k==='books')books();else if(k==='b')bookPage(id);else if(k==='c')chapterPage(id);else if(k==='community')(id==='lounge'?loungePage():community());else if(k==='lounge-invite')loungeInvite(id);else if(k==='verify-email')verifyEmailPage(id);else if(k==='reset')resetPage(id);else if(k==='p')post(id);else if(k==='u')profile(id);else if(k==='inbox')inbox(id);else if(k==='chat')chat(id);else if(k==='members')membersPage();else if(k==='about')app.innerHTML=about();else if(k==='changelog')changelogPage();else if(k==='account-status')accountStatusPage();else if(k==='admin')admin(id);else if(k==='desk')writerDesk();else app.innerHTML=nf()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#q').oninput=()=>{location.hash==='#archive'||location.hash==='#books'?route():location.hash='#archive'};
 /* ---------- PWA: service worker + optional install button ---------- */
@@ -2879,6 +2903,7 @@ addEventListener('online',updateNetworkStatus);addEventListener('offline',update
   try{const d=await (await fetch('articles.json')).json();BASE=d.articles||[];ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
   if(token){try{user=await api('/auth/me')}catch(e){token=null}}
   if(user&&user.restricted&&!/^#(account-status|about)/.test(location.hash))location.hash='#account-status';
+  loadChangelog().then(()=>{if(/^#changelog/.test(location.hash))route()});
   nav();route();if(user)refreshUnread();setInterval(()=>{if(user)refreshUnread()},30000);
   loadDbArticles().then(n=>{if(n&&/^(#(home|archive|a\/.*))?$/.test(location.hash))route()});
 });
