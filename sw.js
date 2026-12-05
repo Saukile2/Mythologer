@@ -1,7 +1,7 @@
 /* Mythologer service worker: caches the static shell, never touches the backend. */
-const CACHE = 'mythologer-static-v7-0'; // v7.0 (moderation, appeals, past members)
+const CACHE = 'mythologer-static-v6-5'; // v6.5
 const BASE = '/Mythologer/';
-const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.json', BASE + 'favicon.png', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'articles.json'];
+const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.json', BASE + 'favicon.png', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'articles.json', BASE + 'changelog.json'];
 const BACKEND_HOST = 'mythologer-backend.onrender.com';
 
 self.addEventListener('install', event => {
@@ -35,7 +35,7 @@ self.addEventListener('fetch', event => {
   if (sameOrigin && !url.pathname.startsWith(BASE)) return;
 
   // Pages and data that change when you deploy: network first, cached copy when offline.
-  const fresh = req.mode === 'navigate' || url.pathname.endsWith('/articles.json') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/manifest.json');
+  const fresh = req.mode === 'navigate' || url.pathname.endsWith('/articles.json') || url.pathname.endsWith('/changelog.json') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/manifest.json');
   if (fresh) {
     event.respondWith(
       fetch(req).then(res => {
