@@ -1,5 +1,5 @@
 /* Mythologer service worker: caches the static shell, never touches the backend. */
-const CACHE = 'mythologer-static-v6-5'; // v6.5
+const CACHE = 'mythologer-static-v6-6'; // v6.6
 const BASE = '/Mythologer/';
 const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.json', BASE + 'favicon.png', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'articles.json', BASE + 'changelog.json'];
 const BACKEND_HOST = 'mythologer-backend.onrender.com';

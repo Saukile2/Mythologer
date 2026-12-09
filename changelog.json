@@ -1,6 +1,19 @@
 {
   "changelog": [
     {
+      "version": "6.6",
+      "date": "2026-12-09",
+      "title": "Make it yours",
+      "changes": [
+        "Edit or delete your own posts. Edited posts show a small \"edited\" label.",
+        "React to posts with 👍 ❤️ 🔥 😮 📜 instead of a single upvote, and see who is noticing your posts.",
+        "Add up to two pictures to a post.",
+        "A livelier Community feed with For you, Hot and Latest tabs, and a Load more button.",
+        "A quick \"What's on your mind?\" box at the top of the feed. Titles are now optional.",
+        "Notifications about posts now open the post."
+      ]
+    },
+    {
       "version": "6.5",
       "date": "2026-12-05",
       "title": "Moderation, appeals and your account status",
