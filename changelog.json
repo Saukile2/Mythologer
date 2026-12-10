@@ -1,6 +1,20 @@
 {
   "changelog": [
     {
+      "version": "7.1",
+      "date": "2026-12-10",
+      "title": "Steadier and safer",
+      "changes": [
+        "Long private conversations now open at the latest messages.",
+        "Signing in and signing up no longer slow the site down for everyone else, and the site recovers from errors instead of stopping.",
+        "Wrong password guesses from someone else can no longer lock you out of your own account.",
+        "The Lounge is by approval or invite only. New members are not added automatically; ask a member for an invite link.",
+        "Links opened on small phones now take you to the right page in the Lite version.",
+        "The best of the week always shows on the home page, and the weekly email option is easier to find.",
+        "A gentle reminder to add a recovery email, so you can get back into your account."
+      ]
+    },
+    {
       "version": "7.0",
       "date": "2026-12-10",
       "title": "The Mythologer identity",

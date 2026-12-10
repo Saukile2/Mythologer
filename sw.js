@@ -1,5 +1,5 @@
 /* Mythologer service worker: caches the static shell, never touches the backend. */
-const CACHE = 'mythologer-static-v7-0'; // v7.0
+const CACHE = 'mythologer-static-v7-1'; // v7.1
 const BASE = '/Mythologer/';
 const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.json', BASE + 'favicon.png', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'articles.json', BASE + 'changelog.json'];
 const BACKEND_HOST = 'mythologer-backend.onrender.com';
@@ -39,7 +39,11 @@ self.addEventListener('fetch', event => {
   if (fresh) {
     event.respondWith(
       fetch(req).then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req.mode === 'navigate' ? BASE : req, copy)); }
+        if (res.ok) {
+          // Only the app's own address is stored as the home shell; an article page (/a/<id>/) is stored as itself.
+          const key = req.mode === 'navigate' && (url.pathname === BASE || url.pathname === BASE + 'index.html') ? BASE : req;
+          const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy));
+        }
         return res;
       }).catch(() => caches.match(req).then(hit => hit || caches.match(BASE)))
     );

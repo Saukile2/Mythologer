@@ -15,7 +15,16 @@
   var w=screen.width,h=screen.height,mn=Math.min(w,h),mx=Math.max(w,h),ua=navigator.userAgent||'';
   var tiny=w>0&&h>0&&(mn<=320||mx<=600)||/KaiOS|Opera Mini|JioPhone|Series ?40/i.test(ua);
   window.__tiny=tiny;
-  if(tiny&&!full)location.replace('https://mythologer-backend.onrender.com/lite');
+  if(tiny&&!full){
+    /* v7.1 carry the page along: #p/12 opens /lite/post/12. Links that only work on the full site (password reset, e-mail confirmation, Lounge invite) stay here. */
+    var L='https://mythologer-backend.onrender.com/lite',hp=(location.hash||'').slice(1).split('/'),k=hp[0],id=hp[1]||'',to=L,num=/^\d{1,9}$/.test(id);
+    if(/^(reset|verify-email|lounge-invite)$/.test(k))return;
+    if(k==='p'&&num)to=L+'/post/'+id;else if(k==='b'&&num)to=L+'/b/'+id;else if(k==='c'&&num)to=L+'/c/'+id;else if(k==='u'&&num)to=L+'/members/'+id;else if(k==='chat'&&num)to=L+'/chat/'+id;
+    else if(k==='a'&&/^[A-Za-z0-9_-]{1,60}$/.test(id))to=L+'/a/'+id;
+    else if(k==='community')to=L+(id==='lounge'?'/lounge':'/community');
+    else{var pg={archive:'/articles',books:'/books',members:'/members',inbox:'/inbox',desk:'/desk',tag:'/community'};if(pg[k])to=L+pg[k]}
+    location.replace(to);
+  }
 }catch(e){}})();
 </script>
 <script>
@@ -1430,6 +1439,7 @@ header nav a{position:relative;z-index:1}
 <dialog id="tmpd" onclose="clearTempPassword()">
   <h2 style="margin-top:0">Temporary password</h2>
   <p>For <b id="tmpUser"></b>. Send it to them on WhatsApp. <b>It is shown only once</b>: after you close this panel it cannot be seen again.</p>
+  <p class="form-hint" id="tmpWa" hidden></p>
   <code class="temp-pw" id="tmpPw"></code>
   <p class="form-hint">They have been signed out everywhere and must choose a new password when they log in with this one.</p>
   <p><button type="button" class="btn" id="tmpCopy" onclick="copyTempPassword()">Copy</button> <button type="button" class="btn ghost" onclick="$('#tmpd').close()">Done</button></p>
@@ -2057,7 +2067,7 @@ function renderAdmin(){
   adminR={
     users:()=>listOf('users',users,users.filter(u=>(adminF.users==='all'||(adminF.users==='active'?isAct(u):!isAct(u)))&&admHit(adminQ.users,u.display_name,u.username)),
       empty('users','No members yet','Accounts appear here as people join.'),['Member',['Joined','created_at'],['Books','book_count'],['Posts','post_count'],'Status',ACT],
-      u=>{const nm=u.display_name||u.username;return `<tr><td><div class="adm-who">${avatarHtml(u.avatar_url,nm)}<div class="adm-who-t"><span class="adm-nm"><a href="#u/${u.id}">${esc(nm)}</a>${isAd(u)?pill('Admin','gold'):''}</span><small>@${esc(u.username)}</small></div></div></td><td class="nw" data-l="Joined">${ago(u.created_at)}</td><td class="num" data-l="Books">${u.book_count}</td><td class="num" data-l="Posts">${u.post_count}</td><td data-l="Status">${admStatusPill(u)}${u.warning_count?` <span class="adm-chip" title="Warnings">⚠ ${u.warning_count}</span>`:''}${u.open_appeals?` <span class="adm-chip" title="Open appeal">Appeal</span>`:''}</td><td class="adm-act">${isAd(u)?'<span class="adm-dim" title="Admin accounts are protected">—</span>':`<div class="adm-acts"><button class="btn ghost sm" onclick="moderateMember(${u.id})">Moderate member…</button><button class="btn ghost sm" data-name="${esc(u.username)}" onclick="resetMemberPassword(${u.id},this)">Reset password</button></div>`}</td></tr>`},'cards'),
+      u=>{const nm=u.display_name||u.username;return `<tr><td><div class="adm-who">${avatarHtml(u.avatar_url,nm)}<div class="adm-who-t"><span class="adm-nm"><a href="#u/${u.id}">${esc(nm)}</a>${isAd(u)?pill('Admin','gold'):''}</span><small>@${esc(u.username)}</small></div></div></td><td class="nw" data-l="Joined">${ago(u.created_at)}</td><td class="num" data-l="Books">${u.book_count}</td><td class="num" data-l="Posts">${u.post_count}</td><td data-l="Status">${admStatusPill(u)}${u.warning_count?` <span class="adm-chip" title="Warnings">⚠ ${u.warning_count}</span>`:''}${u.open_appeals?` <span class="adm-chip" title="Open appeal">Appeal</span>`:''}</td><td class="adm-act">${isAd(u)?'<span class="adm-dim" title="Admin accounts are protected">—</span>':`<div class="adm-acts"><button class="btn ghost sm" onclick="moderateMember(${u.id})">Moderate member…</button><button class="btn ghost sm" data-name="${esc(u.username)}" data-wa="${esc(u.whatsapp_number||'')}" onclick="resetMemberPassword(${u.id},this)">Reset password</button></div>`}</td></tr>`},'cards'),
     posts:()=>listOf('posts',posts,posts.filter(p=>admHit(adminQ.posts,p.title,p.author,p.category)),
       empty('post','No posts yet','Community posts appear here as members publish them.'),['Post','Author','Category',['Comments','comment_count'],['Upvotes','upvote_count'],['Posted','created_at'],ACT],
       p=>`<tr><td><a href="#p/${p.id}">${esc(p.title)}</a></td><td>${authorLink(p.user_id,p.author)}</td><td><span class="adm-chip">${esc(p.category)}</span></td><td class="num">${p.comment_count}</td><td class="num">${p.upvote_count}</td><td class="nw">${ago(p.created_at)}</td><td class="adm-act"><div class="adm-acts"><button class="btn danger" onclick="adminDel('posts',${p.id})">Delete</button></div></td></tr>`),
@@ -2223,16 +2233,17 @@ async function reviewPreview(id){const x=adminData?.submissions.find(s=>s.id===i
 async function reviewSubmission(id,action){let feedback='';if(action==='reject'){feedback=prompt('Explain what the author should change before resubmitting:','Please revise the submission and resubmit.')||'';if(!feedback)return}if(!confirm(action==='approve'?'Approve this submission?':'Reject this submission?'))return;try{await api(`/admin/submissions/${id}/review`,{method:'POST',body:{action,feedback}});toast(action==='approve'?'Approved':'Rejected with feedback');await admin()}catch(e){toast(e.message)}}
 async function removeCategory(kind,id){if(!confirm('Delete this category? Categories in use cannot be deleted.'))return;try{await api(`/admin/categories/${kind}/${id}`,{method:'DELETE'});toast('Category deleted');await admin()}catch(e){toast(e.message)}}
 async function setMemberStatus(id,status){if(!confirm(`${status==='active'?'Restore':'Suspend'} this member?`))return;try{await api(`/admin/users/${id}/status`,{method:'PUT',body:{status}});toast('Member status updated');await admin()}catch(e){toast(e.message)}}
-async function resetMemberPassword(id,btn){const name=btn.dataset.name;
-  if(!confirm(`Reset the password for @${name}?\n\nTheir current password stops working and they are signed out everywhere.`))return;
+async function resetMemberPassword(id,btn){const name=btn.dataset.name,wa=(btn.dataset.wa||'').trim();
+  const proof=wa?`The WhatsApp number on their profile is ${wa}.\nOnly continue if the request came from that number.`:`They have no WhatsApp number on their profile, so the request cannot be checked against it.\nOnly continue if you are sure it is really them.`;
+  if(!confirm(`Reset the password for @${name}?\n\n${proof}\n\nTheir current password stops working and they are signed out everywhere.`))return;
   btn.disabled=true;
   try{const r=await api(`/admin/users/${id}/reset-password`,{method:'POST',body:{}});
-    $('#tmpUser').textContent='@'+r.username;$('#tmpPw').textContent=r.temporary_password;$('#tmpCopy').textContent='Copy';$('#tmpd').showModal()}
+    $('#tmpUser').textContent='@'+r.username;{const w=$('#tmpWa');w.textContent=wa?`Send it to ${wa}, the number on their profile.`:'';w.hidden=!wa}$('#tmpPw').textContent=r.temporary_password;$('#tmpCopy').textContent='Copy';$('#tmpd').showModal()}
   catch(e){toast(e.message)}finally{btn.disabled=false}}
 async function copyTempPassword(){const el=$('#tmpPw');
   try{await navigator.clipboard.writeText(el.textContent);$('#tmpCopy').textContent='Copied ✓'}
   catch(e){const range=document.createRange();range.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);toast('Could not copy automatically. The password is selected: copy it by hand.')}}
-function clearTempPassword(){$('#tmpPw').textContent='';$('#tmpUser').textContent=''}
+function clearTempPassword(){$('#tmpPw').textContent='';$('#tmpUser').textContent='';$('#tmpWa').textContent=''}
 async function adminDel(kind,id){const msg=kind==='posts'?'Delete this post and all its comments permanently?':kind==='articles'?'Delete this article permanently?':'Delete this comment permanently?';if(!confirm(msg))return;try{await api(`/admin/${kind}/${id}`,{method:'DELETE'});toast('Deleted');if(kind==='articles')await loadDbArticles();await admin()}catch(e){toast(e.message)}}
 
 const SEC_DEFAULTS=['Mythology','Philosophy','Fiction','History','Essays','Other'];
@@ -2823,7 +2834,7 @@ function recoveryRender(){
   const mirror=d.drive_mirror?'<p class="form-hint">An encrypted copy of confirmed recovery emails is also kept in the site’s private Google Drive backup. Passwords are never stored in readable form anywhere.</p>':'<p class="form-hint">Passwords are never stored in readable form. Reset links work once and expire in 30 minutes.</p>';
   if(d.verified&&recState.mode!=='change'){box.innerHTML=`<div class="rec-line"><span class="rec-ok">✓ Confirmed</span> <b>${esc(d.email_masked)}</b></div>${d.pending_masked?`<p class="form-hint">A change to ${esc(d.pending_masked)} is waiting for confirmation.</p>`:''}<p><button type="button" class="btn ghost" onclick="recoveryMode('change')">Change email</button> <button type="button" class="btn danger" onclick="recoveryMode('remove')">Remove</button></p>${recState.dg&&recState.dg.verified?`<label class="adm-chk" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="digestOpt" ${recState.dg.enabled?'checked':''} onchange="setDigest(this)" style="width:auto;margin-top:4px"><span>Email me a short weekly summary of the best of Mythologer. <small class="muted">Once a week, never more. Turn it off here any time.</small></span></label>`:''}${mirror}`;return}
   if(recState.mode==='remove'){box.innerHTML=`<p>Remove the recovery email? You will not be able to reset your password by email.</p><label for="recPw">Your current password</label><input id="recPw" type="password" required autocomplete="current-password"><p class="err" id="recErr" role="alert"></p><p><button type="button" class="btn danger" onclick="recoveryRemove()">Remove recovery email</button> <button type="button" class="btn ghost" onclick="recoveryMode('')">Back</button></p>`;return}
-  box.innerHTML=(d.pending_masked?`<p class="form-hint">Waiting for you to confirm <b>${esc(d.pending_masked)}</b>. Open the link we emailed (it lasts 60 minutes) or send a new one below.</p>`:'<p>Add a private email so you can reset your password if you ever forget it. This is optional.</p>')+form+mirror}
+  box.innerHTML=(d.pending_masked?`<p class="form-hint">Waiting for you to confirm <b>${esc(d.pending_masked)}</b>. Open the link we emailed (it lasts 60 minutes) or send a new one below.</p>`:'<p>Add a private email so you can reset your password if you ever forget it. This is optional, but it is the quickest way back in.</p>')+form+'<p class="form-hint">Once your email is confirmed you can also switch on a weekly summary of the best of Mythologer here.</p>'+mirror}
 function recoveryMode(m){recState.mode=m;recoveryRender()}
 async function recoverySubmit(e){e.preventDefault();const em=$('#recEmail');if(!em)return false;const btn=$('#recBtn');if(btn)btn.disabled=true;$('#recErr').textContent='';
   try{const r=await api('/me/recovery',{method:'PUT',body:{email:em.value.trim(),password:$('#recPw').value}});toast(r.message);recState.d=await api('/me/recovery');recState.mode='';recoveryRender()}
@@ -2871,7 +2882,16 @@ function nav(){
   if(must){$$('dialog[open]').forEach(d=>d.close());$('#who').innerHTML='<button class="btn ghost" onclick="logout()">Log out</button>';return}
   if(user&&user.restricted){$('#who').innerHTML='<a class="btn ghost" href="#account-status">Account status</a> <button class="btn ghost" onclick="logout()">Log out</button>';return}
   $('#who').innerHTML=user?`<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="icon-btn notify-wrap" onclick="showNotifications()" title="Notifications" aria-label="Notifications">🔔<span id="notifybadge" class="notify-badge" hidden></span></button><div class="umenu"><button class="umenu-btn" id="umbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" onclick="toggleUserMenu(event)">${avatarHtml(user.avatar_url,nm)}<span class="uname">${esc(nm)}</span><span class="caret" aria-hidden="true">▾</span><span id="umdot" class="umdot" hidden></span></button><div class="umenu-pop" id="umpop" role="menu" hidden><div class="umenu-head"><strong>${esc(nm)}</strong><small>@${esc(user.username)}</small></div><a role="menuitem" href="#u/${user.id}">Profile</a><a role="menuitem" href="#inbox">Messages<span id="messagebadge" class="umbadge" hidden></span></a><a role="menuitem" href="#desk">Writer’s Desk</a>${user.is_admin?'<a role="menuitem" href="#admin">Admin</a>':''}<button role="menuitem" onclick="closeUserMenu();openLook()">Appearance</button><button role="menuitem" onclick="closeUserMenu();changePassword()">Change password</button><button role="menuitem" class="install-trigger" onclick="closeUserMenu();installApp()" ${deferredInstall?'':'hidden'}>Install app</button><hr><button role="menuitem" onclick="closeUserMenu();logout()">Log out</button></div></div>`:'<button class="icon-btn" id="lookBtn" onclick="openLook()" title="Appearance" aria-label="Appearance">🎨</button><button class="btn" onclick="openAuth()">Log in</button>';
-  if(user)refreshUnread()}
+  if(user){refreshUnread();recoveryNudge()}}
+let NUDGED=0;
+async function recoveryNudge(){ /* v7.1: a quiet reminder, at most once every two weeks, for members with no confirmed recovery email */
+  if(!user||NUDGED===user.id||user.is_admin||user.must_change_password||user.restricted)return;NUDGED=user.id;
+  try{if(Date.now()-(+localStorage.getItem('mth_rec_nudge')||0)<14*864e5)return}catch(e){}
+  try{const d=await api('/me/recovery');if(!d.available||d.verified||d.is_admin||$('#recNudge')||!user)return;
+    const b=document.createElement('div');b.id='recNudge';b.className='mod-banner';b.setAttribute('role','status');
+    b.innerHTML='<b>Add a recovery email.</b> If you ever forget your password, it is the quickest way back in. <button class="btn sm" type="button" data-a="add">Add one</button> <button class="btn ghost sm" type="button" data-a="later">Not now</button>';
+    b.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;try{localStorage.setItem('mth_rec_nudge',String(Date.now()))}catch(x){}b.remove();if(a==='add')recoveryOpen()};
+    app.parentNode.insertBefore(b,app)}catch(e){}}
 function placeUserMenu(){const p=$('#umpop'),b=$('#umbtn');if(!p||p.hidden||!b)return;const host=p.offsetParent||b.parentNode,hr=host.getBoundingClientRect(),br=b.getBoundingClientRect(),w=p.offsetWidth,vw=document.documentElement.clientWidth,m=8;
   let L=br.right-w;L=Math.max(m,Math.min(L,vw-w-m));p.style.left=(L-hr.left)+'px';p.style.right='auto';p.style.top=(br.bottom-hr.top+8)+'px'}
 function toggleUserMenu(e){if(e)e.stopPropagation();const p=$('#umpop'),b=$('#umbtn');if(!p)return;const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');if(open)placeUserMenu()}
@@ -2998,8 +3018,10 @@ function sharePost(id,ev){if(ev)ev.stopPropagation();const p=(posts||[]).find(x=
   d.showModal()}
 async function pinPost(id,on){try{await api(`/admin/posts/${id}/pin`,{method:'PUT',body:{pinned:on}});toast(on?'Pinned to the top':'Unpinned');post(id)}catch(e){toast(e.message)}}
 async function loadDigest(){const el=$('#digest');if(!el)return;el.removeAttribute('data-pending');
-  try{const d=await api('/digest');if(!$('#digest')||!d.posts.length)return;
-   el.hidden=false;el.innerHTML=`<p class="eyebrow">This week on Mythologer</p><h2>The best of the week</h2><p class="muted" style="margin:0">${d.counts.posts} new ${d.counts.posts===1?'post':'posts'} and ${d.counts.comments} ${d.counts.comments===1?'comment':'comments'} in the last 7 days.</p><ol>${d.posts.map(p=>`<li><a href="#p/${p.id}">${esc(p.title)}</a><br><small>${esc(p.author)} · ${p.reactions} ${p.reactions===1?'reaction':'reactions'} · ${p.comments} ${p.comments===1?'reply':'replies'}</small></li>`).join('')}</ol>${d.tags.length?`<div class="trend-strip"><span class="muted">Topics</span>${d.tags.map(t=>`<a href="#tag/${esc(t.tag)}">#${esc(t.tag)}<b>${t.count}</b></a>`).join('')}</div>`:''}<p style="margin:14px 0 0"><a class="btn ghost" href="#community">Join the conversation</a></p>`}catch(e){}}
+  try{const d=await api('/digest');if(!$('#digest'))return;
+   const hint=user?'<p class="form-hint" style="margin:10px 0 0">Want it by email? Add a recovery email, then switch on the weekly summary under Profile → Recovery email.</p>':'';
+   if(!d.posts.length){el.hidden=false;el.innerHTML='<p class="eyebrow">This week on Mythologer</p><h2>The best of the week</h2><p class="muted" style="margin:0">A quiet week so far. The most talked-about posts appear here as soon as people start posting.</p><p style="margin:14px 0 0"><a class="btn ghost" href="#community">Start a conversation</a></p>'+hint;return}
+   el.hidden=false;el.innerHTML=`<p class="eyebrow">This week on Mythologer</p><h2>The best of the week</h2><p class="muted" style="margin:0">${d.counts.posts} new ${d.counts.posts===1?'post':'posts'} and ${d.counts.comments} ${d.counts.comments===1?'comment':'comments'} in the last 7 days.</p><ol>${d.posts.map(p=>`<li><a href="#p/${p.id}">${esc(p.title)}</a><br><small>${esc(p.author)} · ${p.reactions} ${p.reactions===1?'reaction':'reactions'} · ${p.comments} ${p.comments===1?'reply':'replies'}</small></li>`).join('')}</ol>${d.tags.length?`<div class="trend-strip"><span class="muted">Topics</span>${d.tags.map(t=>`<a href="#tag/${esc(t.tag)}">#${esc(t.tag)}<b>${t.count}</b></a>`).join('')}</div>`:''}<p style="margin:14px 0 0"><a class="btn ghost" href="#community">Join the conversation</a></p>${hint}`}catch(e){}}
 async function setDigest(cb){cb.disabled=true;try{const r=await api('/me/digest',{method:'PUT',body:{enabled:cb.checked}});recState.dg=r;toast(r.enabled?'Weekly summary is on':'Weekly summary is off')}catch(e){cb.checked=!cb.checked;toast(e.message)}finally{cb.disabled=false}}
 
 /* ---------- router ---------- */
