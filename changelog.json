@@ -1,6 +1,17 @@
 {
   "changelog": [
     {
+      "version": "7.0",
+      "date": "2026-12-10",
+      "title": "The Mythologer identity",
+      "changes": [
+        "Share any post in one tap: copy the link, post it to the Lounge, or send it to someone in a private message.",
+        "Badges: Storyteller, Conversation starter, Helpful replier and Insightful are earned by taking part, and the team can award Fact-checker. They show beside names and on profiles.",
+        "Pinned posts: the team can pin up to three posts to the top of the community.",
+        "The best of the week now appears on the home page, with an optional weekly summary by email for members with a confirmed recovery email."
+      ]
+    },
+    {
       "version": "6.7",
       "date": "2026-12-10",
       "title": "Feels alive",
