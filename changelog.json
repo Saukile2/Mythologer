@@ -1,6 +1,18 @@
 {
   "changelog": [
     {
+      "version": "6.7",
+      "date": "2026-12-10",
+      "title": "Feels alive",
+      "changes": [
+        "Write #topic in a post and it becomes a link to that topic's page. A Trending strip shows what people are talking about.",
+        "Polls: ask the community a question with 2 to 4 options and choose when it closes.",
+        "Paste a link to an article or a book and it shows up as a card inside the post.",
+        "Tap an @name to open that member's profile.",
+        "A quiet dot on Community, and a banner in the feed, tell you how many new posts arrived since your last visit."
+      ]
+    },
+    {
       "version": "6.6",
       "date": "2026-12-09",
       "title": "Make it yours",
