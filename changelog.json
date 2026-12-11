@@ -1,6 +1,18 @@
 {
   "changelog": [
     {
+  "version": "7.5",
+  "date": "2026-12-11",
+  "title": "A new look: Patina",
+  "changes": [
+    "A new look across the whole site: deep verdigris, brass and bone, like an old bronze artefact.",
+    "New typefaces: Young Serif for headings and Instrument Sans for reading.",
+    "Cards and posts have cut corners and a fine brass inner line, and the home page has a new astrolabe-style hero.",
+    "The other themes (Slate, Parchment, Paper, Glass) are still in the theme menu if you prefer them."
+  ]
+},
+
+    {
   "version": "7.4",
   "date": "2026-12-11",
   "title": "Light and dark in Lite",
