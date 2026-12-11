@@ -1,6 +1,17 @@
 {
   "changelog": [
     {
+  "version": "7.4",
+  "date": "2026-12-11",
+  "title": "Light and dark in Lite",
+  "changes": [
+    "Mythologer Lite now has a theme switch at the bottom of every page: Auto, Light or Dark.",
+    "Auto follows your phone's setting, and your choice is remembered on that device.",
+    "Lite's community page has Following and Saved views, and quote-posts show what they are quoting."
+  ]
+},
+
+    {
   "version": "7.3",
   "date": "2026-12-11",
   "title": "A livelier community feed",
