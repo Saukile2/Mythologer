@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://raw.githubusercontent.com https://*.githubusercontent.com https:; connect-src 'self' https://mythologer-backend.onrender.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
 <title>Mythologer — Ancient stories, tested against the evidence</title>
 <meta name="description" content="Investigations into myths, folklore and ancient mysteries: what the sources say, where the speculation starts, and a community to debate it.">
-<meta name="theme-color" content="#0b0a0d">
+<meta name="theme-color" content="#06130f">
 <script>
 /* v5.4 small phones and feature phones open the Lite version by default. "Full site" in Lite sets mth_full so nobody is bounced back. */
 (function(){try{
@@ -33,7 +33,7 @@ try{if(window.top!==window.self)window.top.location=window.self.location}catch(e
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 /* ===== Themes (v4.2): every look defines the COMPLETE token set. The same blocks style the whole app (<html data-look>)
    and the Lounge on its own (.lounge[data-look]), so a dark Lounge on a light app (or the reverse) can never inherit the wrong text colour. ===== */
@@ -1365,6 +1365,33 @@ a.qt:hover{border-color:rgba(var(--gold-rgb),.55)}.qt.gone{color:var(--muted);fo
 .quote-dlg{width:min(560px,94vw);border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);padding:20px}
 .quote-dlg::backdrop{background:rgba(0,0,0,.55)}.quote-dlg textarea{width:100%;box-sizing:border-box;margin-bottom:8px}
 .trend-strip a.rising{border-color:rgba(var(--gold-rgb),.7)}
+
+/* ===== v7.5 "Patina": a new look. Bronze-age artefact: verdigris, brass, bone ===== */
+:root,html[data-look=ink],.lounge[data-look=ink]{--brass:#d8b45e;--brass-rgb:216,180,94;--bg:#06130f;--panel:#0d211c;--panel2:#0a1b17;--line:#1d3b34;--line-soft:rgba(98,214,185,.14);--text:#e7eee7;--muted:#8fa9a0;--gold:#62d6b9;--gold-rgb:98,214,185;--on-gold:#03211a;--strong:#fbfdf8;--input:#08181a;--raise:#12302a;--hover:#173b34;--sunk:#081a16;--soft:#0f2823;--selected:#143730;--bubble:#12302a;--tint:rgba(231,238,231,.05);--glow:#0f3a31;--hdr:rgba(6,19,15,.9);--teaser:#10302a;--skel1:#0f2823;--skel2:#173b34;--toast:#12302a;--mention:#e8c97a;--note:#cfdcd3}
+body{font-family:'Instrument Sans',Inter,system-ui,sans-serif;background:radial-gradient(1100px 460px at 12% -140px,var(--glow),transparent),radial-gradient(700px 400px at 100% 0,rgba(var(--brass-rgb),.07),transparent),var(--bg)}
+h1,h2,h3,h4,.logo{font-family:'Young Serif',Georgia,serif;font-weight:400;letter-spacing:0}
+h1{letter-spacing:-.01em}.logo{font-size:1.5rem;letter-spacing:.01em}
+.btn{background:var(--brass);color:#1d1606;border-radius:5px;font-weight:700;letter-spacing:.01em}
+.btn.ghost{background:transparent;color:var(--text)}.btn.ghost:hover{border-color:var(--brass);background:rgba(var(--brass-rgb),.08)}
+.card,.post2,.ritual{border-radius:5px 22px 5px 22px}
+.card{background:linear-gradient(180deg,rgba(var(--gold-rgb),.04),transparent 70px),var(--panel);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(var(--brass-rgb),.1)}
+.post2{box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(var(--brass-rgb),.1),0 10px 26px -18px rgba(0,0,0,.8)}
+.post2::before{background:var(--brass);opacity:.9}.post2:hover{border-color:rgba(var(--brass-rgb),.55)}
+.tab,.category-chip,.tag{border-radius:5px}.tab.on{background:var(--gold);color:var(--on-gold)}
+.tag{letter-spacing:.06em;color:var(--brass);border-color:rgba(var(--brass-rgb),.4)}
+.lead{font-family:'EB Garamond',Georgia,serif;font-size:1.25rem}
+header nav a{border-radius:5px}header nav a.on{color:var(--strong);background:rgba(var(--gold-rgb),.1)}
+header nav a.on::after{content:"";position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--brass)}
+.hero2{border-radius:6px 34px 6px 34px;padding:72px 52px;background:radial-gradient(520px 320px at 88% 50%,rgba(var(--brass-rgb),.1),transparent),linear-gradient(135deg,var(--panel),var(--panel2));box-shadow:inset 0 0 0 6px var(--panel2),inset 0 0 0 7px rgba(var(--brass-rgb),.22)}
+.hero2 .aurora{background:radial-gradient(40% 40% at 26% 42%,rgba(var(--gold-rgb),.2),transparent 70%),radial-gradient(34% 34% at 82% 30%,rgba(var(--brass-rgb),.16),transparent 70%),radial-gradient(40% 40% at 58% 86%,hsla(218,60%,45%,.18),transparent 70%)!important}
+.hero2 .embers i{background:rgba(var(--brass-rgb),.9);box-shadow:0 0 12px 2px rgba(var(--brass-rgb),.5)}
+.hero2 h1{font-size:clamp(2.6rem,6vw,4.3rem);line-height:1.06;letter-spacing:-.02em}.hero2 h1 em{color:var(--brass);font-style:italic}
+.hero2-copy{position:relative;z-index:1}
+.hero2::after{content:"";position:absolute;right:-150px;top:50%;width:540px;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;pointer-events:none;opacity:.55;
+ background:repeating-radial-gradient(circle,transparent 0 26px,rgba(var(--brass-rgb),.2) 26px 27px),repeating-conic-gradient(rgba(var(--brass-rgb),.55) 0 .35deg,transparent .35deg 7.5deg);
+ -webkit-mask:radial-gradient(circle,transparent 0 56%,#000 57% 100%);mask:radial-gradient(circle,transparent 0 56%,#000 57% 100%)}
+.ritual .streak b,.heat{color:var(--brass)}.post2.is-fresh::after,.fab,.live-pill{background:var(--brass);color:#1d1606}
+@media(max-width:700px){.hero2{padding:44px 24px}.hero2::after{width:340px;right:-170px;opacity:.35}}
 </style>
 </head>
 <body>
