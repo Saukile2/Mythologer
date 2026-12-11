@@ -1,6 +1,16 @@
 {
   "changelog": [
     {
+  "version": "7.6",
+  "date": "2026-12-11",
+  "title": "More hands to help",
+  "changes": [
+    "The site owner can now add and remove administrators.",
+    "Administrators can pin up to three messages in The Lounge.",
+    "A reliability fix for Mythologer Lite."
+  ]
+},
+    {
   "version": "7.5",
   "date": "2026-12-11",
   "title": "A new look: Patina",
