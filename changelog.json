@@ -1,6 +1,15 @@
 {
   "changelog": [
     {
+      "version": "7.2",
+      "date": "2026-12-11",
+      "title": "The summary, on request",
+      "changes": [
+        "Ask for the best of the week whenever you like: press \"Email me this\" on the home page, or \"Email me this week's summary now\" under Profile > Recovery email. It goes to your confirmed recovery email.",
+        "Asking does not change your weekly setting, and a quiet week sends nothing."
+      ]
+    },
+    {
       "version": "7.1",
       "date": "2026-12-10",
       "title": "Steadier and safer",
