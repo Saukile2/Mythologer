@@ -1,6 +1,16 @@
 {
   "changelog": [
     {
+  "version": "7.8",
+  "date": "2026-12-11",
+  "title": "A better Lite",
+  "changes": [
+    "Lite has a new look in the Patina colours, with clearer cards and buttons.",
+    "In Lite you can now vote in polls, use all five reactions, reply to comments and view post pictures.",
+    "Lite's Community has Latest and Hot, topic links, pinned labels and every page of older posts."
+  ]
+},
+    {
   "version": "7.7",
   "date": "2026-12-11",
   "title": "The owner's work stays put",
