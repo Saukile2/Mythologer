@@ -1,6 +1,15 @@
 {
   "changelog": [
     {
+  "version": "7.7",
+  "date": "2026-12-11",
+  "title": "The owner's work stays put",
+  "changes": [
+    "Administrators can no longer edit, delete or unpin the site owner's content.",
+    "Clearing The Lounge for everyone is now done by the owner only."
+  ]
+},
+    {
   "version": "7.6",
   "date": "2026-12-11",
   "title": "More hands to help",
