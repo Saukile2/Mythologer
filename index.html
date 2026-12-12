@@ -2199,7 +2199,7 @@ function renderAdmin(){
   const attnI=[nS?[`${nS} ${nS===1?'submission is':'submissions are'} waiting for review`,'submissions']:0,nP?[`${nP} ${nP===1?'report needs':'reports need'} a decision`,'reports']:0,nAp?[`${nAp} ${nAp===1?'appeal is':'appeals are'} waiting for a decision`,'appeals']:0].filter(Boolean);
   const attn=attnI.length?`<div class="adm-attn" role="status"><b>Needs attention</b>${attnI.map(([t,k])=>`<button type="button" onclick="setAdminTab('${k}')">${t}</button>`).join('')}</div>`:'';
   app.innerHTML=`<div class="adm">
-  <div class="adm-top"><div><h1>Admin command centre</h1><p class="muted">Publishing, community, members and platform health.</p></div><div class="adm-top-r">${admPillHtml()}<button class="btn ghost" onclick="admin()">Refresh</button></div></div>
+  <div class="adm-top"><div><h1>Admin command centre</h1><p class="muted">Publishing, community, members and platform health.</p></div><div class="adm-top-r">${admPillHtml()}${user.is_owner?'<button class="btn ghost" onclick="admBackup()">Download backup</button>':''}<button class="btn ghost" onclick="admin()">Refresh</button></div></div>
   <section class="adm-kpis" aria-label="Platform totals">${kp.map(([l,n,ic,tab,hk],i)=>{const hot=i===2&&N(n)>0,inner=`<span class="adm-kl">${admIc(ic,15)}${l}</span><div class="adm-kr"><b>${N(n).toLocaleString()}</b>${hk?bars(H[hk]):''}</div><em class="adm-d">${kcap(l,n,hk)}</em>`,c=`adm-kpi${hot?' hot':''}${tab?' go':''}`;return tab?`<button type="button" class="${c}" title="Open ${l.toLowerCase()}" onclick="setAdminTab('${tab}')">${inner}</button>`:`<div class="${c}">${inner}</div>`}).join('')}</section>
   ${attn}
   <div class="adm-shell">
@@ -2267,6 +2267,12 @@ function modBody(v,u){const a=v.mact;
 function admRole(id,on,btn){const name=esc(btn.dataset.name);
   admForm((on?'Make @':'Remove @')+name+(on?' an admin':' as admin'),`<p>${on?'They get the whole admin area: moderating and removing members, deleting content, resetting member passwords, editing articles and pinning.':'They lose all admin powers right away.'} They will be signed out and need to log in again.</p><label>Your password<input type="password" name="password" autocomplete="current-password" required></label>`,on?'Make admin':'Remove admin',
     async v=>{await api(`/admin/users/${id}/role`,{method:'PUT',body:{is_admin:on,password:v.password}});toast(on?'Administrator added':'Administrator removed');await admin()})}
+function admBackup(){
+  admForm('Download a backup',`<p>This saves the site’s data, including private messages and notes, as one locked file. Pictures are not included.</p><label>Your password<input type="password" name="password" autocomplete="current-password" required></label><label>Backup passphrase (12 characters or more)<input type="password" name="p1" autocomplete="new-password" minlength="12" required></label><label>Repeat the passphrase<input type="password" name="p2" autocomplete="new-password" required></label><p class="muted"><small>Write the passphrase down. Without it the file cannot be opened by anyone.</small></p>`,'Download',async v=>{
+    if(v.p1!==v.p2)throw new Error('The two passphrases do not match.');
+    const r=await fetch('https://mythologer-backend.onrender.com/api/admin/backup',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({password:v.password,passphrase:v.p1})});
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'The backup failed. Please try again.');
+    const url=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=url;a.download='mythologer-backup-'+new Date().toISOString().slice(0,10)+'.mythbk';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Backup downloaded')})}
 async function admAddNote(id){const i=$('#modNoteIn'),t=(i.value||'').trim();if(!t)return;i.disabled=true;
   try{await api(`/admin/users/${id}/notes`,{method:'POST',body:{body:t}});const ul=$('#modNotes');if(ul.querySelector('.muted'))ul.innerHTML='';ul.insertAdjacentHTML('afterbegin',`<li>${esc(t)}<br><small>${esc(user.username)} · just now</small></li>`);i.value=''}
   catch(e){const er=$('#admDe');if(er)er.textContent=e.message}finally{i.disabled=false;i.focus()}}
