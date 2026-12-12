@@ -1,6 +1,15 @@
 {
   "changelog": [
     {
+  "version": "7.10",
+  "date": "2026-12-12",
+  "title": "Polls in the Lite feed",
+  "changes": [
+    "In Lite, polls now show their options and results right in the feed."
+  ]
+},
+
+    {
   "version": "7.9",
   "date": "2026-12-11",
   "title": "Safekeeping",
