@@ -1,6 +1,17 @@
 {
   "changelog": [
     {
+  "version": "7.11",
+  "date": "2026-12-12",
+  "title": "Evidence at a glance",
+  "changes": [
+    "Claim labels: articles can mark a paragraph as Documented, Disputed or Speculation, so you can see what is backed by sources and what is not.",
+    "New visitors get a short 'How Mythologer works' guide on the home page.",
+    "Lite shows the claim labels too."
+  ]
+},
+
+    {
   "version": "7.10",
   "date": "2026-12-12",
   "title": "Polls in the Lite feed",
