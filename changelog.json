@@ -1,5 +1,17 @@
 {
   "changelog": [
+    {
+  "version": "7.13",
+  "date": "2026-12-12",
+  "title": "Main Admin and writing limits",
+  "changes": [
+    "Your owner account now shows as Main Admin everywhere, with a crown Owner badge; other admins show an Admin badge. The name is reserved for the owner.",
+    "Writing limits: the owner can set the character limit for each kind of writing separately (posts, comments, messages, Lounge, reviews, bios), or make it unlimited, and give single members their own limits.",
+    "Fixed a font style swallowing a claim label in the editor, and the label menu mis-placing the label in the first paragraph.",
+    "Help Center updated."
+  ]
+},
+
    {
   "version": "7.12",
   "date": "2026-12-12",
