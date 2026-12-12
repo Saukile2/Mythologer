@@ -1,15 +1,17 @@
 {
   "changelog": [
-    {
+   {
   "version": "7.12",
   "date": "2026-12-12",
   "title": "Help Center",
   "changes": [
     "New Help page: every feature explained in plain words, with search and quick topic buttons. Admins and the owner also see their own sections.",
     "Help links added to the top menu, footer, account menu and the new-visitor guide.",
-    "Lite has its own short Help page too."
+    "Lite has its own short Help page too.",
+    "Fixed the editor Label menu putting the label after the first letter of the first paragraph."
   ]
 },
+
     {
   "version": "7.11",
   "date": "2026-12-12",
