@@ -1623,7 +1623,7 @@ function richToolsHtml(id){
   `<button type="button" onclick="richPreview('${id}')" id="${id}PrevBtn">👁 Preview</button>`}
 /* v7.11 put or change the label at the start of the paragraph the cursor is in */
 function claimPick(id,sel){const v=sel.value;sel.value='';if(!v)return;const el=$('#'+id);if(!el)return;const t=el.value,pos=el.selectionStart;
-  const a=Math.max(0,t.lastIndexOf('\n\n',pos-1)+2),e0=t.indexOf('\n\n',pos),b=e0<0?t.length:e0,para=t.slice(a,b),rest=para.replace(CLAIM_RE,'');
+  const i0=pos>0?t.lastIndexOf('\n\n',pos-1):-1,a=i0<0?0:i0+2,e0=t.indexOf('\n\n',pos),b=e0<0?t.length:e0,para=t.slice(a,b),rest=para.replace(CLAIM_RE,'');
   if(/^(?:#{2}\s|>|[-*]\s|\d+\.\s|\[\[)/.test(rest)){toast('Labels go on ordinary paragraphs, not headings, lists or quotes');return}
   el.setRangeText((v==='none'?'':'['+v+'] ')+rest,a,b,'end');el.focus();el.dispatchEvent(new Event('input'))}
 function richSeg(seg,key,val){ /* style one line: wrap plain parts, update styled runs in place, so styles merge and never nest */
