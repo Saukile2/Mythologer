@@ -1,6 +1,15 @@
 {
   "changelog": [
     {
+  "version": "7.9",
+  "date": "2026-12-11",
+  "title": "Safekeeping",
+  "changes": [
+    "The site owner can download a locked backup of the site's data."
+  ]
+},
+
+    {
   "version": "7.8",
   "date": "2026-12-11",
   "title": "A better Lite",
