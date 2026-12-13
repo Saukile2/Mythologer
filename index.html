@@ -1699,20 +1699,24 @@ async function api(p,o={}){
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 function ago(s){const d=new Date(s.includes('T')?s:s.replace(' ','T')+'Z'),m=Math.floor((Date.now()-d)/6e4);
   return m<1?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':m<43200?Math.floor(m/1440)+'d ago':d.toLocaleDateString()}
-const words=a=>stripRich(a.body.map(b=>stripClaim(b[1])).join(' '));
+/* v7.15 one odd article must never blank a page: tidy every article as it arrives */
+const cleanArt=a=>{if(!a||typeof a!=='object')return null;a.body=(Array.isArray(a.body)?a.body:[]).filter(b=>Array.isArray(b));if(typeof a.hue!=='number')a.hue=Number(a.hue)||38;a.glyph=a.glyph||'📜';a.tag=a.tag||'';a.title=String(a.title||'Untitled');return a.id!==undefined&&a.id!==null?a:null};
+const cleanArts=l=>(Array.isArray(l)?l:[]).map(cleanArt).filter(Boolean);
+const words=a=>stripRich((a.body||[]).map(b=>stripClaim(typeof b[1]==='string'?b[1]:'')).join(' '));
+const excerptOf=a=>{const b=(a.body||[]).find(x=>(x[0]==='p'||x[0]==='quote')&&typeof x[1]==='string');return b?stripRich(stripClaim(b[1])).replace(/\s+/g,' ').trim().slice(0,120):''};
 const mins=a=>Math.max(1,Math.round(words(a).split(/\s+/).length/200));
 const nf=()=>'<h1>Not found</h1><p><a href="#home">Back to the home page</a></p>';
 
 /* ---------- articles written in the admin panel ---------- */
 async function loadDbArticles(){
   try{const l=await api('/articles'),ov={};l.forEach(a=>{if(a.replaces)ov[a.replaces]=a});
-    ARTICLES=BASE.map(b=>ov[b.id]||b).concat(l.filter(a=>!a.replaces));return l.length}catch(e){return 0}}
+    ARTICLES=BASE.map(b=>ov[b.id]||b).concat(cleanArts(l.filter(a=>!a.replaces)));return l.length}catch(e){return 0}}
 const isAdmin=()=>!!(user&&user.is_admin);
 const secOf=a=>a.section||'Mythology';
 const secList=()=>['All',...new Set(ARTICLES.map(secOf))];
 
 /* ---------- views ---------- */
-const card=a=>`<a class="card art" href="#a/${a.id}"><div class="cover" style="background:linear-gradient(135deg,hsl(${a.hue} 45% 20%),hsl(${(a.hue+50)%360} 50% 7%))">${a.glyph}</div><span class="tag">${esc(a.tag)}</span><h3>${esc(a.title)}</h3><p class="muted" style="margin:.3em 0">${esc(a.body[0][1].slice(0,120))}…</p><small>${mins(a)} min read</small></a>`;
+const card=a=>`<a class="card art" href="#a/${a.id}"><div class="cover" style="background:linear-gradient(135deg,hsl(${a.hue} 45% 20%),hsl(${(a.hue+50)%360} 50% 7%))">${a.glyph}</div><span class="tag">${esc(a.tag)}</span><h3>${esc(a.title)}</h3><p class="muted" style="margin:.3em 0">${esc(excerptOf(a))}…</p><small>${mins(a)} min read</small></a>`;
 const catFor=(list,slug)=>list.find(c=>c.slug===slug)||null;
 const authorLink=(id,name)=>id&&name!=='Former member'?`<a class="userlink" href="#u/${id}">${esc(name||'Member')}</a>`:esc(name||'Member');
 const avatarHtml=(url,name,size='')=>`<span class="avatar ${size}">${url?`<img src="${esc(url)}" alt="" loading="lazy">`:esc((name||'?').slice(0,1).toUpperCase())}</span>`;
@@ -3315,7 +3319,8 @@ async function sendDigestNow(btn){if(btn)btn.disabled=true;try{await api('/me/di
 async function setDigest(cb){cb.disabled=true;try{const r=await api('/me/digest',{method:'PUT',body:{enabled:cb.checked}});recState.dg=r;toast(r.enabled?'Weekly summary is on':'Weekly summary is off')}catch(e){cb.checked=!cb.checked;toast(e.message)}finally{cb.disabled=false}}
 
 /* ---------- router ---------- */
-function route(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOff){pageOff();pageOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
+function route(){try{routeCore()}catch(e){console.error('Page error:',e);try{app.innerHTML='<div class="read"><h1>This page could not be drawn</h1><p class="muted">Something unexpected went wrong while showing this page. Try the <a href="#home">home page</a>, reload, or use the <a href="'+BACKEND+'/lite">Lite version</a>.</p><p><small>'+esc(String(e&&e.message||e))+'</small></p></div>'}catch(x){}}}
+function routeCore(){speechSynthesis.cancel();if(rdOff){rdOff();rdOff=null}if(pageOff){pageOff();pageOff=null}const [k,id]=(location.hash.slice(1)||'home').split('/');
   if(user&&user.must_change_password){forcedPasswordPage();return}
   $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(k==='a'?'archive':k==='p'||k==='tag'?'community':k==='b'||k==='c'?'books':k==='u'?'':k==='lounge-invite'?'community':k)));
   if(k==='home'){app.innerHTML=home();recent();heroInit()}else if(k==='archive')app.innerHTML=archive();else if(k==='a'){app.innerHTML=article(id);syncBookmarkButtons();const a=ARTICLES.find(x=>x.id===id);if(a)initArticleTabs(a)}
@@ -3332,7 +3337,7 @@ async function installApp(){if(!deferredInstall)return;deferredInstall.prompt();
 addEventListener('DOMContentLoaded',async()=>{
 function updateNetworkStatus(){const b=$('#network-status');if(!b)return;b.textContent=navigator.onLine?'Connection restored — Mythologer is online.':'Offline — reading cached content may still work; actions requiring the server are paused.';b.className=navigator.onLine?'online':'offline';b.style.display='block';if(navigator.onLine)setTimeout(()=>{if(b.className==='online')b.style.display='none'},3500)}
 addEventListener('online',updateNetworkStatus);addEventListener('offline',updateNetworkStatus);if(!navigator.onLine)updateNetworkStatus();
-  try{const d=await (await fetch('articles.json')).json();BASE=d.articles||[];ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
+  try{const d=await (await fetch('articles.json')).json();BASE=cleanArts(d.articles);ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
   /* v7.15 never hold the page hostage to a slow server: draw straight away if the server needs more than 2.5 seconds, and finish logging in when it answers. A server outage no longer logs anyone out. */
   const afterMe=()=>{if(user&&user.restricted&&!/^#(account-status|about)/.test(location.hash))location.hash='#account-status'};
   if(token){
