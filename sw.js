@@ -1,8 +1,8 @@
 /* Mythologer service worker: caches the static shell, never touches the backend. */
-const CACHE = 'mythologer-static-v7-14'; // v7.14
+const CACHE = 'mythologer-static-v7-15'; // v7.15
 const BASE = '/Mythologer/';
 const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.json', BASE + 'favicon.png', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'articles.json', BASE + 'changelog.json'];
-const BACKEND_HOST = 'mythologer-backend.onrender.com';
+const BACKEND_HOST = 'mythologer-backend.onrender.com'; // change this too if the backend moves (see the note in index.html)
 
 self.addEventListener('install', event => {
   // Cache each file on its own so one missing file cannot block installation.

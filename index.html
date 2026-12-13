@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- MOVING THE BACKEND: change the address in the next line, in the connect-src of the Content-Security-Policy below, in the noscript link near the top of the page, and BACKEND_HOST in sw.js. Everything else reads it from here. -->
+<meta name="mth-backend" content="https://mythologer-backend.onrender.com">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://raw.githubusercontent.com https://*.githubusercontent.com https:; connect-src 'self' https://mythologer-backend.onrender.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
 <title>Mythologer — Ancient stories, tested against the evidence</title>
 <meta name="description" content="Investigations into myths, folklore and ancient mysteries: what the sources say, where the speculation starts, and a community to debate it.">
@@ -17,7 +19,7 @@
   window.__tiny=tiny;
   if(tiny&&!full){
     /* v7.1 carry the page along: #p/12 opens /lite/post/12. Links that only work on the full site (password reset, e-mail confirmation, Lounge invite) stay here. */
-    var L='https://mythologer-backend.onrender.com/lite',hp=(location.hash||'').slice(1).split('/'),k=hp[0],id=hp[1]||'',to=L,num=/^\d{1,9}$/.test(id);
+    var L=document.querySelector('meta[name=mth-backend]').content+'/lite',hp=(location.hash||'').slice(1).split('/'),k=hp[0],id=hp[1]||'',to=L,num=/^\d{1,9}$/.test(id);
     if(/^(reset|verify-email|lounge-invite)$/.test(k))return;
     if(k==='p'&&num)to=L+'/post/'+id;else if(k==='b'&&num)to=L+'/b/'+id;else if(k==='c'&&num)to=L+'/c/'+id;else if(k==='u'&&num)to=L+'/members/'+id;else if(k==='chat'&&num)to=L+'/chat/'+id;
     else if(k==='a'&&/^[A-Za-z0-9_-]{1,60}$/.test(id))to=L+'/a/'+id;
@@ -1380,10 +1382,16 @@ p.claim{border-left:3px solid;padding-left:.8em}p.claim-documented{border-color:
 .help{max-width:860px;margin:0 auto}.help-hero{padding:18px 0 8px}.help-hero h1{margin:.2em 0}.help-hero input[type=search]{width:100%;font-size:1.05rem;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card,transparent);color:inherit;margin-top:10px}.help-hero input:focus{outline:2px solid var(--gold);outline-offset:1px}.help-count{min-height:1.4em;margin:6px 2px 0}
 .help-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.help-chips a{border:1px solid var(--line);border-radius:999px;padding:7px 13px;text-decoration:none;color:inherit;font-size:.9rem}.help-chips a:hover{border-color:var(--gold)}
 .help-group{margin:0 0 26px;scroll-margin-top:150px}.help-group[hidden],.help-q[hidden]{display:none}.help-group h2{margin:0 0 2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.help-q{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:transparent}.help-q summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}.help-q summary::-webkit-details-marker{display:none}.help-q summary::after{content:'+';color:var(--gold);font-weight:700;flex:none}.help-q[open] summary::after{content:'\2212'}.help-q[open]{border-color:var(--gold)}.help-a{padding:0 16px 14px}.help-a p{margin:0;line-height:1.65;overflow-wrap:anywhere}
-.help-try{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0 22px}.help-try a,.help-try button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}.help-try a:hover,.help-try button:hover{border-color:var(--gold)}.help-try small{opacity:.75}.help-a ul{margin:0 0 8px;padding-left:18px;line-height:1.6}.about{max-width:900px;margin:0 auto}.about h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.1;margin:.2em 0 .4em}.about h2{margin:1.7em 0 .4em}.about>p{max-width:760px;line-height:1.75}.about-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}.about-grid>*{border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:inherit;text-decoration:none}.about-grid>a:hover{border-color:var(--gold)}.about-grid p{margin:.6em 0 0;font-size:.93rem;line-height:1.6;opacity:.85}
+.help-q{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:transparent}.help-q summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}.help-q summary::-webkit-details-marker{display:none}.help-q summary::after{content:'+';color:var(--gold);font-weight:700;flex:none}.help-q[open] summary::after{content:'\2212'}.help-q[open]{border-color:var(--gold)}.help-a{padding:0 16px 14px}.help-a>div{margin:0;line-height:1.65;overflow-wrap:anywhere}
 .help-foot{margin:10px 0 30px}.help-none{margin:10px 0}
 @media(max-width:600px){.help-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.help-chips a{white-space:nowrap}}
+/* v7.14 About page and Help extras */
+.about{max-width:900px;margin:0 auto}.about-hero{padding:34px 0 18px}.about-hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;margin:.15em 0 .35em}.about-hero .lead{font-size:1.15rem;max-width:46em}.about-sec{margin:34px 0}.about-sec h2{margin:0 0 10px}.about-sec p{line-height:1.7;max-width:46em}
+.about-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}.about-cards.three{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.about-card{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;background:transparent}.about-card b{display:block;margin-bottom:4px}.about-card p{margin:6px 0 0;font-size:.93rem;color:var(--muted);line-height:1.55}.about-card.go:hover{border-color:var(--gold);transform:translateY(-1px)}.about-end{border-top:1px solid var(--line);padding-top:24px}
+.help-h{margin:18px 0 8px;font-size:1.1rem}.help-tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:6px}.help-task{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}.help-task:hover{border-color:var(--gold)}.help-task span{font-size:1.3rem}.help-task b{font-weight:600;font-size:.92rem}
+.help-a ol,.help-a ul{margin:.5em 0 0;padding-left:1.3em;line-height:1.65}.help-a li{margin:.25em 0}.help-q summary .tag{margin-left:6px}
+/* v7.15 server-down banner */
+#srvBanner{position:sticky;top:0;z-index:120;text-align:center;font-size:.88rem;line-height:1.5;padding:9px 14px;background:#71323b;color:#fff}#srvBanner .link{color:#fff;text-decoration:underline;margin-left:6px}
 /* v7.13 role badges and writing limits */
 .bdg.bdg-role{width:auto;height:auto;min-height:20px;margin-left:8px;gap:4px;line-height:1.2;flex:none;cursor:default;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);vertical-align:middle;white-space:nowrap}.bdg-owner{color:var(--gold);border-color:var(--gold)!important;background:rgba(var(--gold-rgb),.12)}.bdg-admin{color:var(--muted)}
 .lim-dlg{max-width:680px;width:calc(100% - 24px)}.lim h4{margin:18px 0 6px}.lim-rows{display:grid;gap:8px}.lim-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.lim-l{flex:1 1 170px;min-width:0}.lim-l b{display:block}.lim-l small{color:var(--muted)}.lim-dlg .lim-row input[type=number]{width:110px;margin:0}.lim-dlg .lim-add input[type=text],.lim-dlg .lim-add input:not([type]),.lim-dlg .lim-add input[type=number]{width:120px;flex:none;margin:0}.lim-dlg .lim-add select{width:auto;margin:0}.lim-dlg .lim-un{display:inline-flex;margin:0}.lim-dlg .lim-un input{width:auto;margin:0}.lim-dlg .lim-row .btn{flex:none}.lim h4{font-family:inherit;font-size:1rem}.lim-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.lim-add input,.lim-add select{width:auto;flex:1 1 120px}.lim-un{display:inline-flex;align-items:center;gap:6px;margin:0}.lim-un input{width:auto;flex:none}
@@ -1427,7 +1435,7 @@ header nav a.on::after{content:"";position:absolute;left:50%;bottom:3px;width:5p
   <span id="who"></span>
 </div></header>
 <main id="app" class="wrap"></main>
-<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a href="https://mythologer-backend.onrender.com/lite" onclick="try{localStorage.removeItem('mth_full')}catch(e){}" title="Text-only version for slow connections and small phones">Lite version</a> · <a href="#help">Help</a> · <a class="app-version" id="appVer" href="#changelog" title="What's new in Mythologer">What's new</a><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
+<footer><div class="wrap">Mythologer · We separate documented history from speculation · © 2026 · <a id="liteLink" href="https://mythologer-backend.onrender.com/lite" onclick="try{localStorage.removeItem('mth_full')}catch(e){}" title="Text-only version for slow connections and small phones">Lite version</a> · <a href="#help">Help</a> · <a class="app-version" id="appVer" href="#changelog" title="What's new in Mythologer">What's new</a><span class="install-trigger" hidden> · <button class="link" onclick="installApp()">Install app</button></span></div></footer>
 
 <dialog id="authd"><form onsubmit="return doAuth(event)">
   <h2 id="at" style="margin-top:0"></h2>
@@ -1661,9 +1669,23 @@ let ARTICLES=[],BASE=[],archiveSec='All',ABOUT=[],user=null,token=null,sort='hot
 let BOOK_CATEGORIES=[],COMMUNITY_CATEGORIES=[],communityFilter='all',replyParent=null,pendingCommentImage=null,pendingContentReply=null,pendingContentImage=null;
 try{token=localStorage.getItem('t')}catch(e){}
 
+const BACKEND=document.querySelector('meta[name=mth-backend]').content.replace(/\/$/,'');
+{const l=document.getElementById('liteLink');if(l)l.href=BACKEND+'/lite'}
+/* v7.15 when the server does not answer, say so clearly, keep retrying quietly, and recover by itself */
+let srvPoll=null;
+function serverDown(){
+  if(!$('#srvBanner')){const b=document.createElement('div');b.id='srvBanner';b.setAttribute('role','status');b.innerHTML='<b>The Mythologer server is not answering right now.</b> It may be restarting or waking up. Reading articles still works. Logging in, posting and messages will come back by themselves. <button class="link" onclick="srvRetry()">Try again</button>';document.body.prepend(b)}
+  if(!srvPoll)srvPoll=setInterval(srvRetry,15000)}
+async function srvRetry(){
+  const b=$('#srvBanner');if(!b)return;
+  try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000),r=await fetch(BACKEND+'/api/health',{signal:ac.signal,cache:'no-store'});clearTimeout(t);
+    if(r.ok){b.remove();clearInterval(srvPoll);srvPoll=null;toast('The server is back. You can log in now.');route()}}catch(e){}}
 async function api(p,o={}){
-  // Call the live Render backend API and include auth header when logged in
-  const r=await fetch('https://mythologer-backend.onrender.com/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined});
+  // Call the live backend API and include auth header when logged in
+  let r;
+  try{r=await fetch(BACKEND+'/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined})}
+  catch(e){serverDown();throw new Error('The server is not answering right now. Please try again in a minute.')}
+  if(r.status===502||r.status===503||r.status===504){serverDown();throw new Error('The server is not answering right now. Please try again in a minute.')}
   const d=await r.json().catch(()=>({}));
   // Surface the actual error message from the backend instead of a generic fallback
   if(!r.ok){if(r.status===403&&token&&d.error==='Invalid token')logout(true);
@@ -1850,12 +1872,14 @@ function article(id){const i=ARTICLES.findIndex(a=>a.id===id);if(i<0)return nf()
   return `<article class="read"><div class="rtool art-tool" id="artTool"><a class="back" href="#archive">← Archive</a><span class="rpos">${mins(a)} min read</span><span class="rctl"><button onclick="changeArchiveFont(-1)" aria-label="Decrease font" title="Smaller text">A−</button><button onclick="changeArchiveFont(1)" aria-label="Increase font" title="Larger text">A+</button><button class="sw${p.theme==='ar-sepia'?' on':''}" data-t="ar-sepia" style="background:#efe0c1" onclick="setArchivePref('theme','ar-sepia')" aria-label="Sepia theme" title="Sepia"></button><button class="sw${p.theme==='ar-day'?' on':''}" data-t="ar-day" style="background:#fbfaf6" onclick="setArchivePref('theme','ar-day')" aria-label="Day theme" title="Day"></button><button class="sw${p.theme==='ar-night'?' on':''}" data-t="ar-night" style="background:#19171c" onclick="setArchivePref('theme','ar-night')" aria-label="Night theme" title="Night"></button></span></div><div class="archive-reading ${p.theme}" id="archiveReader" style="--ar-size:${p.size}px"><div class="archive-prose"><p><span class="tag">${esc(a.tag)}</span></p><h1>${esc(a.title)}</h1><p class="muted">${mins(a)} min read · Source: ${esc(a.source)}</p>${claimLegend(a.body)}${a.body.map(renderBodyBlock).join('')}</div></div><p><button class="btn ghost" onclick="speak('${a.id}')">🔊 Listen</button> <button class="btn ghost" onclick="discuss('${a.id}')">💬 Discuss</button> <button class="btn ghost bookmark-btn" data-bookmark-type="article" data-bookmark-id="${esc(a.id)}" aria-pressed="false" onclick="bookmark('article','${a.id}',this)"><span class="bookmark-star">☆</span> Save</button>${isAdmin()?` <button class="btn ghost" onclick="articleForm('${a.id}')">✏️ Edit</button>${a.dbid?` <button class="btn danger" onclick="delArticle('${a.id}')">${a.replaces?'Revert to original':'Delete'}</button>`:''}`:''}</p><a class="next-card" href="#a/${n.id}"><small>Next investigation</small><span>${esc(n.title)}</span><i aria-hidden="true">→</i></a><section id="articleDiscussion" class="comment-section"><div class="dtabs" role="tablist" aria-label="Conversation about this article"><button class="dtab on" role="tab" aria-selected="true" id="tabDisc" onclick="articleTab('discussion')">Discussion <span class="dcount" id="dcountDisc"></span></button><button class="dtab" role="tab" aria-selected="false" id="tabCom" onclick="articleTab('comments')">Comments <span class="dcount" id="dcountCom"></span></button></div><div id="articleDiscussionPane" role="tabpanel">Loading discussion…</div><div id="articleComments" role="tabpanel" hidden>Loading comments…</div></section></article>`}
 function speak(id){const s=speechSynthesis;if(s.speaking)return s.cancel();const a=ARTICLES.find(x=>x.id===id);s.speak(new SpeechSynthesisUtterance(a.title+'. '+words(a)))}
 async function discuss(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;await newPost({id:a.id,title:a.title})}
-function about(){return `<div class="about"><p class="eyebrow">About Mythologer</p><h1>Where legends meet evidence.</h1><p class="lead">People have told stories about gods, monsters, lost cities and impossible machines for thousands of years. Mythologer is where we ask the harder question underneath them: what do we actually know, and what are we only imagining?</p><p class="about-cta"><a class="btn" href="#archive">Start reading</a><a class="btn ghost" href="#community">Join the conversation</a></p>
-<h2>Why it exists</h2><p>Online, a documented fact, a scholar’s argument and a late-night theory all look the same. Mythologer exists to pull them apart, so that you can enjoy the wonder of a story and still know how far the evidence goes. We love the myths. We also check them.</p>
-<h2>The method: every claim wears a label</h2><p>In our investigations, paragraphs can carry one of three tags, so you never have to guess how solid something is.</p><div class="about-grid"><div><i class="claim-tag claim-documented">Documented</i><p>Backed by sources you can check: texts, inscriptions, excavations, records.</p></div><div><i class="claim-tag claim-disputed">Disputed</i><p>Scholars or sources disagree. We show you where, and why.</p></div><div><i class="claim-tag claim-speculation">Speculation</i><p>An idea without solid evidence. Interesting, fair to explore, never presented as fact.</p></div></div>
-<h2>More than an archive</h2><div class="about-grid"><a href="#community"><b>💬 Debate</b><p>Post a theory, run a poll, bring a source and change a mind.</p></a><a href="#books"><b>📖 Publish</b><p>Write a book chapter by chapter. Books are free to read.</p></a><a href="#desk"><b>🪶 Draft</b><p>Keep research and half-formed ideas on your private Writer’s Desk.</p></a><a href="#community/lounge"><b>🕯️ Gather</b><p>Talk live in the Lounge, our approval-only chat room.</p></a></div>
-<h2>What we ask of you</h2><p><strong>Curiosity without credulity.</strong> <strong>Interpretation without certainty.</strong> <strong>Disagreement without contempt.</strong> <strong>Creative freedom with respect for others.</strong></p>
-<p class="muted">Mythologer is an independent community project built around the human urge to tell stories, and to ask what they mean.</p></div>`}
+function about(){return `<div class="about"><section class="about-hero"><p class="eyebrow">About Mythologer</p><h1>Where legends meet evidence.</h1><p class="lead">People have told stories about gods, monsters, lost cities and impossible machines for thousands of years. Mythologer is where we ask the harder question underneath them: what do we actually know, and what are we only imagining?</p><p class="hero-cta"><a class="btn" href="#archive">Start reading</a> <a class="btn ghost" href="#community">Join the conversation</a></p></section>
+<section class="about-sec"><h2>Why it exists</h2><p>Online, a documented fact, a scholar’s argument and a late-night theory all look the same. Mythologer exists to pull them apart, so that you can enjoy the wonder of a story and still know how far the evidence goes. We love the myths. We also check them.</p></section>
+<section class="about-sec"><h2>The method: every claim wears a label</h2><p>In our investigations, paragraphs can carry one of three tags, so you never have to guess how solid something is.</p><div class="about-cards three"><div class="about-card"><i class="claim-tag claim-documented">Documented</i><p>Backed by sources you can check: texts, inscriptions, excavations, records.</p></div><div class="about-card"><i class="claim-tag claim-disputed">Disputed</i><p>Scholars or sources disagree. We show you where, and why.</p></div><div class="about-card"><i class="claim-tag claim-speculation">Speculation</i><p>An idea without solid evidence. Interesting, fair to explore, never presented as fact.</p></div></div></section>
+<section class="about-sec"><h2>What you can do here</h2><div class="about-cards"><a class="about-card go" href="#archive"><b>📚 Read the archive</b><p>Investigations into myths, legends, symbols and mysteries, with listen mode and saving.</p></a><a class="about-card go" href="#community"><b>💬 Join the debate</b><p>Post theories and discoveries, run polls, react, reply, and follow people worth reading.</p></a><a class="about-card go" href="#community/lounge"><b>🕯️ Step into the Lounge</b><p>A private live chat for approved members, with dice rolls, prompts and pinned notices.</p></a><a class="about-card go" href="#books"><b>📖 Read and publish books</b><p>Free books shared by members. Write your own and submit it for approval.</p></a><a class="about-card go" href="#desk"><b>🪶 Keep a private desk</b><p>A notebook only you can see, for drafts, research and half-formed ideas.</p></a><a class="about-card go" href="#members"><b>🤝 Meet the members</b><p>Find people, follow them, earn badges, and message them privately.</p></a></div></section>
+<section class="about-sec"><h2>How we behave</h2><div class="about-cards"><div class="about-card"><b>Curiosity without credulity</b><p>Ask anything. Believe in proportion to the evidence.</p></div><div class="about-card"><b>Interpretation without certainty</b><p>Meaning is worth chasing, as long as we say that it is interpretation.</p></div><div class="about-card"><b>Disagreement without contempt</b><p>Challenge the idea, never the person. Bring a source if you can.</p></div><div class="about-card"><b>Creative freedom, with respect</b><p>Write boldly. Credit others. Label what you invent as invented.</p></div></div></section>
+<section class="about-sec"><h2>Who it is for</h2><p>Readers who love old stories. Writers who want an audience that asks good questions. Sceptics who like to see the sources, and believers who are happy to have their ideas tested. Students, teachers, and anyone who has ever fallen down a mythology rabbit hole at two in the morning.</p></section>
+<section class="about-sec"><h2>Who runs it</h2><p>Mythologer is an independent community project. It is run by its Main Admin, helped by a small team of admins who keep discussion fair and review submissions. Reading is open to everyone, and joining takes only a username and a password.</p></section>
+<section class="about-sec about-end"><h2>New here?</h2><p>The <a href="#help">Help Center</a> explains every feature step by step, and lists what is new.</p><p class="hero-cta"><a class="btn" href="#archive">Read the archive</a> <a class="btn ghost" href="#help">How to use everything</a></p></section></div>`}
 
 async function community(){tagFilter='';const freshCount=newPostCount;
   app.innerHTML=`<div class="head"><div><h1>Community</h1><p class="muted">A place for ideas, theories, discoveries and thoughtful disagreement.</p></div><button class="btn" onclick="newPost()">New post</button></div><section class="card lounge-teaser" id="loungeTeaser"><div class="lt-row"><div class="lt-main"><h2>🕯️ The Lounge</h2><p class="muted">Opening the room…</p></div></div></section>${composerHtml()}<div id="trending" class="trend-strip" hidden></div><div id="communityCats" class="category-strip"></div><div class="tabs">${[['foryou','For you'],...(user&&!user.restricted?[['following','Following']]:[]),['hot','Hot'],['newest','Latest'],['upvoted','Top'],['comments','Discussed'],...(user&&!user.restricted?[['saved','🔖 Saved']]:[])].map(([k,l])=>`<button class="tab${k===sort?' on':''}" onclick="setSort('${k}')">${l}</button>`).join('')}</div><div id="list" class="list">Loading…</div><p id="moreWrap" hidden style="text-align:center"><button class="btn ghost" onclick="moreCommunity()">Load more</button></p>`;
@@ -2140,7 +2164,7 @@ function admPaintPill(){const el=$('#admPill');if(el)el.outerHTML=admPillHtml()}
 async function adminPing(quiet){
   if(!quiet){adminHealth={s:'checking',ms:0};admPaintPill()}
   const t0=performance.now(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
-  try{const r=await fetch('https://mythologer-backend.onrender.com/api/health',{signal:ac.signal,cache:'no-store'});const d=await r.json().catch(()=>({}));
+  try{const r=await fetch(BACKEND+'/api/health',{signal:ac.signal,cache:'no-store'});const d=await r.json().catch(()=>({}));
     adminHealth=r.ok&&d.ok===true?{s:'ok',ms:Math.round(performance.now()-t0)}:{s:'warn',ms:0}}
   catch(e){adminHealth={s:'down',ms:0}}finally{clearTimeout(to)}
   admPaintPill();
@@ -2313,7 +2337,7 @@ function admRole(id,on,btn){const name=esc(btn.dataset.name);
 function admBackup(){
   admForm('Download a backup',`<p>This saves the site’s data, including private messages and notes, as one locked file. Pictures are not included.</p><label>Your password<input type="password" name="password" autocomplete="current-password" required></label><label>Backup passphrase (12 characters or more)<input type="password" name="p1" autocomplete="new-password" minlength="12" required></label><label>Repeat the passphrase<input type="password" name="p2" autocomplete="new-password" required></label><p class="muted"><small>Write the passphrase down. Without it the file cannot be opened by anyone.</small></p>`,'Download',async v=>{
     if(v.p1!==v.p2)throw new Error('The two passphrases do not match.');
-    const r=await fetch('https://mythologer-backend.onrender.com/api/admin/backup',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({password:v.password,passphrase:v.p1})});
+    const r=await fetch(BACKEND+'/api/admin/backup',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({password:v.password,passphrase:v.p1})});
     if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'The backup failed. Please try again.');
     const url=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=url;a.download='mythologer-backup-'+new Date().toISOString().slice(0,10)+'.mythbk';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Backup downloaded')})}
 async function admAddNote(id){const i=$('#modNoteIn'),t=(i.value||'').trim();if(!t)return;i.disabled=true;
@@ -3114,111 +3138,107 @@ async function limAddUser(e){e.preventDefault();const un=$('#limUn').checked,raw
 /* ---------- v7.12 Help Center ---------- */
 const HELP=[
 {id:'start',icon:'🚪',title:'Getting started',blurb:'Accounts, logging in, and making the site yours.',items:[
-['Do I need an account?','You can read every article and browse the community without one. You need a free account to post, comment, react, follow people, save bookmarks, send messages, write books and use the Writer’s Desk.'],
-['How do I sign up or log in?','Press <b>Log in</b> at the top right, then switch to sign-up. Pick a username and a password of at least 10 characters. A recovery email is optional, but it is the easiest way back in if you forget your password.'],
-['I forgot my password','On the login box press <b>Forgot password</b>. The email link only works if you added and confirmed a recovery email, and it expires after 30 minutes. Set it up now from your profile with <b>Recovery email</b>. No email on your account? Ask an admin for help.'],
-['What should I try first?','1. Read one investigation in the <a href="#archive">Archive</a>. 2. Set your reading theme with <b>🎨</b>. 3. Open your profile and add a picture and a short bio. 4. Answer today’s question in the <a href="#community">Community</a>. 5. Add a recovery email so you never get locked out.'],
-['Change how the site looks','Press the <b>🎨</b> button at the top right. Pick a reading theme, give the Lounge its own look, or turn on <b>Reduce effects</b> to switch off blur and moving glow (kinder to old phones and batteries). When you are logged in your choice follows you to every device.'],
-['Install it like an app','If your browser offers it, an <b>Install app</b> button appears in the footer and in your account menu. It then opens in its own window like an app.'],
-['Slow connection or small phone?','Use the <b>Lite version</b> (link in the footer). It is text-only, loads fast and still lets you read, post, vote in polls, react and reply. See “Lite version” below.'],
-['What does “What’s new” mean?','The footer link shows the changelog: every version, what changed, and when.']]},
-{id:'archive',icon:'📚',title:'Reading the archive',blurb:'Articles, labels, listening and saving.',items:[
-['Find an article','Open <b>Archive</b> and pick a section, or type in the search box at the top. Search looks through article titles and text. At the bottom of an article, <b>Next investigation</b> takes you to another one.'],
-['Make articles easier to read','Use <b>A−</b> and <b>A+</b> at the top of an article to change the text size, and the round colour buttons to choose Sepia, Day or Night. The bar also shows the reading time.'],
-['What do the Documented, Disputed and Speculation labels mean?','Mythologer’s promise is to separate what is known from what is imagined. Some paragraphs carry a small tag: <i class="claim-tag claim-documented">Documented</i> is backed by sources, <i class="claim-tag claim-disputed">Disputed</i> means scholars or sources disagree, and <i class="claim-tag claim-speculation">Speculation</i> is an idea without solid evidence. An untagged paragraph is ordinary narration or context.'],
-['Listen instead of reading','Open an article and press <b>🔊 Listen</b> at the bottom. Your device reads it aloud. Press it again to stop; leaving the page also stops it.'],
-['Save articles and books for later','Press <b>☆ Save</b> on an article or a book. Find your reading list on your own profile, under the saved tab. You need to be logged in.'],
-['Discuss an article','Under each article are two tabs. <b>Discussion</b> holds community posts that start from that article: press <b>💬 Discuss</b> to start one. <b>Comments</b> takes direct replies on articles published by members.'],
-['Cite or share','Every article, post and book has its own address, so you can copy it from your browser and paste it anywhere. Community posts also have a <b>↗ Share</b> button.']]},
-{id:'community',icon:'💬',title:'Community posts',blurb:'Posting, polls, reactions, mentions and following.',items:[
-['Make a post','Open <b>Community</b> and press the “What’s on your mind” box. Write your text, pick a <b>Topic</b>, and press <b>Post</b>. A title is optional. If you close the page before posting, your text is kept on that device and returns when you open the box again.'],
-['Find the posts you want','Use the tabs: <b>For you</b>, <b>Following</b>, <b>Hot</b>, <b>Latest</b>, <b>Top</b>, <b>Discussed</b> and <b>🔖 Saved</b>. Tap a topic chip to narrow the feed, or a tag under <b>Trending now</b> to see what people are talking about. Following and Saved need you to be logged in.'],
-['Daily question and streak','When you are logged in, the Community page shows <b>Today’s question</b>. Press <b>Answer it</b> to start a post. The number beside it counts how many days in a row you have visited on this device.'],
-['Save a post','Press <b>🔖 Save</b> on any post. It waits for you under the <b>Saved</b> tab.'],
-['Keyboard shortcuts','On the Community page: <b>J</b> and <b>K</b> move down and up through posts, <b>Enter</b> opens the highlighted post, and <b>N</b> starts a new one (when logged in).'],
-['How long can a post be?','Each kind of writing has its own character limit, shown as a counter when you get close. Limits can differ between members, and the Main Admin sets them. If you hit the limit, shorten your text or split it into a second post.'],
-['Add pictures','Press <b>＋ Picture</b> in the composer and choose a JPG, PNG or WebP. A post can have up to two pictures, and you can remove one before posting. Comments can carry a picture too.'],
-['Run a poll','Press <b>Poll</b>, type at least two options (up to four) and choose when it closes: 1 day, 3 days, 7 days or never. Members vote by tapping an option and see the bars move. Polls also show in the Lite feed.'],
+['Do I need an account?','You can read every article and browse the community without one. An account lets you post, comment, react, vote in polls, follow people, save bookmarks, send messages, write books and keep private notes. Joining only needs a username and a password.'],
+['How do I sign up?','<ol><li>Press <b>Log in</b> at the top right.</li><li>Switch to <b>sign up</b> in the box.</li><li>Choose a username (3 to 24 letters, numbers or underscores) and a password of at least 10 characters.</li><li>Optionally add a display name, a short bio and an email address.</li></ol>Your username is your permanent login. Your display name is what people see and you can change it later.'],
+['Why should I add an email?','The email is private. It is the only way to reset a forgotten password yourself, and it lets you verify your account. Add it from your profile now, before you ever need it.'],
+['I forgot my password','On the login box press <b>Forgot password</b> and follow the email link. This only works if you added and verified an email address first. If you did not, ask an admin for help from the community.'],
+['Change the look of the site','Press the <b>🎨</b> button at the top right.<ul><li><b>Reading theme</b> changes colours across the whole site.</li><li><b>The Lounge</b> can follow your theme or use its own.</li><li><b>Reduce effects</b> turns off blur and moving glow, which helps older phones and saves battery.</li></ul>When you are logged in, your choices follow you to every device.'],
+['Install it like an app','If your browser supports it, an <b>Install app</b> button appears in the footer and in your account menu. Mythologer then opens in its own window with no browser bars, and loads faster.'],
+['Slow connection or small phone?','Use the <b>Lite version</b> (footer link). It is text-only and fast, and it still lets you read, post, vote in polls, react and reply. See “Lite version” below.'],
+['Where do I see what changed?','The <b>New features</b> section at the top of this page lists the latest updates in plain words. The footer link <b>What’s new</b> lists every version.']]},
+{id:'archive',icon:'📚',title:'Reading the archive',blurb:'Investigations, evidence labels, listening and saving.',items:[
+['What is the archive?','The archive holds Mythologer’s own investigations into myths, legends, symbols and mysteries. Each one tries to say what the sources actually support, and where the speculation begins.'],
+['Find an article','Open <b>Archive</b> and pick a section, or type in the search box at the top of any page. Search checks article titles and text, and results update as you type.'],
+['What do the Documented, Disputed and Speculation labels mean?','Some paragraphs carry a small tag so you can judge how solid they are:<ul><li><i class="claim-tag claim-documented">Documented</i> is backed by sources you can check.</li><li><i class="claim-tag claim-disputed">Disputed</i> means scholars or sources disagree.</li><li><i class="claim-tag claim-speculation">Speculation</i> is an idea without solid evidence.</li></ul>A paragraph with no tag is ordinary narration or background. The labels are part of Mythologer’s promise to keep fact and imagination apart.'],
+['Change the reading size and paper','At the top of an article, use <b>A−</b> and <b>A+</b> for text size and the three round buttons for paper, light or dark reading.'],
+['Listen instead of reading','Open an article and press <b>Listen</b>. Your device reads it aloud. Leaving the page stops it.'],
+['Save an article for later','Press <b>Save</b> on an article. Saved items are stored on your account, and your saved posts also appear under the <b>🔖 Saved</b> tab in the community.'],
+['Discuss an article','Press <b>Discuss</b> to jump to the discussion under the article. Comments there are separate from community posts, and you can edit your own afterwards.'],
+['Share an article','Every article, post and book has its own web address. Use the share button, or copy the address from your browser.']]},
+{id:'community',icon:'💬',title:'Community posts',blurb:'Posting, polls, reactions, mentions, feeds and following.',items:[
+['Make a post','<ol><li>Open <b>Community</b> and press the “What’s on your mind” box (or the round ✎ button on small screens).</li><li>Write your text and choose a <b>Topic</b>.</li><li>Optionally add a title, pictures or a poll.</li><li>Press <b>Post</b>.</li></ol>A title is optional. If you skip it, Mythologer makes one from your first line.'],
+['How long can a post be?','Each kind of writing has its own character limit, with a counter when you get close. Limits can differ between members and the Main Admin sets them. If you hit the limit, shorten your text or split it into two posts.'],
+['Add pictures','Press <b>＋ Picture</b> in the composer and choose a JPG, PNG or WebP. Pictures are resized for you, and you can remove one before posting.'],
+['Run a poll','Press <b>Poll</b>, type at least two options (up to four) and choose when it closes: 1 day, 3 days, 7 days or never. Members vote by tapping an option, then see the bars move. Polls show up in the feed and in Lite.'],
+['Switch between feeds','Above the posts you will find tabs:<ul><li><b>For you</b> is a mix suited to you.</li><li><b>Following</b> shows people you follow.</li><li><b>Hot</b> is what is busy right now.</li><li><b>Latest</b> is newest first.</li><li><b>Top</b> and <b>Discussed</b> rank by reactions and by comments.</li><li><b>🔖 Saved</b> shows what you bookmarked.</li></ul>The topic buttons narrow any feed to one subject.'],
+['Today’s question and your streak','The Community page shows a daily question to spark a post. Press <b>Answer it</b> to write your take. The flame counter shows how many days in a row you have visited.'],
 ['Reactions','Under every post you can react with 👍 Like, ❤️ Love, 🔥 Fire, 😮 Wow or 📜 Insightful. Insightful reactions count towards the Insightful badge.'],
-['Comment and reply','Open a post to read the thread. Press <b>Reply</b> under a comment to answer that person directly. You can use bold, italics, emoji and a picture. Press <b>▲</b> to upvote a good comment, and edit or delete your own.'],
-['@mentions and #tags','Type <b>@username</b> to mention someone; they get a notification. Type <b>#tag</b> to make a topic link; pressing a tag shows every post that uses it.'],
-['Quote a post','Press <b>❝ Quote</b> on a post, add your own take, and post it. The original appears inside yours, handy for answering a theory properly.'],
-['Follow people','Press <b>Follow</b> next to a name or on their profile. Their posts appear in your <b>Following</b> tab, and profiles show follower counts.'],
+['Comment and reply','Open a post to read the thread. Press reply under a comment to answer that person directly; replies nest under what they answer. You can attach a picture to a comment.'],
+['@mentions and #tags','Type <b>@username</b> to mention someone; they get a notification. Type <b>#tag</b> to turn a word into a topic link; pressing a tag lists every post that uses it.'],
+['Quote a post','Press <b>Quote</b> on a post to start a new post that embeds the original. Handy when you want to answer a theory properly.'],
+['Follow people','Press <b>Follow</b> next to a name or on a profile. Their posts then appear under the <b>Following</b> tab.'],
 ['Edit or delete my post','Open your post. Your own posts show edit and delete options. An edited post is marked “edited”.'],
-['Report something','Use <b>Report</b> on a post, comment, message or member. Choose a reason and send. The team reviews every report and you get a notice once it has been looked at.'],
-['Pinned by the team','Posts marked 📌 are pinned by the admins and stay at the top. They are usually announcements or great discussions.']]},
+['Report something','Use <b>Report</b> on a post, comment, message or member. Choose a reason and send. The team reviews every report and you get a notice when it has been looked at.'],
+['Pinned by the team','Posts marked 📌 are pinned by the admins and stay near the top, usually announcements or standout discussions.']]},
 {id:'lounge',icon:'🕯️',title:'The Lounge',blurb:'The private live chat.',items:[
 ['What is the Lounge?','A live chat room for approved members. The Community page shows how many people are there right now and a conversation starter.'],
-['How do I get in?','The Lounge is approval only. Ask a current member for an invite link, open it and press <b>Request to join</b>. An admin approves the request; then you will see <b>Enter the Lounge</b>. An admin can also add you by username.'],
-['Chat commands','Type <b>/roll 2d6</b> to roll dice, <b>/wave @name</b> to wave at someone, <b>/me sips tea</b> to act something out, <b>/shrug</b>, <b>/vibe Debating</b> to set your status, or <b>/prompt</b> to share the room icebreaker.'],
-['Mentions and pictures','Type <b>@</b> and a name to mention someone in the room. You can also share a picture, reply to a message and react with emoji.'],
-['Pinned messages','Admins can pin up to three messages to the top of the Lounge, like rules or an event reminder. Everyone in the room sees them.'],
-['Give the Lounge its own look','Open <b>🎨 Appearance</b> and use the Lounge section: it can follow your reading theme or use a different one.'],
-['Conversation starters','Stuck for something to say? The Lounge offers prompts in groups such as mythology, folklore, history, mysteries, light fun and debate starters.'],
-['Clear the chat or leave','<b>Clear my view</b> hides the current messages for you only; others still see them. Members can also press <b>Leave</b>. To come back, use an invite link and wait for approval.']]},
+['How do I get in?','The Lounge is invite-only.<ol><li>Ask a current member for an invite link and open it.</li><li>Press <b>Request to join</b>.</li><li>Your status shows <b>Request pending</b> until an admin approves you.</li><li>Then press <b>Enter the Lounge</b>.</li></ol>'],
+['Chat commands','Type a slash at the start of a message:<ul><li><b>/roll</b> rolls dice, for example /roll 2d6 or /roll d100.</li><li><b>/wave @name</b> waves at someone.</li><li><b>/me</b> writes an action, like /me sips tea.</li><li><b>/shrug</b> adds a shrug.</li><li><b>/vibe</b> sets a short status next to your name.</li><li><b>/prompt</b> posts a conversation starter.</li></ul>'],
+['Mentions and pictures','Type <b>@</b> to mention someone and pick them from the list. You can share pictures; there is a daily picture allowance and pictures disappear after a few days.'],
+['Pinned messages','Admins can pin up to three messages at the top, like rules or event reminders. Everyone in the room sees them.'],
+['Give the Lounge its own look','Open <b>🎨 Appearance</b> and use the Lounge section: it can follow your reading theme or use a different one.']]},
 {id:'messages',icon:'✉️',title:'Private messages',blurb:'Direct messages, requests and blocking.',items:[
-['Send a message','Open <b>Messages</b> from your account menu, or press “Message” on a member’s profile. If you have not talked before, your first message goes as a <b>request</b>.'],
+['Send a message','Open <b>Messages</b> from your account menu, or use the message button on a member’s profile. If you have not talked before, your first message goes as a <b>request</b> with a short note.'],
 ['Message requests','The other person can accept or decline. If declined, you cannot ask again for 30 days. You can cancel a request you sent.'],
 ['Who can message me?','In <b>Messages → Settings</b> choose <b>Everyone</b>, <b>Members only</b> or <b>Nobody</b>.'],
-['Block someone','Open their profile or conversation and press <b>Block</b>. They cannot message you or send requests and are not told. Unblock any time in Messaging privacy.'],
-['Reply, copy or delete a message','Use the options on a message to reply to it or copy it, or delete it. You can delete from your own view, and your own messages can be deleted for everyone. Press Enter to send on a computer; Shift+Enter makes a new line.'],
-['Notifications','The <b>🔔</b> button shows replies, mentions, requests and team notices. Mark them read one at a time or all at once, or clear them. New private messages also show a count on <b>Messages</b> in your account menu.']]},
+['Block someone','Open their profile or conversation and press <b>Block</b>. They cannot message you or send requests and are not told. Unblock any time in your messaging privacy settings.'],
+['Notifications','The 🔔 button shows new messages, replies, mentions, requests and team notices. A small dot shows when something is waiting.']]},
 {id:'books',icon:'📖',title:'Books and chapters',blurb:'Read free books or publish your own.',items:[
-['Read a book','Open <b>Books</b>, choose a cover and press <b>Begin reading</b>. Next time the button says <b>Continue reading</b>, and <b>Start over</b> takes you back to chapter one.'],
-['Set up the book reader','Use <b>A−</b> and <b>A+</b> for text size, the colour buttons for Parchment, Day or Night, and the <b>Pages / Scroll</b> button to choose how you read. In page mode you can swipe or use the arrow keys.'],
-['Book of the day','The home page suggests a different book each day.'],
-['Write and publish a book','On the Books page press the new-book button. Fill in title, author name, description, category and cover look, then add chapters. Books are free to read.'],
-['Why does it say “Pending approval”?','To keep quality high, a book is checked by an admin before it goes public. Press <b>Submit</b> when you are ready. Changes to a published book also go for approval. You will be notified of the decision.'],
-['Reviews and comments','Readers can review a book and discuss each chapter. These are moderated like everything else.'],
+['Read a book','Open <b>Books</b>, choose a cover and press <b>Begin reading</b>. Mythologer remembers your place, so next time the button says <b>Continue reading</b>.'],
+['Write and publish a book','<ol><li>On the Books page press the new-book button.</li><li>Fill in title, author name, description, category and a cover look.</li><li>Add chapters.</li><li>Press <b>Submit</b> when you are ready.</li></ol>Books on Mythologer are free to read.'],
+['Why does it say “Pending approval”?','An admin checks every book before it goes public. Changes to a published book are checked too. You get a notification with the decision.'],
+['Reviews and comments','Readers can review a book and discuss each chapter. Reviews have their own character limit and are moderated like everything else.'],
 ['Storyteller badge','Publish a book with at least three chapters to earn it.']]},
 {id:'desk',icon:'🪶',title:'Writer’s Desk',blurb:'Your private notebook.',items:[
 ['What is it?','A notebook only you can see. Use it for drafts, research and half-formed ideas. Nothing there is published.'],
-['Using it','Open <b>Writer’s Desk</b> from your account menu and press <b>+ New note</b>. You can use bold, italics, underline, fonts and sizes. Each note shows its word count, the search bar finds old notes, and a note holds up to 20,000 characters.'],
+['Using it','Open <b>Writer’s Desk</b> from your account menu. Press <b>+ New note</b>, search your notes with the search bar, and open any note to edit it.'],
 ['Deleted notes','Deleted notes go to <b>Trash</b> and are removed for good after 24 hours. Open the Trash tab to restore one, or press <b>Empty Trash</b> to clear it now.']]},
 {id:'profile',icon:'👤',title:'Profiles and badges',blurb:'Your public page and what badges mean.',items:[
-['Edit my profile','Open your profile from the account menu. <b>Edit profile</b> changes your display name, bio, contact details and social links. <b>Change avatar</b> changes your picture.'],
-['What can other people see?','Your profile shows your name, username, join date, bio, badges, what you have published, and any public contact details you add (such as WhatsApp, contact email or website). Leave a field empty if you do not want to share it.'],
+['Edit my profile','Open your profile from the account menu and press <b>Edit profile</b> to change your display name, picture and about text.'],
 ['Badges','📖 <b>Storyteller</b>: published a book with 3+ chapters. 💬 <b>Conversation starter</b>: started 5 discussions that others replied to. 🤝 <b>Helpful replier</b>: comments earned 10 upvotes. 📜 <b>Insightful</b>: posts earned 5 Insightful reactions. 🔍 <b>Fact-checker</b>: awarded by the team for careful, sourced corrections.'],
+['Owner and Admin badges','👑 <b>Owner</b> marks the Main Admin, who runs Mythologer. <b>Admin</b> marks administrators who help moderate. Only the owner can appoint them.'],
 ['Find members','The <b>Members</b> page lists the community, so you can open profiles, follow people or start a message.']]},
 {id:'safety',icon:'🛡️',title:'Account and safety',blurb:'Passwords, recovery, reports and restrictions.',items:[
-['Change my password','Open your account menu and choose <b>Change password</b>.'],
-['Add a recovery email','Open your profile and press <b>Recovery email</b>, then click the confirmation link sent to you. A confirmed email is the only way to reset a forgotten password by yourself.'],
-['Get the weekly summary by email','Once your recovery email is confirmed, open <b>Recovery email</b> on your profile and tick the weekly summary. It comes once a week at most and you can turn it off any time.'],
-['My account is restricted','Open <b>Account status</b> to see why, and how long it lasts. If an appeal is available, you can send one from the same page (up to 1,000 characters).'],
-['Leave the site or fix a mistake','To have your account removed, message an admin from the <b>Members</b> page. To have a restriction reviewed, use the appeal box on <b>Account status</b>.'],
+['Change my password','Open your account menu and choose <b>Change password</b>. Use something long that you do not use anywhere else.'],
+['Add or verify recovery email','You will be offered it after you sign up. A verified email is the only way to reset a forgotten password yourself.'],
+['My account is restricted','If a message says your account is restricted, open <b>Account status</b> to see why, how long it lasts, and how to appeal.'],
+['Leave the site or fix a mistake','To have your account removed or a restriction reviewed, message an admin from the <b>Members</b> page.'],
 ['House rules in short','Curiosity without credulity. Disagree without contempt. Respect other people’s creative work. Label speculation as speculation.']]},
 {id:'lite',icon:'⚡',title:'Lite version',blurb:'Fast, text-only Mythologer.',items:[
-['What can Lite do?','Read the community feed (Latest or Hot), open posts, vote in polls, react with all five reactions, reply in threads, add pictures, filter by topic or tag, read articles and books, send messages, use the Lounge and your Desk. It needs no JavaScript. Pictures can be switched off to save data.'],
-['How do I switch?','Use <b>Lite version</b> in the footer of the full site. Some things, like the Lounge invite links, still need the full site.'],
+['What can Lite do?','Read the community feed (Latest or Hot), open posts, vote in polls, react with all five reactions, reply in threads, add pictures, filter by topic or tag, read articles and books, send messages, use the Lounge and your Desk. It needs no JavaScript, and pictures can be switched off to save data.'],
+['How do I switch?','Use <b>Lite version</b> in the footer of the full site. On Lite, <b>Full site</b> in the footer takes you back. Some things, like Lounge invite links, still need the full site.'],
 ['Does Lite show claim labels?','Yes. Documented, Disputed and Speculation tags appear in articles there too.']]},
 {id:'admin',icon:'🔧',title:'For admins',blurb:'Moderation tools.',role:'admin',items:[
-['Where is the admin area?','Open <b>Admin</b> from your account menu. The review queue, reports and appeals are under Moderation.'],
+['Where is the admin area?','Open <b>Admin</b> from your account menu.'],
 ['What can admins do?','Review reports, ban or restore members, remove posts or comments, review book submissions, and manage articles. Every action is written to an audit log.'],
 ['Pinning','Pin a community post from its menu, or a Lounge message from its pin button. The Lounge allows up to three pins.'],
-['What admins cannot do','Admins cannot change or remove the site owner’s content, and cannot unpin what the owner pinned.']]},
+['What admins cannot do','Admins cannot change or remove the owner’s content, cannot unpin what the owner pinned, and cannot change anyone’s admin role.']]},
 {id:'owner',icon:'👑',title:'For the owner',blurb:'Only you see this section.',role:'owner',items:[
-['Make or remove admins','In the <b>Admin</b> area, find the member and press <b>Make admin</b> or <b>Remove admin</b> on a member. You confirm with your password. Only the owner account can do this.'],
+['Make or remove admins','In the <b>Admin</b> area, find the member and press <b>Make admin</b> or <b>Remove admin</b>. You confirm with your password. Only the owner account can do this.'],
+['Writing limits','In the <b>Admin</b> area press <b>Writing limits</b>. Set the character limit for one category at a time (posts, post comments, article comments, private messages, Lounge messages, book reviews, bios), or choose Unlimited. You can also give one member a special limit for one category without changing anyone else. You are always unlimited.'],
+['Your name and badge','Your display name is locked to <b>Main Admin</b> and a 👑 Owner badge shows next to it, so members can tell you apart from other admins. Nobody else can take that name.'],
 ['Encrypted backup','In the <b>Admin</b> area press <b>Download backup</b>, confirm your password and choose a passphrase of 12+ characters. Keep both safe: without the passphrase the file cannot be opened. Restore with <b>restore.js</b> on your own computer.'],
 ['Owner protection','Nobody else, including admins, can edit or delete your posts, comments, articles or Lounge messages, or unpin what you pinned.'],
-['Writing limits','In the <b>Admin</b> area press <b>Writing limits</b>. Set the character limit for one category at a time (posts, post comments, article comments, private messages, Lounge messages, book reviews, bios), or choose Unlimited. You can also give one member a special limit for one category without changing anyone else. You are always unlimited.'],
-['Your name and badge','Your display name is locked to <b>Main Admin</b> and a 👑 Owner badge shows next to it, so members can tell you apart from other admins, who get an Admin badge. Nobody else can take that name.'],
-['Claim labels in articles','Start a paragraph with <b>[documented]</b>, <b>[disputed]</b> or <b>[speculation]</b>, or use the editor’s <b>Label</b> menu.']]}
+['Claim labels in articles','Start a paragraph with <b>[documented]</b>, <b>[disputed]</b> or <b>[speculation]</b>, or use the editor’s <b>Label</b> menu. Labels apply to articles you write as an admin, not to book chapters.']]}
 ];
-/* v7.14: newest features come straight from changelog.json, so Help stays current on its own */
-function helpNewGroup(){const r=CHANGELOG.slice(0,5);if(!r.length)return null;
-  return {id:'new',icon:'✨',title:'New features',blurb:'The latest updates, newest first.',items:r.map(e=>[esc('v'+e.version+(e.title?' · '+e.title:'')),`<ul>${(e.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul><a href="#changelog">See every update →</a>`])}}
-const HELP_TRY=[['💬','Community','Posts, polls and daily questions','#community'],['🕯️','The Lounge','Live chat for approved members','#community/lounge'],['📖','Books','Read free, or publish your own','#books'],['🪶','Writer’s Desk','Your private notebook','#desk'],['👥','Members','Find people to follow','#members'],['✨','What’s new','Every update, in order','#changelog']];
+const HELP_TASKS=[['✍️','Write a post','community'],['📊','Run a poll','community'],['🕯️','Join the Lounge','lounge'],['✉️','Message someone','messages'],['📖','Publish a book','books'],['🪶','Keep private notes','desk'],['🎨','Change the look','start'],['🔊','Listen to articles','archive']];
+function helpNewHtml(){
+  if(!CHANGELOG.length)return '';
+  const now=Date.now();
+  return `<section class="help-group" id="hg-new" data-g="new"><h2>✨ New features</h2><p class="muted">The latest changes to Mythologer, in plain words. Newest first.</p>${CHANGELOG.slice(0,5).map((e,i)=>{const t=Date.parse(e.date),fresh=t&&now-t<30*864e5;return `<details class="help-q"${i===0?' open':''}><summary>${esc(e.title||'Version '+e.version)} <span class="muted">v${esc(e.version)}</span>${fresh?' <span class="tag">New</span>':''}</summary><div class="help-a"><ul>${(e.changes||[]).map(c=>`<li>${esc(String(c))}</li>`).join('')}</ul></div></details>`}).join('')}<p><a href="#changelog">See every change →</a></p></section>`}
 function helpVisible(g){return !g.role||(g.role==='admin'&&user&&user.is_admin)||(g.role==='owner'&&user&&user.is_owner)}
 function helpPage(id){
-  const fresh=helpNewGroup(),gs=(fresh?[fresh]:[]).concat(HELP.filter(helpVisible));
-  app.innerHTML=`<div class="help"><section class="help-hero"><p class="eyebrow">Help Center</p><h1>How Mythologer works</h1><p class="lead">Find a feature, learn how to use it, and see what has been added lately. Search, or pick a topic.</p><label class="sr" for="helpQ">Search help</label><input id="helpQ" type="search" placeholder="Search help, e.g. poll, lounge, password…" autocomplete="off" oninput="helpFilter()"><p class="help-count muted" id="helpCount" aria-live="polite"></p></section>
-  <nav class="help-chips" aria-label="Help topics">${gs.map(g=>`<a href="#help/${g.id}">${g.icon} ${esc(g.title)}</a>`).join('')}</nav>
-  <h2>Discover what you can do</h2><div class="help-try">${HELP_TRY.map(t=>`<a href="${t[3]}"><span aria-hidden="true">${t[0]}</span><b>${t[1]}</b><small>${t[2]}</small></a>`).join('')}<button type="button" onclick="openLook()"><span aria-hidden="true">🎨</span><b>Appearance</b><small>Themes and reduced effects</small></button></div>
-  <div id="helpBody">${gs.map(g=>`<section class="help-group" id="hg-${g.id}" data-g="${g.id}"><h2>${g.icon} ${esc(g.title)}${g.role?` <span class="tag">${g.role==='owner'?'Owner':'Admin'}</span>`:''}</h2><p class="muted">${esc(g.blurb)}</p>${g.items.map(i=>`<details class="help-q"><summary>${esc(i[0])}</summary><div class="help-a"><p>${i[1]}</p></div></details>`).join('')}</section>`).join('')}</div>
+  const gs=HELP.filter(helpVisible);
+  app.innerHTML=`<div class="help"><section class="help-hero"><p class="eyebrow">Help Center</p><h1>How Mythologer works</h1><p class="lead">Every feature, explained in plain words. Search, or pick a topic.</p><label class="sr" for="helpQ">Search help</label><input id="helpQ" type="search" placeholder="Search help, e.g. poll, lounge, password…" autocomplete="off" oninput="helpFilter()"><p class="help-count muted" id="helpCount" aria-live="polite"></p></section>
+  <h2 class="help-h">I want to…</h2><div class="help-tasks">${HELP_TASKS.map(t=>`<a class="help-task" href="#help/${t[2]}"><span>${t[0]}</span><b>${t[1]}</b></a>`).join('')}</div>
+  <nav class="help-chips" aria-label="Help topics">${CHANGELOG.length?'<a href="#help/new">✨ New features</a>':''}${gs.map(g=>`<a href="#help/${g.id}">${g.icon} ${esc(g.title)}</a>`).join('')}</nav>
+  <div id="helpBody">${helpNewHtml()}${gs.map(g=>`<section class="help-group" id="hg-${g.id}" data-g="${g.id}"><h2>${g.icon} ${esc(g.title)}${g.role?` <span class="tag">${g.role==='owner'?'Owner':'Admin'}</span>`:''}</h2><p class="muted">${esc(g.blurb)}</p>${g.items.map(i=>`<details class="help-q"><summary>${esc(i[0])}</summary><div class="help-a"><div>${i[1]}</div></div></details>`).join('')}</section>`).join('')}</div>
   <p class="help-none card empty small" id="helpNone" hidden>Nothing matched. Try a simpler word, or ask in the community.</p>
   <section class="card help-foot"><h3>Still stuck?</h3><p>Ask in the <a href="#community">community</a> or message an admin from the <a href="#members">Members</a> page. New to the site? Start with <a href="#archive">the archive</a>.</p></section></div>`;
   if(id){const g=$('#hg-'+id);if(g){g.querySelectorAll('details').forEach((d,i)=>{if(i===0)d.open=true});setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),50)}}
+  if(!CHANGELOG.length&&!helpTried){helpTried=true;loadChangelog().then(()=>{if(/^#help/.test(location.hash)&&CHANGELOG.length)route()})}
   helpFilter()}
+let helpTried=false;
 function helpFilter(){
   const q=($('#helpQ')?.value||'').trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);let shown=0;
   $$('#helpBody .help-group').forEach(g=>{let any=0;g.querySelectorAll('details').forEach(d=>{const t=(d.textContent+' '+g.querySelector('h2').textContent).toLowerCase(),ok=words.every(w=>t.includes(w));d.hidden=!ok;if(ok){any++;shown++}if(q)d.open=ok&&shown<=6});g.hidden=!any});
@@ -3233,7 +3253,7 @@ function changelogPage(){
 async function loadChangelog(){
   try{const d=await (await fetch('changelog.json',{cache:'no-cache'})).json();CHANGELOG=(d.changelog||[]).filter(e=>e&&e.version).sort((a,b)=>clVer(b.version)-clVer(a.version))}catch(e){CHANGELOG=[]}
   const v=$('#appVer');if(v&&CHANGELOG[0])v.textContent='v'+CHANGELOG[0].version;
-  if(CHANGELOG[0]){whatsNewNotice();if(/^#help/.test(location.hash))route()}}
+  if(CHANGELOG[0])whatsNewNotice()}
 function whatsNewNotice(){ // once per update, and only for people who have been here before
   const cur=CHANGELOG[0].version;let seen=null;try{seen=localStorage.getItem('mth_seen_ver')}catch(e){return}
   if(seen===null){try{localStorage.setItem('mth_seen_ver',cur)}catch(e){}return}
@@ -3315,7 +3335,7 @@ addEventListener('online',updateNetworkStatus);addEventListener('offline',update
   try{const d=await (await fetch('articles.json')).json();BASE=d.articles||[];ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
   if(token){try{user=await api('/auth/me')}catch(e){token=null}}
   if(user&&user.restricted&&!/^#(account-status|about)/.test(location.hash))location.hash='#account-status';
-  loadChangelog().then(()=>{if(/^#changelog/.test(location.hash))route()});
+  loadChangelog().then(()=>{if(/^#(changelog|help)/.test(location.hash))route()});
   nav();route();if(user)refreshUnread();setInterval(()=>{if(user)refreshUnread()},30000);
   checkNewPosts();setInterval(checkNewPosts,60000);addEventListener('hashchange',paintNavDot);
   new MutationObserver(()=>{if(document.querySelector('.linkcard[data-b]'))hydrateCards();if(document.querySelector('#digest[data-pending]'))loadDigest()}).observe(app,{childList:true,subtree:true});
@@ -3374,7 +3394,7 @@ document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.c
 <script>
 /* v5.3 offer the Lite version on tiny screens, slow connections, or when the page fails to draw */
 (function(){
-  var LITE='https://mythologer-backend.onrender.com/lite',shown=false;
+  var LITE=document.querySelector('meta[name=mth-backend]').content+'/lite',shown=false;
   function offer(why){
     if(shown)return;try{if(sessionStorage.getItem('mth_lite_no'))return}catch(e){}
     shown=true;var d=document.createElement('div');
