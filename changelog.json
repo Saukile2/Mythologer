@@ -1,6 +1,17 @@
 {
   "changelog": [
     {
+  "version": "7.14",
+  "date": "2026-12-12",
+  "title": "New About page and a richer Help Center",
+  "changes": [
+    "The About page is rewritten: what Mythologer is, how the Documented, Disputed and Speculation labels work, what you can do here, and how we behave.",
+    "The Help Center now has step-by-step answers, an \"I want to…\" shortcut row, and a New features section that lists the latest updates.",
+    "Help explains feeds, Today’s question and streak, Lounge chat commands, and the Owner and Admin badges."
+  ]
+},
+
+    {
   "version": "7.13",
   "date": "2026-12-12",
   "title": "Main Admin and writing limits",
