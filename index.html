@@ -1679,12 +1679,12 @@ function serverDown(){
 async function srvRetry(){
   const b=$('#srvBanner');if(!b)return;
   try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000),r=await fetch(BACKEND+'/api/health',{signal:ac.signal,cache:'no-store'});clearTimeout(t);
-    if(r.ok){b.remove();clearInterval(srvPoll);srvPoll=null;toast('The server is back. You can log in now.');route()}}catch(e){}}
+    if(r.ok){b.remove();clearInterval(srvPoll);srvPoll=null;if(token&&!user){try{user=await api('/auth/me');nav();refreshUnread()}catch(e){}}toast('The server is back.');route()}}catch(e){}}
 async function api(p,o={}){
   // Call the live backend API and include auth header when logged in
-  let r;
-  try{r=await fetch(BACKEND+'/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined})}
-  catch(e){serverDown();throw new Error('The server is not answering right now. Please try again in a minute.')}
+  let r;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),(o.method&&o.method!=='GET')?60000:20000);
+  try{r=await fetch(BACKEND+'/api'+p,{signal:ac.signal,method:o.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined});clearTimeout(tm)}
+  catch(e){clearTimeout(tm);serverDown();throw new Error('The server is not answering right now. Please try again in a minute.')}
   if(r.status===502||r.status===503||r.status===504){serverDown();throw new Error('The server is not answering right now. Please try again in a minute.')}
   const d=await r.json().catch(()=>({}));
   // Surface the actual error message from the backend instead of a generic fallback
@@ -3333,8 +3333,14 @@ addEventListener('DOMContentLoaded',async()=>{
 function updateNetworkStatus(){const b=$('#network-status');if(!b)return;b.textContent=navigator.onLine?'Connection restored — Mythologer is online.':'Offline — reading cached content may still work; actions requiring the server are paused.';b.className=navigator.onLine?'online':'offline';b.style.display='block';if(navigator.onLine)setTimeout(()=>{if(b.className==='online')b.style.display='none'},3500)}
 addEventListener('online',updateNetworkStatus);addEventListener('offline',updateNetworkStatus);if(!navigator.onLine)updateNetworkStatus();
   try{const d=await (await fetch('articles.json')).json();BASE=d.articles||[];ARTICLES=BASE.slice();ABOUT=d.about||[]}catch(e){}
-  if(token){try{user=await api('/auth/me')}catch(e){token=null}}
-  if(user&&user.restricted&&!/^#(account-status|about)/.test(location.hash))location.hash='#account-status';
+  /* v7.15 never hold the page hostage to a slow server: draw straight away if the server needs more than 2.5 seconds, and finish logging in when it answers. A server outage no longer logs anyone out. */
+  const afterMe=()=>{if(user&&user.restricted&&!/^#(account-status|about)/.test(location.hash))location.hash='#account-status'};
+  if(token){
+    const me=api('/auth/me').then(u=>{user=u;return true}).catch(e=>{if(!/not answering/.test(String(e.message)))token=null;return false});
+    const first=await Promise.race([me,new Promise(r=>setTimeout(()=>r('slow'),2500))]);
+    if(first==='slow')me.then(ok=>{if(ok){afterMe();nav();route();refreshUnread()}});
+  }
+  afterMe();
   loadChangelog().then(()=>{if(/^#(changelog|help)/.test(location.hash))route()});
   nav();route();if(user)refreshUnread();setInterval(()=>{if(user)refreshUnread()},30000);
   checkNewPosts();setInterval(checkNewPosts,60000);addEventListener('hashchange',paintNavDot);
