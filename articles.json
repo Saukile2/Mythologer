@@ -1,6 +1,17 @@
 {
  "articles": [
   {
+  "version": "7.15",
+  "date": "2026-12-13",
+  "title": "Clear message when the server is down",
+  "changes": [
+    "If the server stops answering, Mythologer now shows a clear banner, keeps retrying by itself, and tells you when it is back. Reading articles still works meanwhile.",
+    "Login and other actions now say \"The server is not answering right now\" instead of a confusing error.",
+    "Behind the scenes: the backend address now lives in one place, so moving hosts is quick."
+  ]
+},
+
+  {
    "id": "lilith",
    "title": "What/Who Is Lilith?",
    "tag": "Folklore",
