@@ -1,6 +1,17 @@
 {
   "changelog": [
     {
+  "version": "7.15",
+  "date": "2026-12-13",
+  "title": "Works even when the server is slow or down",
+  "changes": [
+    "The site now draws straight away even if the server is slow or not answering. Before, a hanging server could leave the page blank.",
+    "Being logged in no longer gets cancelled by a server outage: you stay logged in and are finished off automatically when the server comes back.",
+    "If the server stops answering, a clear banner appears, retries by itself, and tells you when it is back. Reading articles still works.",
+    "Behind the scenes: the backend address now lives in one place, so moving hosts is quick."
+  ]
+},
+    {
   "version": "7.14",
   "date": "2026-12-12",
   "title": "New About page and a richer Help Center",
