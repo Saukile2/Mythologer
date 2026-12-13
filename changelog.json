@@ -1,6 +1,6 @@
 {
   "changelog": [
-    {
+  {
   "version": "7.15",
   "date": "2026-12-13",
   "title": "Works even when the server is slow or down",
@@ -8,7 +8,9 @@
     "The site now draws straight away even if the server is slow or not answering. Before, a hanging server could leave the page blank.",
     "Being logged in no longer gets cancelled by a server outage: you stay logged in and are finished off automatically when the server comes back.",
     "If the server stops answering, a clear banner appears, retries by itself, and tells you when it is back. Reading articles still works.",
-    "Behind the scenes: the backend address now lives in one place, so moving hosts is quick."
+    "Behind the scenes: the backend address now lives in one place, so moving hosts is quick.",
+    "One oddly-shaped article can no longer blank the home page or the archive, and if a page ever fails to draw you now get a clear message instead of a stale or empty screen.",
+    "Article previews on cards no longer show the [documented] style markers."
   ]
 },
     {
